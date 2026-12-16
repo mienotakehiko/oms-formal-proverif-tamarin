@@ -1,0 +1,200 @@
+[
+  {
+    "file": "models/baseline/proverif/oms_p1_ignore_paths.pv",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/proverif/oms_p1_ignore_paths.pv",
+    "sha256": "cab1fa67d8c84a42edb4946897355693c30339094b06628cb513f2631c780fa6",
+    "bytes": 1954
+  },
+  {
+    "file": "models/baseline/proverif/oms_p1_ignore_unsigned.pv",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/proverif/oms_p1_ignore_unsigned.pv",
+    "sha256": "9ce8dee9f7710ec0fc8b93f8763038b01368f2fdcd28be205db6ba21b78d5ecc",
+    "bytes": 1905
+  },
+  {
+    "file": "models/baseline/proverif/oms_p1_ignore_unsigned_fixed.pv",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/proverif/oms_p1_ignore_unsigned_fixed.pv",
+    "sha256": "86a63f5e0541cf355a48521e59d0c34fc0ba3a7583bac97662eddaa26f7392b4",
+    "bytes": 1668
+  },
+  {
+    "file": "models/baseline/proverif/oms_p1_strict.pv",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/proverif/oms_p1_strict.pv",
+    "sha256": "6b0c452c4f1183de2b22eb0d12079e0c45c19be04d46ca80571ca4e9eee0be5d",
+    "bytes": 2220
+  },
+  {
+    "file": "models/baseline/proverif/oms_p2_identity.pv",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/proverif/oms_p2_identity.pv",
+    "sha256": "a76fbf4deb280b7acbf1f0911b621c50aadbbab5983282d0a1f4073efea7a0e6",
+    "bytes": 2382
+  },
+  {
+    "file": "models/baseline/proverif/oms_p3_stateless.pv",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/proverif/oms_p3_stateless.pv",
+    "sha256": "31af1d35e8b66a191097baed52495bb0a11914611da327b4fd7fc0ef426b02bb",
+    "bytes": 1238
+  },
+  {
+    "file": "models/baseline/proverif/oms_p4_tlog.pv",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/proverif/oms_p4_tlog.pv",
+    "sha256": "36c51a44b08815cdc591b7390e87754b8d43fa8c0374c812edf6fed6e928ee42",
+    "bytes": 1735
+  },
+  {
+    "file": "models/baseline/tamarin/oms_p1_ignore_unsigned.spthy",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/tamarin/oms_p1_ignore_unsigned.spthy",
+    "sha256": "ad651b03d8907e0b0393e47808a6e17d823d22c50c96b62999121560e94f1790",
+    "bytes": 1557
+  },
+  {
+    "file": "models/baseline/tamarin/oms_p1_inductive.spthy",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/tamarin/oms_p1_inductive.spthy",
+    "sha256": "b3eb3dfd6a15932f142d0aad265abc65da54988000009039d429feec824eb2b2",
+    "bytes": 4323
+  },
+  {
+    "file": "models/baseline/tamarin/oms_p3_ablA.spthy",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/tamarin/oms_p3_ablA.spthy",
+    "sha256": "506c853b9b6b987a7e7fd4fe96f85c8d9e6895ade81e669599422dca322a37ad",
+    "bytes": 1450
+  },
+  {
+    "file": "models/baseline/tamarin/oms_p3_ablB.spthy",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/tamarin/oms_p3_ablB.spthy",
+    "sha256": "3366302bf9456ffe47e8759f7e9bd368160d1c78053cce10e186eab1420963e3",
+    "bytes": 1805
+  },
+  {
+    "file": "models/baseline/tamarin/oms_p3_base_final.spthy",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/tamarin/oms_p3_base_final.spthy",
+    "sha256": "8c8b5d5cba829c24f4ee3602e3d37fe4c54efbdf063f3900b9c9e84f37f91d05",
+    "bytes": 1812
+  },
+  {
+    "file": "models/baseline/tamarin/oms_p3_fixed_final.spthy",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/tamarin/oms_p3_fixed_final.spthy",
+    "sha256": "1ec75f3768cd6d878ac618076e06c60b626b08c6bc3766468f11def86b89585a",
+    "bytes": 1826
+  },
+  {
+    "file": "models/baseline/tamarin/oms_p4_tlog.spthy",
+    "source_package": "OMS-Reproduction-20261104/baseline/models/tamarin/oms_p4_tlog.spthy",
+    "sha256": "d564624e81062841a56a4d27c30dc585d62a2ef04de4d45565cd7fe6d1bdbf75",
+    "bytes": 1778
+  },
+  {
+    "file": "models/extensions/oms_p1_verify_then_load.spthy",
+    "source_package": "OMS-Reproduction-20261104/extensions/oms_p1_verify_then_load.spthy",
+    "sha256": "fe62a5fd5f3ca65ebbdc1ca0b4833c34266efaa1561033fb6419fa281e59a7d0",
+    "bytes": 5482
+  },
+  {
+    "file": "models/extensions/oms_p2_certificate_identity.spthy",
+    "source_package": "OMS-Reproduction-20261104/extensions/oms_p2_certificate_identity.spthy",
+    "sha256": "d9700363f9fa896f037c2d2018039f6c52566a21331aa9c5ea556caac19cfa3b",
+    "bytes": 1513
+  },
+  {
+    "file": "models/limited-controls/p1_manifest_two.pv",
+    "source_package": "OMS-Completion-20261104/formal/models/p1_manifest_two.pv",
+    "sha256": "9f3569f29fcbfc1b84e3418ac770080e9fe7ec77c7379fab6d5830705515b28f",
+    "bytes": 2546
+  },
+  {
+    "file": "models/limited-controls/p1_unique_names.pv",
+    "source_package": "OMS-Completion-20261104/formal/models/p1_unique_names.pv",
+    "sha256": "e6af7398cff57ee77ba9ef012ba502bae55a4583e86568914c0e534f9f76609d",
+    "bytes": 1092
+  },
+  {
+    "file": "models/limited-controls/toctou_reopen.spthy",
+    "source_package": "OMS-Completion-20261104/formal/models/toctou_reopen.spthy",
+    "sha256": "c3cb22f854472114c33f1778da5f6ec302c3c9f4582132c0f153b6cc45e0e2a9",
+    "bytes": 750
+  },
+  {
+    "file": "models/limited-controls/toctou_snapshot.spthy",
+    "source_package": "OMS-Completion-20261104/formal/models/toctou_snapshot.spthy",
+    "sha256": "082a165c0789b71cea0b438380042a9ad2abff8e13e28f3fca977e0c20c24606",
+    "bytes": 674
+  },
+  {
+    "file": "models/p3/linked-closed17.spthy",
+    "source_package": "OMS-P3-FullPrefix-20261106/proof/success/linked-closed17.spthy",
+    "sha256": "67dd25a674b55727a77802442e50fce8b87513e3a79b4437d905b843df525953",
+    "bytes": 2809
+  },
+  {
+    "file": "proofs/p3/linked-closed17-proof.spthy",
+    "source_package": "OMS-P3-FullPrefix-20261106/proof/author-runner-preflight/linked-closed17/proof.spthy",
+    "sha256": "50a18e319b7d41e27cf2ae9073f1072099c89aa55fb302e72c02fd9e4c7fbcfd",
+    "bytes": 18402
+  },
+  {
+    "file": "models/p3/succ-closed17.spthy",
+    "source_package": "OMS-P3-FullPrefix-20261106/proof/success/succ-closed17.spthy",
+    "sha256": "29699b9c2239a0d729b66694d488b0095adc50ce45ab981e1c90e8c2fd3adf37",
+    "bytes": 2770
+  },
+  {
+    "file": "proofs/p3/succ-closed17-proof.spthy",
+    "source_package": "OMS-P3-FullPrefix-20261106/proof/author-runner-preflight/succ-closed17/proof.spthy",
+    "sha256": "1f3fe28a186a3300d773863662b93cfbf88a57ba48f1ae058241da420db70d52",
+    "bytes": 18504
+  },
+  {
+    "file": "recorded-results/measurements.csv",
+    "source_package": "OMS-Reproduction-20261104/measurements.csv",
+    "sha256": "30803777239004e45612f3e79c8e752d264e76d84dc3bc08e9a775e4a2db1991",
+    "bytes": 4426
+  },
+  {
+    "file": "recorded-results/all-verdicts.csv",
+    "source_package": "OMS-Reproduction-20261104/all-verdicts.csv",
+    "sha256": "ed23de210bf348dcc1a00585f30652ac7d8b5a0430f17c5c2369c233b4aca383",
+    "bytes": 140388
+  },
+  {
+    "file": "recorded-results/environment.json",
+    "source_package": "OMS-Reproduction-20261104/environment.json",
+    "sha256": "f6ef0928bd18877de0a71991d2d269d6d7117f8fa6fe59a6d733a90017c6799a",
+    "bytes": 334
+  },
+  {
+    "file": "recorded-results/model-manifest.json",
+    "source_package": "OMS-Reproduction-20261104/model-manifest.json",
+    "sha256": "a97c63e24d9fb1da773f42d0946887b32e58390074b8be598745ad75cc9683cc",
+    "bytes": 2122
+  },
+  {
+    "file": "recorded-results/tool-manifest.json",
+    "source_package": "OMS-Reproduction-20261104/tool-manifest.json",
+    "sha256": "a5afb984c224f2b11db58fce004fe1043e89dbbc484e66cbe36a81bf739be6f5",
+    "bytes": 662
+  },
+  {
+    "file": "mathematical-prefix-proof-ja.md",
+    "source_package": "OMS-P3-FullPrefix-20261106/proof/数学prefix定理.md",
+    "sha256": "77a7b9978d7022245a364e5015c82198bddce0d040fa81a475a4f8cdfe688a5e",
+    "bytes": 3830
+  },
+  {
+    "file": "p2-correspondence-ja.md",
+    "source_package": "OMS-Completion-20261104/P2_ツール間対応.md",
+    "sha256": "830ed695a022e16d39c0af9f491c93522dc5f716ea1eb12dbaae763547497366",
+    "bytes": 3670
+  },
+  {
+    "file": "figure-metadata.json",
+    "source_package": "OMS-Completion-20261104/measurements/figure-metadata.json",
+    "sha256": "bea8376ed3331a825e40ac1379fb46805e8f6cb5a509688165250e1d862d7167",
+    "bytes": 605
+  },
+  {
+    "file": "measurement-policy.json",
+    "source_package": "OMS-Completion-20261104/measurement-policy.json",
+    "sha256": "dfef1d2835bbae3823eaf9d844e7a29c10b40a9dd6e39d9a00f2e29946d6f72e",
+    "bytes": 1061
+  }
+]

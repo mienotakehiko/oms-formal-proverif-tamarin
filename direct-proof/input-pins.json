@@ -1,0 +1,60 @@
+{
+  "linked": {
+    "model": "models/linked-final-clean.spthy",
+    "sha256": "1fe0ff5f4389c03ba9badb5214ab1e36ede91de89c9fe99cea6f706bca99c404",
+    "queries": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time",
+      "issued_zero_first",
+      "issued_step_cut",
+      "prefix_all_earlier",
+      "prefix_order_exact"
+    ],
+    "historical_record": "runs/06-linked-final-clean/record.json",
+    "historical_proof_sha256": "e559078c6108ff4c7bcbc56418ce23030268137425026ee265a4c0b70b81c5ed"
+  },
+  "succ": {
+    "model": "models/succ-final-clean.spthy",
+    "sha256": "3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4",
+    "queries": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time",
+      "issued_zero_first",
+      "issued_step_cut",
+      "prefix_all_earlier",
+      "prefix_order_exact"
+    ],
+    "historical_record": "runs/07-succ-final-clean/record.json",
+    "historical_proof_sha256": "ccb325a5468f02bda00701855dd0a3b37b556edf06d20f868d0265022a0ffc72"
+  }
+}

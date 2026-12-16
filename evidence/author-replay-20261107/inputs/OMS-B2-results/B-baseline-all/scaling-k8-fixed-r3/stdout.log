@@ -1,0 +1,330 @@
+Process 0 (that is, the initial process):
+{1}new sk: skey;
+{2}out(c, pk(sk));
+(
+    {3}!
+    {4}let sk_1: skey = sk in
+    {5}new w1: bitstring;
+    {6}new w2: bitstring;
+    {7}new w3: bitstring;
+    {8}new w4: bitstring;
+    {9}new w5: bitstring;
+    {10}new w6: bitstring;
+    {11}new w7: bitstring;
+    {12}new w8: bitstring;
+    {13}event Signed(n1,w1);
+    {14}event Signed(n2,w2);
+    {15}event Signed(n3,w3);
+    {16}event Signed(n4,w4);
+    {17}event Signed(n5,w5);
+    {18}event Signed(n6,w6);
+    {19}event Signed(n7,w7);
+    {20}event Signed(n8,w8);
+    {21}let manifest: bitstring = ((n1,h(w1)),(n2,h(w2)),(n3,h(w3)),(n4,h(w4)),(n5,h(w5)),(n6,h(w6)),(n7,h(w7)),(n8,h(w8))) in
+    {22}out(c, (sign(manifest,sk_1),w1,w2,w3,w4,w5,w6,w7,w8))
+) | (
+    {23}!
+    {24}let pkP: pkey = pk(sk) in
+    {25}in(c, (s: bitstring,c1: bitstring,c2: bitstring,c3: bitstring,c4: bitstring,c5: bitstring,c6: bitstring,c7: bitstring,c8: bitstring,fx: bitstring,cx: bitstring));
+    {26}let ((m1: bitstring,d1: bitstring),(m2: bitstring,d2: bitstring),(m3: bitstring,d3: bitstring),(m4: bitstring,d4: bitstring),(m5: bitstring,d5: bitstring),(m6: bitstring,d6: bitstring),(m7: bitstring,d7: bitstring),(m8: bitstring,d8: bitstring)) = checksign(s,pkP) in
+    {27}if ((m1 = n1) && ((h(c1) = d1) && ((m2 = n2) && ((h(c2) = d2) && ((m3 = n3) && ((h(c3) = d3) && ((m4 = n4) && ((h(c4) = d4) && ((m5 = n5) && ((h(c5) = d5) && ((m6 = n6) && ((h(c6) = d6) && ((m7 = n7) && ((h(c7) = d7) && ((m8 = n8) && (h(c8) = d8)))))))))))))))) then
+    {28}if ((fx ≠ n1) && ((fx ≠ n2) && ((fx ≠ n3) && ((fx ≠ n4) && ((fx ≠ n5) && ((fx ≠ n6) && ((fx ≠ n7) && (fx ≠ n8)))))))) then
+    {29}event Load(n1,c1);
+    {30}event Load(n2,c2);
+    {31}event Load(n3,c3);
+    {32}event Load(n4,c4);
+    {33}event Load(n5,c5);
+    {34}event Load(n6,c6);
+    {35}event Load(n7,c7);
+    {36}event Load(n8,c8);
+    {37}event Accept
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new sk: skey;
+{2}out(c, pk(sk));
+(
+    {3}!
+    {5}new w1: bitstring;
+    {6}new w2: bitstring;
+    {7}new w3: bitstring;
+    {8}new w4: bitstring;
+    {9}new w5: bitstring;
+    {10}new w6: bitstring;
+    {11}new w7: bitstring;
+    {12}new w8: bitstring;
+    {13}event Signed(n1,w1);
+    {14}event Signed(n2,w2);
+    {15}event Signed(n3,w3);
+    {16}event Signed(n4,w4);
+    {17}event Signed(n5,w5);
+    {18}event Signed(n6,w6);
+    {19}event Signed(n7,w7);
+    {20}event Signed(n8,w8);
+    {21}let manifest: bitstring = ((n1,h(w1)),(n2,h(w2)),(n3,h(w3)),(n4,h(w4)),(n5,h(w5)),(n6,h(w6)),(n7,h(w7)),(n8,h(w8))) in
+    {4}let sk_1: skey = sk in
+    {22}out(c, (sign(manifest,sk_1),w1,w2,w3,w4,w5,w6,w7,w8))
+) | (
+    {23}!
+    {25}in(c, (s: bitstring,c1: bitstring,c2: bitstring,c3: bitstring,c4: bitstring,c5: bitstring,c6: bitstring,c7: bitstring,c8: bitstring,fx: bitstring,cx: bitstring));
+    {24}let pkP: pkey = pk(sk) in
+    {26}let ((m1: bitstring,d1: bitstring),(m2: bitstring,d2: bitstring),(m3: bitstring,d3: bitstring),(m4: bitstring,d4: bitstring),(m5: bitstring,d5: bitstring),(m6: bitstring,d6: bitstring),(m7: bitstring,d7: bitstring),(m8: bitstring,d8: bitstring)) = checksign(s,pkP) in
+    {27}if ((m1 = n1) && ((h(c1) = d1) && ((m2 = n2) && ((h(c2) = d2) && ((m3 = n3) && ((h(c3) = d3) && ((m4 = n4) && ((h(c4) = d4) && ((m5 = n5) && ((h(c5) = d5) && ((m6 = n6) && ((h(c6) = d6) && ((m7 = n7) && ((h(c7) = d7) && ((m8 = n8) && (h(c8) = d8)))))))))))))))) then
+    {28}if ((fx ≠ n1) && ((fx ≠ n2) && ((fx ≠ n3) && ((fx ≠ n4) && ((fx ≠ n5) && ((fx ≠ n6) && ((fx ≠ n7) && (fx ≠ n8)))))))) then
+    {29}event Load(n1,c1);
+    {30}event Load(n2,c2);
+    {31}event Load(n3,c3);
+    {32}event Load(n4,c4);
+    {33}event Load(n5,c5);
+    {34}event Load(n6,c6);
+    {35}event Load(n7,c7);
+    {36}event Load(n8,c8);
+    {37}event Accept
+)
+
+-- Query event(Load(n,x)) ==> event(Signed(n,x)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 75 rules (34 with conclusion selected). Queue: 16 rules.
+Starting query event(Load(n,x)) ==> event(Signed(n,x))
+goal reachable: b-event(Signed(n8[],w8_1)) && b-event(Signed(n7[],w7_1)) && b-event(Signed(n6[],w6_1)) && b-event(Signed(n5[],w5_1)) && b-event(Signed(n4[],w4_1)) && b-event(Signed(n3[],w3_1)) && b-event(Signed(n2[],w2_1)) && b-event(Signed(n1[],w1_1)) -> event(Load(n8[],w8_1))
+Abbreviations:
+w8_1 = w8[!1 = @sid]
+w7_1 = w7[!1 = @sid]
+w6_1 = w6[!1 = @sid]
+w5_1 = w5[!1 = @sid]
+w4_1 = w4[!1 = @sid]
+w3_1 = w3[!1 = @sid]
+w2_1 = w2[!1 = @sid]
+w1_1 = w1[!1 = @sid]
+goal reachable: b-event(Signed(n8[],w8_1)) && b-event(Signed(n7[],w7_1)) && b-event(Signed(n6[],w6_1)) && b-event(Signed(n5[],w5_1)) && b-event(Signed(n4[],w4_1)) && b-event(Signed(n3[],w3_1)) && b-event(Signed(n2[],w2_1)) && b-event(Signed(n1[],w1_1)) -> event(Load(n7[],w7_1))
+Abbreviations:
+w7_1 = w7[!1 = @sid]
+w8_1 = w8[!1 = @sid]
+w6_1 = w6[!1 = @sid]
+w5_1 = w5[!1 = @sid]
+w4_1 = w4[!1 = @sid]
+w3_1 = w3[!1 = @sid]
+w2_1 = w2[!1 = @sid]
+w1_1 = w1[!1 = @sid]
+goal reachable: b-event(Signed(n8[],w8_1)) && b-event(Signed(n7[],w7_1)) && b-event(Signed(n6[],w6_1)) && b-event(Signed(n5[],w5_1)) && b-event(Signed(n4[],w4_1)) && b-event(Signed(n3[],w3_1)) && b-event(Signed(n2[],w2_1)) && b-event(Signed(n1[],w1_1)) -> event(Load(n6[],w6_1))
+Abbreviations:
+w6_1 = w6[!1 = @sid]
+w8_1 = w8[!1 = @sid]
+w7_1 = w7[!1 = @sid]
+w5_1 = w5[!1 = @sid]
+w4_1 = w4[!1 = @sid]
+w3_1 = w3[!1 = @sid]
+w2_1 = w2[!1 = @sid]
+w1_1 = w1[!1 = @sid]
+goal reachable: b-event(Signed(n8[],w8_1)) && b-event(Signed(n7[],w7_1)) && b-event(Signed(n6[],w6_1)) && b-event(Signed(n5[],w5_1)) && b-event(Signed(n4[],w4_1)) && b-event(Signed(n3[],w3_1)) && b-event(Signed(n2[],w2_1)) && b-event(Signed(n1[],w1_1)) -> event(Load(n5[],w5_1))
+Abbreviations:
+w5_1 = w5[!1 = @sid]
+w8_1 = w8[!1 = @sid]
+w7_1 = w7[!1 = @sid]
+w6_1 = w6[!1 = @sid]
+w4_1 = w4[!1 = @sid]
+w3_1 = w3[!1 = @sid]
+w2_1 = w2[!1 = @sid]
+w1_1 = w1[!1 = @sid]
+goal reachable: b-event(Signed(n8[],w8_1)) && b-event(Signed(n7[],w7_1)) && b-event(Signed(n6[],w6_1)) && b-event(Signed(n5[],w5_1)) && b-event(Signed(n4[],w4_1)) && b-event(Signed(n3[],w3_1)) && b-event(Signed(n2[],w2_1)) && b-event(Signed(n1[],w1_1)) -> event(Load(n4[],w4_1))
+Abbreviations:
+w4_1 = w4[!1 = @sid]
+w8_1 = w8[!1 = @sid]
+w7_1 = w7[!1 = @sid]
+w6_1 = w6[!1 = @sid]
+w5_1 = w5[!1 = @sid]
+w3_1 = w3[!1 = @sid]
+w2_1 = w2[!1 = @sid]
+w1_1 = w1[!1 = @sid]
+goal reachable: b-event(Signed(n8[],w8_1)) && b-event(Signed(n7[],w7_1)) && b-event(Signed(n6[],w6_1)) && b-event(Signed(n5[],w5_1)) && b-event(Signed(n4[],w4_1)) && b-event(Signed(n3[],w3_1)) && b-event(Signed(n2[],w2_1)) && b-event(Signed(n1[],w1_1)) -> event(Load(n3[],w3_1))
+Abbreviations:
+w3_1 = w3[!1 = @sid]
+w8_1 = w8[!1 = @sid]
+w7_1 = w7[!1 = @sid]
+w6_1 = w6[!1 = @sid]
+w5_1 = w5[!1 = @sid]
+w4_1 = w4[!1 = @sid]
+w2_1 = w2[!1 = @sid]
+w1_1 = w1[!1 = @sid]
+goal reachable: b-event(Signed(n8[],w8_1)) && b-event(Signed(n7[],w7_1)) && b-event(Signed(n6[],w6_1)) && b-event(Signed(n5[],w5_1)) && b-event(Signed(n4[],w4_1)) && b-event(Signed(n3[],w3_1)) && b-event(Signed(n2[],w2_1)) && b-event(Signed(n1[],w1_1)) -> event(Load(n2[],w2_1))
+Abbreviations:
+w2_1 = w2[!1 = @sid]
+w8_1 = w8[!1 = @sid]
+w7_1 = w7[!1 = @sid]
+w6_1 = w6[!1 = @sid]
+w5_1 = w5[!1 = @sid]
+w4_1 = w4[!1 = @sid]
+w3_1 = w3[!1 = @sid]
+w1_1 = w1[!1 = @sid]
+goal reachable: b-event(Signed(n8[],w8_1)) && b-event(Signed(n7[],w7_1)) && b-event(Signed(n6[],w6_1)) && b-event(Signed(n5[],w5_1)) && b-event(Signed(n4[],w4_1)) && b-event(Signed(n3[],w3_1)) && b-event(Signed(n2[],w2_1)) && b-event(Signed(n1[],w1_1)) -> event(Load(n1[],w1_1))
+Abbreviations:
+w1_1 = w1[!1 = @sid]
+w8_1 = w8[!1 = @sid]
+w7_1 = w7[!1 = @sid]
+w6_1 = w6[!1 = @sid]
+w5_1 = w5[!1 = @sid]
+w4_1 = w4[!1 = @sid]
+w3_1 = w3[!1 = @sid]
+w2_1 = w2[!1 = @sid]
+RESULT event(Load(n,x)) ==> event(Signed(n,x)) is true.
+-- Query not event(Accept) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(Accept)
+goal reachable: event(Accept)
+
+Derivation:
+Abbreviations:
+w1_1 = w1[!1 = @sid]
+w2_1 = w2[!1 = @sid]
+w3_1 = w3[!1 = @sid]
+w4_1 = w4[!1 = @sid]
+w5_1 = w5[!1 = @sid]
+w6_1 = w6[!1 = @sid]
+w7_1 = w7[!1 = @sid]
+w8_1 = w8[!1 = @sid]
+
+1. The attacker has some term cx_1.
+attacker(cx_1).
+
+2. The attacker has some term fx_1.
+attacker(fx_1).
+
+3. The message (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1) may be sent to the attacker at output {22}.
+attacker((sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1)).
+
+4. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1).
+Using the function 9-proj-9-tuple the attacker may obtain w8_1.
+attacker(w8_1).
+
+5. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1).
+Using the function 8-proj-9-tuple the attacker may obtain w7_1.
+attacker(w7_1).
+
+6. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1).
+Using the function 7-proj-9-tuple the attacker may obtain w6_1.
+attacker(w6_1).
+
+7. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1).
+Using the function 6-proj-9-tuple the attacker may obtain w5_1.
+attacker(w5_1).
+
+8. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1).
+Using the function 5-proj-9-tuple the attacker may obtain w4_1.
+attacker(w4_1).
+
+9. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1).
+Using the function 4-proj-9-tuple the attacker may obtain w3_1.
+attacker(w3_1).
+
+10. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1).
+Using the function 3-proj-9-tuple the attacker may obtain w2_1.
+attacker(w2_1).
+
+11. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1).
+Using the function 2-proj-9-tuple the attacker may obtain w1_1.
+attacker(w1_1).
+
+12. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1).
+Using the function 1-proj-9-tuple the attacker may obtain sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]).
+attacker(sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[])).
+
+13. By 12, the attacker may know sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]).
+By 11, the attacker may know w1_1.
+By 10, the attacker may know w2_1.
+By 9, the attacker may know w3_1.
+By 8, the attacker may know w4_1.
+By 7, the attacker may know w5_1.
+By 6, the attacker may know w6_1.
+By 5, the attacker may know w7_1.
+By 4, the attacker may know w8_1.
+By 2, the attacker may know fx_1.
+By 1, the attacker may know cx_1.
+Using the function 11-tuple the attacker may obtain (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1,fx_1,cx_1).
+attacker((sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1,fx_1,cx_1)).
+
+14. The message (sign(((n1[],h(w1_1)),(n2[],h(w2_1)),(n3[],h(w3_1)),(n4[],h(w4_1)),(n5[],h(w5_1)),(n6[],h(w6_1)),(n7[],h(w7_1)),(n8[],h(w8_1))),sk[]),w1_1,w2_1,w3_1,w4_1,w5_1,w6_1,w7_1,w8_1,fx_1,cx_1) that the attacker may have by 13 may be received at input {25}.
+We have fx_1 ≠ n8[] && fx_1 ≠ n7[] && fx_1 ≠ n6[] && fx_1 ≠ n5[] && fx_1 ≠ n4[] && fx_1 ≠ n3[] && fx_1 ≠ n2[] && fx_1 ≠ n1[].
+So event Accept may be executed at {37}.
+event(Accept).
+
+15. By 14, event(Accept).
+The goal is reached, represented in the following fact:
+event(Accept).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk: skey creating sk_2 at {1}
+
+out(c, ~M) with ~M = pk(sk_2) at {2}
+
+new w1: bitstring creating w1_2 at {5} in copy a
+
+new w2: bitstring creating w2_2 at {6} in copy a
+
+new w3: bitstring creating w3_2 at {7} in copy a
+
+new w4: bitstring creating w4_2 at {8} in copy a
+
+new w5: bitstring creating w5_2 at {9} in copy a
+
+new w6: bitstring creating w6_2 at {10} in copy a
+
+new w7: bitstring creating w7_2 at {11} in copy a
+
+new w8: bitstring creating w8_2 at {12} in copy a
+
+event Signed(n1,w1_2) at {13} in copy a
+
+event Signed(n2,w2_2) at {14} in copy a
+
+event Signed(n3,w3_2) at {15} in copy a
+
+event Signed(n4,w4_2) at {16} in copy a
+
+event Signed(n5,w5_2) at {17} in copy a
+
+event Signed(n6,w6_2) at {18} in copy a
+
+event Signed(n7,w7_2) at {19} in copy a
+
+event Signed(n8,w8_2) at {20} in copy a
+
+out(c, (~M_1,~M_2,~M_3,~M_4,~M_5,~M_6,~M_7,~M_8,~M_9)) with ~M_1 = sign(((n1,h(w1_2)),(n2,h(w2_2)),(n3,h(w3_2)),(n4,h(w4_2)),(n5,h(w5_2)),(n6,h(w6_2)),(n7,h(w7_2)),(n8,h(w8_2))),sk_2), ~M_2 = w1_2, ~M_3 = w2_2, ~M_4 = w3_2, ~M_5 = w4_2, ~M_6 = w5_2, ~M_7 = w6_2, ~M_8 = w7_2, ~M_9 = w8_2 at {22} in copy a
+
+in(c, (~M_1,~M_2,~M_3,~M_4,~M_5,~M_6,~M_7,~M_8,~M_9,a_1,a_2)) with ~M_1 = sign(((n1,h(w1_2)),(n2,h(w2_2)),(n3,h(w3_2)),(n4,h(w4_2)),(n5,h(w5_2)),(n6,h(w6_2)),(n7,h(w7_2)),(n8,h(w8_2))),sk_2), ~M_2 = w1_2, ~M_3 = w2_2, ~M_4 = w3_2, ~M_5 = w4_2, ~M_6 = w5_2, ~M_7 = w6_2, ~M_8 = w7_2, ~M_9 = w8_2 at {25} in copy a_3
+
+event Load(n1,w1_2) at {29} in copy a_3
+
+event Load(n2,w2_2) at {30} in copy a_3
+
+event Load(n3,w3_2) at {31} in copy a_3
+
+event Load(n4,w4_2) at {32} in copy a_3
+
+event Load(n5,w5_2) at {33} in copy a_3
+
+event Load(n6,w6_2) at {34} in copy a_3
+
+event Load(n7,w7_2) at {35} in copy a_3
+
+event Load(n8,w8_2) at {36} in copy a_3
+
+event Accept at {37} in copy a_3 (goal)
+
+The event Accept is executed at {37} in copy a_3.
+A trace has been found.
+RESULT not event(Accept) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(Load(n,x)) ==> event(Signed(n,x)) is true.
+
+Query not event(Accept) is false.
+
+--------------------------------------------------------------
+

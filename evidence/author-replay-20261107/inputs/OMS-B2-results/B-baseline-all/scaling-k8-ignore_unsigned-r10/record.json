@@ -1,0 +1,29 @@
+{
+  "mode": "execute",
+  "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r10/record.json",
+  "model_sha256": "d924a99bfc5effed5f04bc4d9ac5287590be266203962695be351ac62617aff4",
+  "argv": [
+    "/home/author/oms-cold-check/tools-B-full/proverif/proverif2.05/proverif",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/generated/p1_k8_ignore_unsigned.pv"
+  ],
+  "recorded_limit_s": 90,
+  "recorded_result_not_reestablished": true,
+  "started_utc": "2026-11-06T12:07:50.270355+00:00",
+  "command": [
+    "/home/author/oms-cold-check/tools-B-full/proverif/proverif2.05/proverif",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/generated/p1_k8_ignore_unsigned.pv"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/author/oms-cold-check/B-baseline-all/scaling-k8-ignore_unsigned-r10/resources.txt",
+    "/home/author/oms-cold-check/tools-B-full/proverif/proverif2.05/proverif",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/generated/p1_k8_ignore_unsigned.pv"
+  ],
+  "tool_sha256": "5431d9e70552796a949673295f118aa11f7da5954abc4e4412e69b58e9e4d2a7",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 0.033051122000188116,
+  "status": "unclassified; inspect full output; no automatic safety verdict"
+}

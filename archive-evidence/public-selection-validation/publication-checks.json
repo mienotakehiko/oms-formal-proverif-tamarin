@@ -1,0 +1,79 @@
+{
+  "scope": "Candidate selection and existing offline entrypoints; no prover/CLI experiments; no inventory/checksum generation",
+  "source_files": 3279,
+  "copied_files": 3274,
+  "same_path_copies": 3248,
+  "archived_copies": 26,
+  "excluded_files": 5,
+  "copy_byte_mismatches": [],
+  "source_stat_changes": [],
+  "source_new_files": [],
+  "formal_plans_resolved": 529,
+  "nonformal_or_version_records_refused": 3,
+  "formal_plan_errors": [],
+  "navigation_rows": 15,
+  "navigation_errors": [],
+  "entrypoint_checks": [
+    {
+      "argv": [
+        "run.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: run.py [-h] [--record RECORD] [--proverif PROVERIF] [--tamarin TAMARIN]\n              [--maude MAUDE] [--out OUT] [--execute]\n\nRelocatable, opt-in replay of ONE recorded formal invocation. Default is read-\nonly.\n\noptions:\n  -h, --help           show this help message and exit\n  --record RECORD      package-relative path to record.json\n  --proverif PROVERIF\n  --tamarin TAMARIN\n  --maude MAUDE\n  --out OUT            new output directory; outside sources/ required\n  --execute            opt-in replay; omit for dry run\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "direct_runner.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: direct_runner.py [-h] [--execute] [--tamarin TAMARIN] [--maude MAUDE]\n                        [--out OUT]\n\nPinned clean-input ALL-21 replay. Dry-run by default; runs both sequentially.\n\noptions:\n  -h, --help         show this help message and exit\n  --execute\n  --tamarin TAMARIN\n  --maude MAUDE\n  --out OUT\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "direct_runner.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"mode\": \"dry-run\",\n  \"plans\": [\n    {\n      \"model\": \"linked\",\n      \"sha256\": \"1fe0ff5f4389c03ba9badb5214ab1e36ede91de89c9fe99cea6f706bca99c404\",\n      \"command\": [\n        \"tamarin-prover\",\n        \"/home/user/workspace/OMS-Public-Reproduction-20261106/direct-proof/models/linked-final-clean.spthy\",\n        \"--prove\",\n        \"--with-maude=maude\",\n        \"--heuristic=s\",\n        \"--bound=24\",\n        \"--output=/home/user/workspace/OMS-Public-Reproduction-20261106/new-direct-runs/linked/proof.spthy\",\n        \"--output-json=/home/user/workspace/OMS-Public-Reproduction-20261106/new-direct-runs/linked/traces.json\",\n        \"+RTS\",\n        \"-N1\",\n        \"-M600m\",\n        \"-RTS\"\n      ],\n      \"queries\": [\n        \"key_secret\",\n        \"signature_origin\",\n        \"hwm_key_origin\",\n        \"issued_unique\",\n        \"issued_nonzero\",\n        \"issued_outgoing_unique\",\n        \"issued_edge_order\",\n        \"authenticated_predecessor\",\n        \"installed_nonzero\",\n        \"no_reinstall\",\n        \"installed_predecessor\",\n        \"no_revisit\",\n        \"honest_three\",\n        \"issued_predecessor\",\n        \"prefix_predecessor\",\n        \"one_issued_per_time\",\n        \"one_installed_per_time\",\n        \"issued_zero_first\",\n        \"issued_step_cut\",\n        \"prefix_all_earlier\",\n        \"prefix_order_exact\"\n      ],\n      \"input_has_existing_proof\": false\n    },\n    {\n      \"model\": \"succ\",\n      \"sha256\": \"3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4\",\n      \"command\": [\n        \"tamarin-prover\",\n        \"/home/user/workspace/OMS-Public-Reproduction-20261106/direct-proof/models/succ-final-clean.spthy\",\n        \"--prove\",\n        \"--with-maude=maude\",\n        \"--heuristic=s\",\n        \"--bound=24\",\n        \"--output=/home/user/workspace/OMS-Public-Reproduction-20261106/new-direct-runs/succ/proof.spthy\",\n        \"--output-json=/home/user/workspace/OMS-Public-Reproduction-20261106/new-direct-runs/succ/traces.json\",\n        \"+RTS\",\n        \"-N1\",\n        \"-M600m\",\n        \"-RTS\"\n      ],\n      \"queries\": [\n        \"key_secret\",\n        \"signature_origin\",\n        \"hwm_key_origin\",\n        \"issued_unique\",\n        \"issued_nonzero\",\n        \"issued_outgoing_unique\",\n        \"issued_edge_order\",\n        \"authenticated_predecessor\",\n        \"installed_nonzero\",\n        \"no_reinstall\",\n        \"installed_predecessor\",\n        \"no_revisit\",\n        \"honest_three\",\n        \"issued_predecessor\",\n        \"prefix_predecessor\",\n        \"one_issued_per_time\",\n        \"one_installed_per_time\",\n        \"issued_zero_first\",\n        \"issued_step_cut\",\n        \"prefix_all_earlier\",\n        \"prefix_order_exact\"\n      ],\n      \"input_has_existing_proof\": false\n    }\n  ],\n  \"parent_audit\": \"completed static; see direct-proof/audit; no independent replay\",\n  \"author_rerun_performed\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "adapters/filesystem_runner.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: filesystem_runner.py [-h] [--run-id RUN_ID]\n\noptions:\n  -h, --help       show this help message and exit\n  --run-id RUN_ID\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "run.py",
+        "--record",
+        "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r1/record.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"mode\": \"dry-run\",\n  \"record\": \"sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r1/record.json\",\n  \"model_sha256\": \"b3eb3dfd6a15932f142d0aad265abc65da54988000009039d429feec824eb2b2\",\n  \"argv\": [\n    \"tamarin-prover\",\n    \"--with-maude=maude\",\n    \"--prove\",\n    \"/home/user/workspace/OMS-Public-Reproduction-20261106/sources/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p1_inductive.spthy\",\n    \"+RTS\",\n    \"-N1\",\n    \"-M900m\",\n    \"-RTS\"\n  ],\n  \"recorded_limit_s\": 60,\n  \"recorded_result_not_reestablished\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "run.py",
+        "--record",
+        "sources/OMS-P3-FullPrefix-20261106/proof/runs/09-linked-clean/record.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"mode\": \"dry-run\",\n  \"record\": \"sources/OMS-P3-FullPrefix-20261106/proof/runs/09-linked-clean/record.json\",\n  \"model_sha256\": \"67dd25a674b55727a77802442e50fce8b87513e3a79b4437d905b843df525953\",\n  \"argv\": [\n    \"tamarin-prover\",\n    \"/home/user/workspace/OMS-Public-Reproduction-20261106/sources/OMS-P3-FullPrefix-20261106/proof/models/linked-closed17.spthy\",\n    \"--prove\",\n    \"--with-maude=maude\",\n    \"--heuristic=s\",\n    \"--bound=18\",\n    \"--output=/home/user/workspace/OMS-Public-Reproduction-20261106/new-runs/09-linked-clean/proof.spthy\",\n    \"--output-json=/home/user/workspace/OMS-Public-Reproduction-20261106/new-runs/09-linked-clean/traces.json\",\n    \"+RTS\",\n    \"-N1\",\n    \"-M650m\",\n    \"-RTS\"\n  ],\n  \"recorded_limit_s\": 45,\n  \"recorded_result_not_reestablished\": true\n}\n",
+      "stderr": ""
+    }
+  ],
+  "new_prover_or_cli_experiments": false,
+  "git_operations": false,
+  "permissions_changed_on_source": false,
+  "source_read_only_mode": "All source access read-only by procedure; no filesystem chmod/immutable flag applied, to avoid altering original permissions.",
+  "new_inventory_or_checksum_generated": false,
+  "parent_owned_paths_written": false
+}

@@ -1,0 +1,9 @@
+{
+  "commit": "49285522a7dfe1ae6ae51f9db2b183029727325a",
+  "tree_url": "https://api.github.com/repos/sigstore/model-transparency/git/trees/49285522a7dfe1ae6ae51f9db2b183029727325a?recursive=1",
+  "tree_truncated": false,
+  "notice_paths": [],
+  "license_url": "https://raw.githubusercontent.com/sigstore/model-transparency/49285522a7dfe1ae6ae51f9db2b183029727325a/LICENSE",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "scope": "fixed repository tree; not all downstream distributions; owner review remains"
+}

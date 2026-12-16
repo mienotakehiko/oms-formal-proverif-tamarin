@@ -1,0 +1,91 @@
+{
+  "mode": "dry-run",
+  "plans": [
+    {
+      "model": "linked",
+      "sha256": "1fe0ff5f4389c03ba9badb5214ab1e36ede91de89c9fe99cea6f706bca99c404",
+      "command": [
+        "tamarin-prover",
+        "/home/author/oms-cold-check/repo-B/direct-proof/models/linked-final-clean.spthy",
+        "--prove",
+        "--with-maude=maude",
+        "--heuristic=s",
+        "--bound=24",
+        "--output=/home/author/oms-cold-check/repo-B/new-direct-runs/linked/proof.spthy",
+        "--output-json=/home/author/oms-cold-check/repo-B/new-direct-runs/linked/traces.json",
+        "+RTS",
+        "-N1",
+        "-M600m",
+        "-RTS"
+      ],
+      "queries": [
+        "key_secret",
+        "signature_origin",
+        "hwm_key_origin",
+        "issued_unique",
+        "issued_nonzero",
+        "issued_outgoing_unique",
+        "issued_edge_order",
+        "authenticated_predecessor",
+        "installed_nonzero",
+        "no_reinstall",
+        "installed_predecessor",
+        "no_revisit",
+        "honest_three",
+        "issued_predecessor",
+        "prefix_predecessor",
+        "one_issued_per_time",
+        "one_installed_per_time",
+        "issued_zero_first",
+        "issued_step_cut",
+        "prefix_all_earlier",
+        "prefix_order_exact"
+      ],
+      "input_has_existing_proof": false
+    },
+    {
+      "model": "succ",
+      "sha256": "3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4",
+      "command": [
+        "tamarin-prover",
+        "/home/author/oms-cold-check/repo-B/direct-proof/models/succ-final-clean.spthy",
+        "--prove",
+        "--with-maude=maude",
+        "--heuristic=s",
+        "--bound=24",
+        "--output=/home/author/oms-cold-check/repo-B/new-direct-runs/succ/proof.spthy",
+        "--output-json=/home/author/oms-cold-check/repo-B/new-direct-runs/succ/traces.json",
+        "+RTS",
+        "-N1",
+        "-M600m",
+        "-RTS"
+      ],
+      "queries": [
+        "key_secret",
+        "signature_origin",
+        "hwm_key_origin",
+        "issued_unique",
+        "issued_nonzero",
+        "issued_outgoing_unique",
+        "issued_edge_order",
+        "authenticated_predecessor",
+        "installed_nonzero",
+        "no_reinstall",
+        "installed_predecessor",
+        "no_revisit",
+        "honest_three",
+        "issued_predecessor",
+        "prefix_predecessor",
+        "one_issued_per_time",
+        "one_installed_per_time",
+        "issued_zero_first",
+        "issued_step_cut",
+        "prefix_all_earlier",
+        "prefix_order_exact"
+      ],
+      "input_has_existing_proof": false
+    }
+  ],
+  "parent_audit": "completed static; see direct-proof/audit; no independent replay",
+  "author_rerun_performed": false
+}

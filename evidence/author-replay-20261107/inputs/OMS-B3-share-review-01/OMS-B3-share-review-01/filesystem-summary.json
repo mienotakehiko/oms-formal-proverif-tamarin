@@ -1,0 +1,48 @@
+{
+  "status": "completed",
+  "cases": [
+    {
+      "case": "stable",
+      "checks_passed": true
+    },
+    {
+      "case": "overwrite",
+      "checks_passed": true
+    },
+    {
+      "case": "atomic-replace",
+      "checks_passed": true
+    },
+    {
+      "case": "symlink-target-content",
+      "checks_passed": true
+    },
+    {
+      "case": "symlink-retarget",
+      "checks_passed": true
+    },
+    {
+      "case": "symlink-default-policy",
+      "checks_passed": true
+    },
+    {
+      "case": "signature-tamper",
+      "checks_passed": true
+    },
+    {
+      "case": "shards-auto-config-error",
+      "checks_passed": true
+    },
+    {
+      "case": "shards-minimal",
+      "checks_passed": true
+    },
+    {
+      "case": "strict-parser-guards",
+      "checks_passed": true
+    }
+  ],
+  "case_count": 10,
+  "parser_guard_count": 11,
+  "source_fingerprints_unchanged": true
+}

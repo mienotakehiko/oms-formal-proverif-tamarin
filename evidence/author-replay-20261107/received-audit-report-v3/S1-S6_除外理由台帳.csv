@@ -1,0 +1,7 @@
+﻿case,archived_category,archived_returncode,public_replay_status,withheld_input_reason,scope_limitation
+S1-valid,accepted-cryptographic-verification,0,NOT_REEXECUTED,original authorized bundle/model and identity/issuer policy withheld,archival rc0; unresolved trust-root warning
+S2-wrong-identity,identity-policy-rejection,1,NOT_REEXECUTED,original authorized bundle/model and independent expected identity withheld,archival mismatch only
+S3-wrong-issuer,issuer-policy-rejection,1,NOT_REEXECUTED,original authorized bundle/model and independent expected issuer withheld,archival mismatch only
+S4-changed-listed-bytes,fixture-digest-mismatch,1,NOT_REEXECUTED,original signed model/bundle pair withheld,digest mismatch recorded
+S5-missing-log-evidence,bundle-structural-parse-rejection,1,NOT_REEXECUTED,original bundle containing authorized log entry withheld,structure rejection; not cryptographic log proof
+S6-changed-inclusion-proof,cryptographic-merkle-inclusion-rejection,1,NOT_REEXECUTED,original authorized log proof/trust context withheld,invalid root hash recorded; not external log-monitoring guarantee

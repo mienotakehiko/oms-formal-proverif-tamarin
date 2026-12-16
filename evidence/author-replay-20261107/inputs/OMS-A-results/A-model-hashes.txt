@@ -1,0 +1,2 @@
+1fe0ff5f4389c03ba9badb5214ab1e36ede91de89c9fe99cea6f706bca99c404  direct-proof/models/linked-final-clean.spthy
+3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4  direct-proof/models/succ-final-clean.spthy

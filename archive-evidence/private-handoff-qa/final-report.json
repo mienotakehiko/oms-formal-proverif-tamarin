@@ -1,0 +1,264 @@
+{
+  "date": "2026-11-06",
+  "handoff": "private archive; not publication; no external repository/DOI",
+  "work_scope": "only new reproduction directory; no manuscript/figure edits",
+  "baseline": {
+    "baseline_run_records": 487,
+    "baseline_verdict_rows": 1289,
+    "baseline_measurement_groups": 47,
+    "all_verdicts_exact_row_multiset_match": true,
+    "all_measurement_fields_match": true,
+    "all_generated_match": true,
+    "total_selected_record_json": 532,
+    "selected_record_count_scope": "532 under historical sources/ only; latest direct-proof/ has 7 additional saved runs, listed separately"
+  },
+  "source_preservation": {
+    "compared": 3138,
+    "mismatches": 0,
+    "email_redacted_copies": 11
+  },
+  "formal_plan_checks": {
+    "resolved": 529,
+    "nonformal_version_records": 3,
+    "prover_executed": false
+  },
+  "relocation_passed": true,
+  "secret_scan": {
+    "result": "no candidate secrets or forbidden files detected",
+    "files_scanned": 3275,
+    "findings": 0,
+    "unresolved_manual_reviews": 0,
+    "limitation": "Heuristic scan cannot prove absence of arbitrary encodings/secrets or confer redistribution rights. Paths/field names mentioning private keys in historical commands are not key bytes."
+  },
+  "p3": {
+    "OMS-P3-FullPrefix-20261106": {
+      "saved_attempts": 10,
+      "wall_seconds_sum_from_raw": 181.5886935880044,
+      "timeout_count": 3,
+      "note": "No rerun; all failed/unfinished attempts retained; count not added to baseline measurements"
+    },
+    "OMS-P3-PrefixClosure-20261106": {
+      "saved_attempts": 8,
+      "wall_seconds_sum_from_raw": 149.70428312700824,
+      "timeout_count": 1,
+      "note": "No rerun; all failed/unfinished attempts retained; count not added to baseline measurements"
+    }
+  },
+  "remaining_conditions": [
+    "Install and version/hash-check external provers/Maude/GNU time; no shipped binaries or venvs",
+    "Implementation replay requires isolated environments and newly generated ephemeral local keys; adapters only statically/help tested",
+    "E4c/d require separate pinned commit CLI; normal 1.1.1 alone skips those cases",
+    "Sigstore cryptographic replay needs separately authorized withheld bundle/model/expected identity+issuer; no one-command full reproduction",
+    "Fresh signing requires owner/CI OIDC interaction; verifying an existing authorized bundle does not require fresh login but may require network trust retrieval",
+    "No public URL or DOI created; approved confidential reviewer delivery and rights review remain necessary",
+    "Author/independent prover replay not performed; pristine source build and concrete implementation/crash refinement are not certified. Independent static audit and bound semantics audit are completed, not pending conditions"
+  ],
+  "inventory_convention": "inventory.json and SHA256SUMS exclude themselves and delivery/ to avoid circular hashes. Outer ZIP hash in delivery/archive-report.json.",
+  "direct_latest21": {
+    "runs": [
+      {
+        "run": "01-linked-BS",
+        "record": "direct-proof/runs/01-linked-BS/record.json",
+        "input": "direct-proof/runs/01-linked-BS/input.spthy",
+        "proof": "direct-proof/runs/01-linked-BS/proof.spthy",
+        "queries": 19,
+        "wall_seconds_unchanged": 5.236179797000659,
+        "all_closed_static": true
+      },
+      {
+        "run": "02-linked-G-BS",
+        "record": "direct-proof/runs/02-linked-G-BS/record.json",
+        "input": "direct-proof/runs/02-linked-G-BS/input.spthy",
+        "proof": "direct-proof/runs/02-linked-G-BS/proof.spthy",
+        "queries": 20,
+        "wall_seconds_unchanged": 8.358109004002472,
+        "all_closed_static": true
+      },
+      {
+        "run": "03-succ-G-BS",
+        "record": "direct-proof/runs/03-succ-G-BS/record.json",
+        "input": "direct-proof/runs/03-succ-G-BS/input.spthy",
+        "proof": "direct-proof/runs/03-succ-G-BS/proof.spthy",
+        "queries": 20,
+        "wall_seconds_unchanged": 3.381349611998303,
+        "all_closed_static": true
+      },
+      {
+        "run": "04-linked-GO",
+        "record": "direct-proof/runs/04-linked-GO/record.json",
+        "input": "direct-proof/runs/04-linked-GO/input.spthy",
+        "proof": "direct-proof/runs/04-linked-GO/proof.spthy",
+        "queries": 21,
+        "wall_seconds_unchanged": 8.751612183994439,
+        "all_closed_static": true
+      },
+      {
+        "run": "05-succ-GO",
+        "record": "direct-proof/runs/05-succ-GO/record.json",
+        "input": "direct-proof/runs/05-succ-GO/input.spthy",
+        "proof": "direct-proof/runs/05-succ-GO/proof.spthy",
+        "queries": 21,
+        "wall_seconds_unchanged": 3.381548407000082,
+        "all_closed_static": true
+      },
+      {
+        "run": "06-linked-final-clean",
+        "record": "direct-proof/runs/06-linked-final-clean/record.json",
+        "input": "direct-proof/runs/06-linked-final-clean/input.spthy",
+        "proof": "direct-proof/runs/06-linked-final-clean/proof.spthy",
+        "queries": 21,
+        "wall_seconds_unchanged": 4.585895917000016,
+        "all_closed_static": true
+      },
+      {
+        "run": "07-succ-final-clean",
+        "record": "direct-proof/runs/07-succ-final-clean/record.json",
+        "input": "direct-proof/runs/07-succ-final-clean/input.spthy",
+        "proof": "direct-proof/runs/07-succ-final-clean/proof.spthy",
+        "queries": 21,
+        "wall_seconds_unchanged": 3.17734704400209,
+        "all_closed_static": true
+      }
+    ],
+    "attempts": 7,
+    "raw_wall_sum": 36.87204196499806,
+    "latest_final_clean": {
+      "linked": {
+        "model": "models/linked-final-clean.spthy",
+        "sha256": "1fe0ff5f4389c03ba9badb5214ab1e36ede91de89c9fe99cea6f706bca99c404",
+        "queries": [
+          "key_secret",
+          "signature_origin",
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "no_revisit",
+          "honest_three",
+          "issued_predecessor",
+          "prefix_predecessor",
+          "one_issued_per_time",
+          "one_installed_per_time",
+          "issued_zero_first",
+          "issued_step_cut",
+          "prefix_all_earlier",
+          "prefix_order_exact"
+        ],
+        "historical_record": "runs/06-linked-final-clean/record.json",
+        "historical_proof_sha256": "e559078c6108ff4c7bcbc56418ce23030268137425026ee265a4c0b70b81c5ed"
+      },
+      "succ": {
+        "model": "models/succ-final-clean.spthy",
+        "sha256": "3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4",
+        "queries": [
+          "key_secret",
+          "signature_origin",
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "no_revisit",
+          "honest_three",
+          "issued_predecessor",
+          "prefix_predecessor",
+          "one_issued_per_time",
+          "one_installed_per_time",
+          "issued_zero_first",
+          "issued_step_cut",
+          "prefix_all_earlier",
+          "prefix_order_exact"
+        ],
+        "historical_record": "runs/07-succ-final-clean/record.json",
+        "historical_proof_sha256": "ccb325a5468f02bda00701855dd0a3b37b556edf06d20f868d0265022a0ffc72"
+      }
+    },
+    "source_and_copy_hashes_match": true,
+    "parent_independent_audit": "completed static independent audit; no blocking issue found within scope; not independent prover replay",
+    "bound_semantics_audit": "saved help states proof depth bound, not a 24-update/transition/session limit; same-hash help provenance and pristine source build not certified",
+    "author_rerun_performed": false,
+    "prover_executed_this_turn": false,
+    "independent_audit_path": "direct-proof/audit/direct-proof-independent-audit.md",
+    "raw_record_explanations": "direct-proof/AUDIT-ADDENDUM.md"
+  },
+  "audit_completion": {
+    "independent_static_audit": "completed; no blocking issue within scope",
+    "bound_semantics_audit": "completed; proof-search depth bound, not a trace/update/session limit",
+    "author_rerun_performed": false,
+    "independent_prover_rerun_performed": false
+  },
+  "audit_addendum_qa": {
+    "raw_and_audit_files_hash_checked": 95,
+    "hash_mismatches": [],
+    "standalone_version_maude_failure_preserved": true,
+    "final_proof_checks": [
+      {
+        "model": "linked",
+        "sources": {
+          "key_secret": {
+            "metadata_null": true,
+            "proof_induction": true
+          },
+          "signature_origin": {
+            "metadata_null": true,
+            "proof_induction": true
+          }
+        },
+        "G_induction": true,
+        "O_simplify": true,
+        "git_in_final_proof": true,
+        "explicit_maude": true,
+        "stderr_maude_checks_ok": true,
+        "record_exit_zero": true
+      },
+      {
+        "model": "succ",
+        "sources": {
+          "key_secret": {
+            "metadata_null": true,
+            "proof_induction": true
+          },
+          "signature_origin": {
+            "metadata_null": true,
+            "proof_induction": true
+          }
+        },
+        "G_induction": true,
+        "O_simplify": true,
+        "git_in_final_proof": true,
+        "explicit_maude": true,
+        "stderr_maude_checks_ok": true,
+        "record_exit_zero": true
+      }
+    ],
+    "figure_input": {
+      "parent_script": "plot_analysis_cost.py",
+      "script_sha256_read_only": "09c081711477ba1bc7c8d43872a593153e142b85a3cbc89bafa9cf357979bc9b",
+      "preferred_packaged_csv": "sources/OMS-Reproduction-20261104/measurements.csv",
+      "preferred_path_verified": true,
+      "csv_sha256": "30803777239004e45612f3e79c8e752d264e76d84dc3bc08e9a775e4a2db1991",
+      "script_executed": false,
+      "script_or_figures_edited": false
+    },
+    "static_independent_audit": "completed; no blocker within stated scope",
+    "author_or_independent_prover_rerun": false,
+    "parent_tool_provenance": {
+      "source": "../tool-provenance-addendum.json",
+      "copy": "provenance/tool-provenance-addendum.json",
+      "source_and_copy_sha256": "0fb97789a7afaa2e579d18e7fee2dc3dc9c972ada48f83b69cd4a492e0827be5",
+      "byte_identical": true,
+      "archive_sha256": "201be06f469e47cff554df6ca93db8366fc2c69d70c61fcbd1370a1074b469c6",
+      "parent_confirmed_binary_sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "attribution": "Parent static archive/member check; no new prover execution; archive binary already carries dirty marker; no pristine source-build certification"
+    }
+  }
+}

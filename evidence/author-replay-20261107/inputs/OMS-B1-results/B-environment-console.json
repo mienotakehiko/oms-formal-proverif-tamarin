@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-06T11:44:58.872574+00:00",
+  "os": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [GCC 13.3.0]",
+  "tools": {
+    "tamarin": {
+      "binary": "/home/author/oms-cold-check/tools-B/tamarin/tamarin-prover",
+      "sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "version_returncode": 0
+    },
+    "maude": {
+      "binary": "/home/author/oms-cold-check/tools-B/maude/maude",
+      "sha256": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655",
+      "version_returncode": 0
+    }
+  }
+}

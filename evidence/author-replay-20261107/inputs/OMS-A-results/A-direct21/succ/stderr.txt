@@ -1,0 +1,12 @@
+maude tool: '/home/author/oms-author-check/tools-A/maude/maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory P3_Chain_Sources] Theory loaded
+[Theory P3_Chain_Sources] Theory translated
+[Theory P3_Chain_Sources] Derivation checks started
+[Theory P3_Chain_Sources] Derivation checks ended
+[Theory P3_Chain_Sources] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done

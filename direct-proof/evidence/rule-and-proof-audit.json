@@ -1,0 +1,40 @@
+{
+  "linked": {
+    "rules_actions_builtins_restrictions_unchanged": true,
+    "rule_prefix_sha256": "008ce694a848ff8de5614e80acc173e99498da00013a4e5b13ba07ab5465f2b1",
+    "original_17_text_order_attributes_unchanged": true,
+    "original_16_safety_closed": true,
+    "honest_three_same_content_closed": true,
+    "clean_input_contains_no_proof_script": true,
+    "all_21_closed_in_one_run": true,
+    "all_wellformedness_checks_successful": true,
+    "proof_markers_absent": [
+      "sorry",
+      "admit"
+    ],
+    "proof_sha256": "e559078c6108ff4c7bcbc56418ce23030268137425026ee265a4c0b70b81c5ed",
+    "model_sha256": "1fe0ff5f4389c03ba9badb5214ab1e36ede91de89c9fe99cea6f706bca99c404",
+    "g_formula": "All p a b c x y d #i #u #v. Installed(p,a,b,c)@i & Issued(p,a,b,c)@u & Issued(p,x,y,d)@v & #v<#u ==> (Ex #k. Installed(p,x,y,d)@k & #k<#i)",
+    "o_formula": "All p a b c d e f #i #j #u #v. Installed(p,a,b,c)@i & Installed(p,d,e,f)@j & Issued(p,a,b,c)@u & Issued(p,d,e,f)@v ==> ((#i<#j ==> #u<#v) & (#u<#v ==> #i<#j))",
+    "uninstalled_suffix_excluded": false
+  },
+  "succ": {
+    "rules_actions_builtins_restrictions_unchanged": true,
+    "rule_prefix_sha256": "c4c8b4eea45210f5a7d7552ae714dff3c4d5517f583216bd399c61b244269288",
+    "original_17_text_order_attributes_unchanged": true,
+    "original_16_safety_closed": true,
+    "honest_three_same_content_closed": true,
+    "clean_input_contains_no_proof_script": true,
+    "all_21_closed_in_one_run": true,
+    "all_wellformedness_checks_successful": true,
+    "proof_markers_absent": [
+      "sorry",
+      "admit"
+    ],
+    "proof_sha256": "ccb325a5468f02bda00701855dd0a3b37b556edf06d20f868d0265022a0ffc72",
+    "model_sha256": "3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4",
+    "g_formula": "All p a b c x y d #i #u #v. Installed(p,a,b,c)@i & Issued(p,a,b,c)@u & Issued(p,x,y,d)@v & #v<#u ==> (Ex #k. Installed(p,x,y,d)@k & #k<#i)",
+    "o_formula": "All p a b c d e f #i #j #u #v. Installed(p,a,b,c)@i & Installed(p,d,e,f)@j & Issued(p,a,b,c)@u & Issued(p,d,e,f)@v ==> ((#i<#j ==> #u<#v) & (#u<#v ==> #i<#j))",
+    "uninstalled_suffix_excluded": false
+  }
+}

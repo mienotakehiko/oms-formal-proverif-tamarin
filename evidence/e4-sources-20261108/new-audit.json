@@ -1,0 +1,2089 @@
+{
+  "audit_date": "2026-11-08",
+  "mode": "読取りのみ／添付script・CLI・prover実行なし",
+  "roots": {
+    "root": "[review-workspace]/OMS-EvidenceRevision-20261108/received",
+    "previous": "[review-workspace]/OMS-SupplementRevision-20261107/received/OMS-evidence-review-20261107",
+    "historical_tree": "[review-workspace]/OMS-SupplementRevision-20261107/github-reproduction"
+  },
+  "groups": [
+    {
+      "name": "OMS-23sources-20261108",
+      "files": 26,
+      "bytes": 206541,
+      "text_lines": 5617,
+      "fully_read": true
+    },
+    {
+      "name": "OMS-E4-audit-20261108",
+      "files": 12,
+      "bytes": 32739,
+      "text_lines": 406,
+      "fully_read": true
+    },
+    {
+      "name": "OMS-E4-evidence-20261108",
+      "files": 7,
+      "bytes": 11283,
+      "text_lines": 208,
+      "fully_read": true
+    },
+    {
+      "name": "OMS-four-way-20261108",
+      "files": 1,
+      "bytes": 9278,
+      "text_lines": 24,
+      "fully_read": true
+    },
+    {
+      "name": "OMS-independent-report-20261108",
+      "files": 5,
+      "bytes": 177349,
+      "text_lines": 371,
+      "fully_read": true
+    },
+    {
+      "name": "OMS-kit-20261108",
+      "files": 5,
+      "bytes": 35994,
+      "text_lines": 534,
+      "fully_read": true
+    },
+    {
+      "name": "OMS-missing-20261108",
+      "files": 1,
+      "bytes": 2913,
+      "text_lines": 24,
+      "fully_read": true
+    },
+    {
+      "name": "OMS-original-sha-20261108",
+      "files": 1,
+      "bytes": 5917,
+      "text_lines": 24,
+      "fully_read": true
+    }
+  ],
+  "files": [
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/SHA256SUMS",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/SHA256SUMS",
+      "bytes": 2644,
+      "sha256": "9ac39c31933b9995fdbac1588df5479072050b5dbc99bb08d7875e63271ad1b4",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 2644,
+      "text_lines": 25,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/scope.json",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/scope.json",
+      "bytes": 408,
+      "sha256": "0291c0268d9b61231fad6e624ca0ed7cb8c9d7372847c17cec04c18231e945d7",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 408,
+      "text_lines": 7,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/__init__.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/__init__.py",
+      "bytes": 5060,
+      "sha256": "4324d46b11a1b23635828069fed166f49961a67fa99c12edbb2906e5e50272b2",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 5060,
+      "text_lines": 131,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 7
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/__main__.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/__main__.py",
+      "bytes": 796,
+      "sha256": "321adbd81b8de2b7fb4a3f6fbe47473d47fe50d5692e3e553bdb2f1a962a4fea",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 796,
+      "text_lines": 23,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 4
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_cli.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_cli.py",
+      "bytes": 28296,
+      "sha256": "2717491ac7bb44d2b956983f680762eb8fbf5e309bd0f5f146fc497ce3aae3ae",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 28294,
+      "text_lines": 829,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 151
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/__init__.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/__init__.py",
+      "bytes": 585,
+      "sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 585,
+      "text_lines": 13,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 0
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/hashing.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/hashing.py",
+      "bytes": 4113,
+      "sha256": "c0cc7ce765459056628ee0d6ab4de5371e792422c9252c47579d53426bd12ace",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 4113,
+      "text_lines": 120,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 30
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/io.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/io.py",
+      "bytes": 10669,
+      "sha256": "eb9ae3b1a1163a3f6267e056066b04579f12fac4a077e7c43f07970e12489ee1",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 10669,
+      "text_lines": 302,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 100
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/memory.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/memory.py",
+      "bytes": 3806,
+      "sha256": "41aa5a7ecc8a703e5786358f411e81a66e4870f9b95e5a77516d0fd4a2aebf8c",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 3806,
+      "text_lines": 145,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 50
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/__init__.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/__init__.py",
+      "bytes": 585,
+      "sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 585,
+      "text_lines": 13,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 0
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/file.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/file.py",
+      "bytes": 6693,
+      "sha256": "d1698f6c17bfd7c733c1ba14bb7a9171112a6e26d59afd082107bfc1b503cbf6",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 6693,
+      "text_lines": 173,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 58
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/file_shard.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/file_shard.py",
+      "bytes": 8526,
+      "sha256": "0d665b827e720d21f2ffb4aa27ca6030c170350788a636088bdb4bd6730e4508",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 8526,
+      "text_lines": 224,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 72
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/serialization.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/serialization.py",
+      "bytes": 3088,
+      "sha256": "5bb16cbfc6bebdf4725465588ba4624f43d29b8d4f26e39e30a94ce7359c82d3",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 3088,
+      "text_lines": 93,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 18
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/__init__.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/__init__.py",
+      "bytes": 585,
+      "sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 585,
+      "text_lines": 13,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 0
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/pkcs11uri.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/pkcs11uri.py",
+      "bytes": 16822,
+      "sha256": "3f10a58f6ff55c5cb2f161f881059851ea89040ce7d98730f71d4181f2048f86",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 16822,
+      "text_lines": 475,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 292
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_certificate.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_certificate.py",
+      "bytes": 9602,
+      "sha256": "f2a8a06b180da180b7119996c20f615fc7d0dc3e2c71826e9ea627bb9eaa672e",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 9602,
+      "text_lines": 249,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 91
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_ec_key.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_ec_key.py",
+      "bytes": 7362,
+      "sha256": "605d481661784c088f279d3adffd86ef228ffcf35e701c1a7ba8ff2e6ca03ec5",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 7362,
+      "text_lines": 204,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 67
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_pkcs11.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_pkcs11.py",
+      "bytes": 9312,
+      "sha256": "a421cdb03ab4ffff6438ef6f7885a1c793308e6c7f615fb0477df49734c2635d",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 9312,
+      "text_lines": 272,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 113
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_sigstore.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_sigstore.py",
+      "bytes": 9364,
+      "sha256": "ba5e259cb4ec2853b95f0e8edfa6840c300e358357eca1b7969a0d7b982661a4",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 9364,
+      "text_lines": 232,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 75
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_sigstore_pb.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_sigstore_pb.py",
+      "bytes": 5808,
+      "sha256": "db78ca10f2c1af44cdfe1f61e31770daa89a457a6fc90c6c399d1a3c9bdc3c4c",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 5808,
+      "text_lines": 165,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 58
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/signing.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/signing.py",
+      "bytes": 13510,
+      "sha256": "23e67bbab97a172ee5f07fbe54855fa2427969c9f5ff05238a165471e3cc8f24",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 13510,
+      "text_lines": 395,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 93
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/hashing.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/hashing.py",
+      "bytes": 16568,
+      "sha256": "b8ff1266739d6bf741e41a6545ed65c4e143c4320f67f5489c63223be606bb71",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 16568,
+      "text_lines": 429,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 101
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/manifest.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/manifest.py",
+      "bytes": 16297,
+      "sha256": "7fe1acaf2f268469ee484bcd69524678d96d609ef67f757882e23c75e1fbccda",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 16297,
+      "text_lines": 468,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 139
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/signing.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/signing.py",
+      "bytes": 11126,
+      "sha256": "af8d4075986704134917e1bdc3dd4e6ebe60ffa86edf3039d8800ed736170021",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 11126,
+      "text_lines": 298,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 60
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/verifying.py",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/verifying.py",
+      "bytes": 10799,
+      "sha256": "a7f8ff9dbae2764fe25928d0ee223c1bfab5365b8d8c136f3b34699e120301a2",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 10799,
+      "text_lines": 295,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 88
+    },
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/verification.csv",
+      "logical_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/verification.csv",
+      "bytes": 4117,
+      "sha256": "06d4e1e9ac3c6c588825d1a7ddf5ad76623d189f694d6e4be75af944e0a81623",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 4117,
+      "text_lines": 24,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "csv_data_rows": 23
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/23πé╜πâ╝πé╣_σàâΣ┐¥σ¡ÿSHAτàºσÉêΦí¿_20261108.csv",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/23ソース_元保存SHA照合表_20261108.csv",
+      "bytes": 5920,
+      "sha256": "fa8e09fec5cfc9e7b02593e31f5d47ddbaded46bc29145ed5cd5144275ba9b50",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 5917,
+      "text_lines": 24,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "csv_data_rows": 23
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/E4c_E4d_µùóσ¡ÿΦ¿╝µïáπâÅπââπé╖πâÑτàºσÉêΦí¿.csv",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/E4c_E4d_既存証拠ハッシュ照合表.csv",
+      "bytes": 984,
+      "sha256": "606e16c2dae87e47ff3b376cd6a854f45c38bd7dd25aa156e7930fa82f1b2609",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 981,
+      "text_lines": 5,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "csv_data_rows": 4
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/OMS_E4cE4d_23πé╜πâ╝πé╣_τï¼τ½ïτ¢úµƒ╗σá▒σæè_20261108.md",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/OMS_E4cE4d_23ソース_独立監査報告_20261108.md",
+      "bytes": 8557,
+      "sha256": "73d25f85ae224a7768082564aa103820a523b0adcaf97bf356e96aa7e51b4738",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 4599,
+      "text_lines": 71,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/README_µÅÉσç║µÖéπü«σî║σêÑ.md",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/README_提出時の区別.md",
+      "bytes": 743,
+      "sha256": "455227850ab551ba4db1674c0c3866a9d2a1b2c579313c3b2704dcaee34ff986",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 343,
+      "text_lines": 6,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/SHA256SUMS",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/SHA256SUMS",
+      "bytes": 1301,
+      "sha256": "441ddc9813c5de04eb21fd0219621c097f61ed9bd2888b4fce76a112105c5b25",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 1175,
+      "text_lines": 11,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_record.json",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/cli-baseline_record.json",
+      "bytes": 364,
+      "sha256": "58c57c38598c82b358d64046624295f63b21adcbac8395345b0add3d3207ab44",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 364,
+      "text_lines": 14,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_resources.txt",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/cli-baseline_resources.txt",
+      "bytes": 865,
+      "sha256": "4a4110849d6045d4b2ae6e97f427ddc50200d45a5a846c37d73d8aba7377be09",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 865,
+      "text_lines": 23,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_stderr.log",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/cli-baseline_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 0,
+      "text_lines": 0,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_stdout.log",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/cli-baseline_stdout.log",
+      "bytes": 1433,
+      "sha256": "28b6c1bfdb096989cce1f0ce6abe91902ed4820806c009df6a66203ee5f66bec",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 1433,
+      "text_lines": 15,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/environment-supplement.json",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/environment-supplement.json",
+      "bytes": 1584,
+      "sha256": "0ba9bd2043b2a57b5762ee92857ac5f8340f71836b00173db465a147fcb9c366",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 1584,
+      "text_lines": 41,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/run_evidence.py",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/run_evidence.py",
+      "bytes": 4303,
+      "sha256": "df7ea6b4697a02d4c3a7548d290abf52a84bf9911bc6053a64ade7b64dc91044",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 4303,
+      "text_lines": 67,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 75
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/run_m6.sh",
+      "logical_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/run_m6.sh",
+      "bytes": 6685,
+      "sha256": "f011fb8cb973640e7dafc9daf41da85daa5a49584a3242ffdc24882d79fa28e7",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 6685,
+      "text_lines": 129,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/E4_provenance_inventory.json",
+      "logical_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/E4_provenance_inventory.json",
+      "bytes": 1737,
+      "sha256": "20b3956825688c79b1a47af0410caae73f5890b513ac134ac69898941e49691c",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 1737,
+      "text_lines": 39,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/E4_provenance_memo.md",
+      "logical_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/E4_provenance_memo.md",
+      "bytes": 1222,
+      "sha256": "4e720aee149247a9350abe2b2e8063182ce5ffe1edb048d91f6a14e371a53b36",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 580,
+      "text_lines": 17,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/SHA256SUMS",
+      "logical_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/SHA256SUMS",
+      "bytes": 568,
+      "sha256": "03a937eb1b837982a16372ddf16623c66002054baee32cf75ad37ba20afd9b15",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 568,
+      "text_lines": 6,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/log_E4c.txt",
+      "logical_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/log_E4c.txt",
+      "bytes": 170,
+      "sha256": "074229a5fedec8052a798620aec2e5f6fd3dbc21e66ec7578e661e18ab5bb950",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 170,
+      "text_lines": 1,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/log_E4d.txt",
+      "logical_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/log_E4d.txt",
+      "bytes": 23,
+      "sha256": "10e7c840616a72cd8cabd945d2ba46b50b87ed77b1499c8f78e5c5d43cc4b2f2",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 23,
+      "text_lines": 1,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/m6_results.csv",
+      "logical_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/m6_results.csv",
+      "bytes": 878,
+      "sha256": "f55e0294d7273d8641360686e57ef3c4539b5927d64cbe1e30e58438b82b13e7",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 878,
+      "text_lines": 15,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "csv_data_rows": 14
+    },
+    {
+      "path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/run_m6.sh",
+      "logical_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/run_m6.sh",
+      "bytes": 6685,
+      "sha256": "f011fb8cb973640e7dafc9daf41da85daa5a49584a3242ffdc24882d79fa28e7",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 6685,
+      "text_lines": 129,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-four-way-20261108/OMS-four-way-20261108.csv",
+      "logical_path": "OMS-four-way-20261108/OMS-four-way-20261108.csv",
+      "bytes": 9278,
+      "sha256": "e4e41439bfabbd522542571f8dad42c115f7ebcfa10f960bce69a222cfd56a60",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 9278,
+      "text_lines": 24,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "csv_data_rows": 23
+    },
+    {
+      "path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/23ソース_4者照合.csv",
+      "logical_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/23ソース_4者照合.csv",
+      "bytes": 9281,
+      "sha256": "50f8fdf432b5a4687ba213d081a843f1b1d95953a9d8193fd577a5a18da02f4b",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 9278,
+      "text_lines": 24,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "csv_data_rows": 23
+    },
+    {
+      "path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/OMS_追加証拠_最終照合報告_20261108.md",
+      "logical_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/OMS_追加証拠_最終照合報告_20261108.md",
+      "bytes": 10312,
+      "sha256": "a9d5502489ea6273b1569eda5667857ac8fbd61ca98308d3334655ddd935db67",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 5414,
+      "text_lines": 132,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/OMS_追加証拠_最終照合報告_20261108.pdf",
+      "logical_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/OMS_追加証拠_最終照合報告_20261108.pdf",
+      "bytes": 155918,
+      "sha256": "30c403c61f1dc426f2df90881e7a0d836f5be64d8e4d2b7f009ee63247ad6197",
+      "extraction": "pdftotext -layout stdout",
+      "extracted_utf8_bytes": 12162,
+      "pages": 4,
+      "extracted_characters": 7036,
+      "text_characters": 7036,
+      "text_lines": 180,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/SHA256SUMS",
+      "logical_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/SHA256SUMS",
+      "bytes": 418,
+      "sha256": "e6fe6ff1f273643f8cc763c6ba6e35ac72d97666fc024193164cb63de5c06590",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 350,
+      "text_lines": 4,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/独立監査サマリー.json",
+      "logical_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/独立監査サマリー.json",
+      "bytes": 1420,
+      "sha256": "fdfe8fb7abdcbb824cd0b54a5fa13ea10121b07b6519dce00e3dea22ea424d2a",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 1420,
+      "text_lines": 31,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-kit-20261108/OMS_E4cE4d_23ソース_取得マニュアル.md",
+      "logical_path": "OMS-kit-20261108/OMS_E4cE4d_23ソース_取得マニュアル.md",
+      "bytes": 15653,
+      "sha256": "bcb2bf75c95a2bb8090b28c4d3f83049ebdc326e7e5939187dda08c58c803922",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 9467,
+      "text_lines": 257,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-kit-20261108/README_最初に読む.md",
+      "logical_path": "OMS-kit-20261108/README_最初に読む.md",
+      "bytes": 1636,
+      "sha256": "35c80e296358f9e8e68992b230d3760c0d857df37f4d40be41f05d1e4d148195",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 738,
+      "text_lines": 14,
+      "replacement_characters": 0,
+      "fully_read": true
+    },
+    {
+      "path": "OMS-kit-20261108/oms_collect_23_sources.py",
+      "logical_path": "OMS-kit-20261108/oms_collect_23_sources.py",
+      "bytes": 7241,
+      "sha256": "222d7703302d7e8ccad58e51d176976ce2ebb9bfdf693d714f8793a96e2d9d9a",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 7213,
+      "text_lines": 139,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 137
+    },
+    {
+      "path": "OMS-kit-20261108/oms_e4_evidence_inventory.py",
+      "logical_path": "OMS-kit-20261108/oms_e4_evidence_inventory.py",
+      "bytes": 6077,
+      "sha256": "4522ec7d2feb1f37015db2d9e4a8798947b67250b11a609205340b2513bbba2b",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 5435,
+      "text_lines": 100,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "ast_statements": 81
+    },
+    {
+      "path": "OMS-kit-20261108/参考_元ZIP記載23ソース_SHA256.csv",
+      "logical_path": "OMS-kit-20261108/参考_元ZIP記載23ソース_SHA256.csv",
+      "bytes": 5387,
+      "sha256": "d74a398c9accdabf551796c56322acd40ad846e99899f326157c23ec880c8942",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 4464,
+      "text_lines": 24,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "csv_data_rows": 23
+    },
+    {
+      "path": "OMS-missing-20261108/OMS-missing-20261108.csv",
+      "logical_path": "OMS-missing-20261108/OMS-missing-20261108.csv",
+      "bytes": 2913,
+      "sha256": "a0b1e1c3f10fefc9faf6f012a67d39bdcb7b2e37141dd8b6b01330745c353364",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 2913,
+      "text_lines": 24,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "csv_data_rows": 23
+    },
+    {
+      "path": "OMS-original-sha-20261108/OMS-original-sha-20261108.csv",
+      "logical_path": "OMS-original-sha-20261108/OMS-original-sha-20261108.csv",
+      "bytes": 5917,
+      "sha256": "72e57f6fa5b484782a056889660ebbdfdb1b3f5eb264cf232268248b30b88ef6",
+      "extraction": "UTF-8全文読取",
+      "text_characters": 5917,
+      "text_lines": 24,
+      "replacement_characters": 0,
+      "fully_read": true,
+      "csv_data_rows": 23
+    }
+  ],
+  "source_comparisons": [
+    {
+      "relative_path": "model_signing/__init__.py",
+      "expected_sha256": "4324d46b11a1b23635828069fed166f49961a67fa99c12edbb2906e5e50272b2",
+      "actual_sha256": "4324d46b11a1b23635828069fed166f49961a67fa99c12edbb2906e5e50272b2",
+      "bytes": 5060,
+      "lines": 131,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/__main__.py",
+      "expected_sha256": "321adbd81b8de2b7fb4a3f6fbe47473d47fe50d5692e3e553bdb2f1a962a4fea",
+      "actual_sha256": "321adbd81b8de2b7fb4a3f6fbe47473d47fe50d5692e3e553bdb2f1a962a4fea",
+      "bytes": 796,
+      "lines": 23,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_cli.py",
+      "expected_sha256": "2717491ac7bb44d2b956983f680762eb8fbf5e309bd0f5f146fc497ce3aae3ae",
+      "actual_sha256": "2717491ac7bb44d2b956983f680762eb8fbf5e309bd0f5f146fc497ce3aae3ae",
+      "bytes": 28296,
+      "lines": 829,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_hashing/__init__.py",
+      "expected_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+      "actual_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+      "bytes": 585,
+      "lines": 13,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_hashing/hashing.py",
+      "expected_sha256": "c0cc7ce765459056628ee0d6ab4de5371e792422c9252c47579d53426bd12ace",
+      "actual_sha256": "c0cc7ce765459056628ee0d6ab4de5371e792422c9252c47579d53426bd12ace",
+      "bytes": 4113,
+      "lines": 120,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_hashing/io.py",
+      "expected_sha256": "eb9ae3b1a1163a3f6267e056066b04579f12fac4a077e7c43f07970e12489ee1",
+      "actual_sha256": "eb9ae3b1a1163a3f6267e056066b04579f12fac4a077e7c43f07970e12489ee1",
+      "bytes": 10669,
+      "lines": 302,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_hashing/memory.py",
+      "expected_sha256": "41aa5a7ecc8a703e5786358f411e81a66e4870f9b95e5a77516d0fd4a2aebf8c",
+      "actual_sha256": "41aa5a7ecc8a703e5786358f411e81a66e4870f9b95e5a77516d0fd4a2aebf8c",
+      "bytes": 3806,
+      "lines": 145,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_serialization/__init__.py",
+      "expected_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+      "actual_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+      "bytes": 585,
+      "lines": 13,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_serialization/file.py",
+      "expected_sha256": "d1698f6c17bfd7c733c1ba14bb7a9171112a6e26d59afd082107bfc1b503cbf6",
+      "actual_sha256": "d1698f6c17bfd7c733c1ba14bb7a9171112a6e26d59afd082107bfc1b503cbf6",
+      "bytes": 6693,
+      "lines": 173,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_serialization/file_shard.py",
+      "expected_sha256": "0d665b827e720d21f2ffb4aa27ca6030c170350788a636088bdb4bd6730e4508",
+      "actual_sha256": "0d665b827e720d21f2ffb4aa27ca6030c170350788a636088bdb4bd6730e4508",
+      "bytes": 8526,
+      "lines": 224,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_serialization/serialization.py",
+      "expected_sha256": "5bb16cbfc6bebdf4725465588ba4624f43d29b8d4f26e39e30a94ce7359c82d3",
+      "actual_sha256": "5bb16cbfc6bebdf4725465588ba4624f43d29b8d4f26e39e30a94ce7359c82d3",
+      "bytes": 3088,
+      "lines": 93,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_signing/__init__.py",
+      "expected_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+      "actual_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+      "bytes": 585,
+      "lines": 13,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_signing/pkcs11uri.py",
+      "expected_sha256": "3f10a58f6ff55c5cb2f161f881059851ea89040ce7d98730f71d4181f2048f86",
+      "actual_sha256": "3f10a58f6ff55c5cb2f161f881059851ea89040ce7d98730f71d4181f2048f86",
+      "bytes": 16822,
+      "lines": 475,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_signing/sign_certificate.py",
+      "expected_sha256": "f2a8a06b180da180b7119996c20f615fc7d0dc3e2c71826e9ea627bb9eaa672e",
+      "actual_sha256": "f2a8a06b180da180b7119996c20f615fc7d0dc3e2c71826e9ea627bb9eaa672e",
+      "bytes": 9602,
+      "lines": 249,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_signing/sign_ec_key.py",
+      "expected_sha256": "605d481661784c088f279d3adffd86ef228ffcf35e701c1a7ba8ff2e6ca03ec5",
+      "actual_sha256": "605d481661784c088f279d3adffd86ef228ffcf35e701c1a7ba8ff2e6ca03ec5",
+      "bytes": 7362,
+      "lines": 204,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_signing/sign_pkcs11.py",
+      "expected_sha256": "a421cdb03ab4ffff6438ef6f7885a1c793308e6c7f615fb0477df49734c2635d",
+      "actual_sha256": "a421cdb03ab4ffff6438ef6f7885a1c793308e6c7f615fb0477df49734c2635d",
+      "bytes": 9312,
+      "lines": 272,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_signing/sign_sigstore.py",
+      "expected_sha256": "ba5e259cb4ec2853b95f0e8edfa6840c300e358357eca1b7969a0d7b982661a4",
+      "actual_sha256": "ba5e259cb4ec2853b95f0e8edfa6840c300e358357eca1b7969a0d7b982661a4",
+      "bytes": 9364,
+      "lines": 232,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_signing/sign_sigstore_pb.py",
+      "expected_sha256": "db78ca10f2c1af44cdfe1f61e31770daa89a457a6fc90c6c399d1a3c9bdc3c4c",
+      "actual_sha256": "db78ca10f2c1af44cdfe1f61e31770daa89a457a6fc90c6c399d1a3c9bdc3c4c",
+      "bytes": 5808,
+      "lines": 165,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/_signing/signing.py",
+      "expected_sha256": "23e67bbab97a172ee5f07fbe54855fa2427969c9f5ff05238a165471e3cc8f24",
+      "actual_sha256": "23e67bbab97a172ee5f07fbe54855fa2427969c9f5ff05238a165471e3cc8f24",
+      "bytes": 13510,
+      "lines": 395,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/hashing.py",
+      "expected_sha256": "b8ff1266739d6bf741e41a6545ed65c4e143c4320f67f5489c63223be606bb71",
+      "actual_sha256": "b8ff1266739d6bf741e41a6545ed65c4e143c4320f67f5489c63223be606bb71",
+      "bytes": 16568,
+      "lines": 429,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/manifest.py",
+      "expected_sha256": "7fe1acaf2f268469ee484bcd69524678d96d609ef67f757882e23c75e1fbccda",
+      "actual_sha256": "7fe1acaf2f268469ee484bcd69524678d96d609ef67f757882e23c75e1fbccda",
+      "bytes": 16297,
+      "lines": 468,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/signing.py",
+      "expected_sha256": "af8d4075986704134917e1bdc3dd4e6ebe60ffa86edf3039d8800ed736170021",
+      "actual_sha256": "af8d4075986704134917e1bdc3dd4e6ebe60ffa86edf3039d8800ed736170021",
+      "bytes": 11126,
+      "lines": 298,
+      "matches_before": true,
+      "matches_after": true
+    },
+    {
+      "relative_path": "model_signing/verifying.py",
+      "expected_sha256": "a7f8ff9dbae2764fe25928d0ee223c1bfab5365b8d8c136f3b34699e120301a2",
+      "actual_sha256": "a7f8ff9dbae2764fe25928d0ee223c1bfab5365b8d8c136f3b34699e120301a2",
+      "bytes": 10799,
+      "lines": 295,
+      "matches_before": true,
+      "matches_after": true
+    }
+  ],
+  "source_missing": [],
+  "source_extra": [],
+  "csv_comparisons": [
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/verification.csv",
+      "rows": 23,
+      "unique_paths": 23,
+      "duplicate_paths": 0,
+      "missing_paths": [],
+      "extra_paths": [],
+      "field_mismatches": [],
+      "status_counts": {
+        "MATCH": 23
+      }
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/23πé╜πâ╝πé╣_σàâΣ┐¥σ¡ÿSHAτàºσÉêΦí¿_20261108.csv",
+      "rows": 23,
+      "unique_paths": 23,
+      "duplicate_paths": 0,
+      "missing_paths": [],
+      "extra_paths": [],
+      "field_mismatches": [],
+      "status_counts": {
+        "MATCH": 23
+      }
+    },
+    {
+      "path": "OMS-four-way-20261108/OMS-four-way-20261108.csv",
+      "rows": 23,
+      "unique_paths": 23,
+      "duplicate_paths": 0,
+      "missing_paths": [],
+      "extra_paths": [],
+      "field_mismatches": [],
+      "status_counts": {
+        "MATCH": 23
+      }
+    },
+    {
+      "path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/23ソース_4者照合.csv",
+      "rows": 23,
+      "unique_paths": 23,
+      "duplicate_paths": 0,
+      "missing_paths": [],
+      "extra_paths": [],
+      "field_mismatches": [],
+      "status_counts": {
+        "MATCH": 23
+      }
+    },
+    {
+      "path": "OMS-kit-20261108/参考_元ZIP記載23ソース_SHA256.csv",
+      "rows": 23,
+      "unique_paths": 23,
+      "duplicate_paths": 0,
+      "missing_paths": [],
+      "extra_paths": [],
+      "field_mismatches": [],
+      "status_counts": {
+        "": 23
+      }
+    },
+    {
+      "path": "OMS-missing-20261108/OMS-missing-20261108.csv",
+      "rows": 23,
+      "unique_paths": 23,
+      "duplicate_paths": 0,
+      "missing_paths": [],
+      "extra_paths": [],
+      "field_mismatches": [],
+      "status_counts": {
+        "source_body_not_supplied": 23
+      }
+    },
+    {
+      "path": "OMS-original-sha-20261108/OMS-original-sha-20261108.csv",
+      "rows": 23,
+      "unique_paths": 23,
+      "duplicate_paths": 0,
+      "missing_paths": [],
+      "extra_paths": [],
+      "field_mismatches": [],
+      "status_counts": {
+        "MATCH": 23
+      }
+    }
+  ],
+  "raw_record_hashes": {
+    "previous_before_sha256": "3a634202ed5f888add5948b609f72edb188bb01cc39650ef0a9e08b8014a1f0e",
+    "previous_after_sha256": "3a634202ed5f888add5948b609f72edb188bb01cc39650ef0a9e08b8014a1f0e",
+    "before_after_byte_identical": true,
+    "normalized_records_equal": true,
+    "record_count_before": 24,
+    "record_count_after": 24,
+    "scope_record_matches_before": true,
+    "scope": {
+      "result": "MATCHING_BYTES_COLLECTED_NOT_PROVEN_EXECUTION_ORIGIN",
+      "files": 23,
+      "csv_list_confirmed": true,
+      "source_hash_record_sha256": "3a634202ed5f888add5948b609f72edb188bb01cc39650ef0a9e08b8014a1f0e",
+      "note": "The copied files match the recorded historical SHA256 values byte-for-byte. Source collection today is not a record of historical MS_MAIN, import location, or execution timestamp."
+    },
+    "reported_independent_summary": {
+      "audit_date": "2026-11-08",
+      "uploaded_csv_sha256": "a0b1e1c3f10fefc9faf6f012a67d39bdcb7b2e37141dd8b6b01330745c353364",
+      "uploaded_before_json_sha256": "3a634202ed5f888add5948b609f72edb188bb01cc39650ef0a9e08b8014a1f0e",
+      "historical_zip_before_json_sha256": "77c59439fdb91fff13620a59fda10af234ddcc5d4d47cdc6a60bc6c44b4b429a",
+      "historical_before_json_runs": 5,
+      "historical_all_five_byte_identical": true,
+      "upload_vs_historical_same_normalized_24_hashes": true,
+      "uploaded_json_entries": 24,
+      "model_signing_source_entries": 23,
+      "csv_rows": 23,
+      "csv_unique_paths": 23,
+      "csv_matches_23_source_list": true,
+      "csv_status_counts": {
+        "source_body_not_supplied": 23
+      },
+      "collected_source_files": 23,
+      "sources_checked_against_csv_json_historical_zip_archive": 23,
+      "sources_failed": 0,
+      "archived_checksum_checked": 25,
+      "archived_checksum_passed": 25,
+      "historical_loader_experiment_sha256": "7c2620bb0eb5df43703594f978830fd2bff19b807f513355c820d8a87d56edfe",
+      "historical_loader_source_in_zip_matches": true,
+      "prior_scope_json_source_hash_record_matches_current_upload": true,
+      "archive_bytes_total": 199372,
+      "comparison_limitations": [
+        "No contemporaneous import trace linking historical process to these files",
+        "E4c/E4d historical MS_MAIN and CLI hash not established",
+        "Current CSV status describes original missing-source request, not current collection results"
+      ]
+    }
+  },
+  "checksums": [
+    {
+      "path": "OMS-23sources-20261108/OMS-23sources-review-20261107/SHA256SUMS",
+      "entries": 25,
+      "literal_matches": 25,
+      "encoding_recovered_matches": 0,
+      "content_matches": 25,
+      "details": [
+        {
+          "manifest_path": "scope.json",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/scope.json",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/__init__.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/__init__.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/__main__.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/__main__.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_cli.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_cli.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_hashing/__init__.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/__init__.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_hashing/hashing.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/hashing.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_hashing/io.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/io.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_hashing/memory.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/memory.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_serialization/__init__.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/__init__.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_serialization/file.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/file.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_serialization/file_shard.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/file_shard.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_serialization/serialization.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/serialization.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_signing/__init__.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/__init__.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_signing/pkcs11uri.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/pkcs11uri.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_signing/sign_certificate.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_certificate.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_signing/sign_ec_key.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_ec_key.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_signing/sign_pkcs11.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_pkcs11.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_signing/sign_sigstore.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_sigstore.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_signing/sign_sigstore_pb.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_sigstore_pb.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/_signing/signing.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/signing.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/hashing.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/hashing.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/manifest.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/manifest.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/signing.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/signing.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "sources/model_signing/verifying.py",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/verifying.py",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "verification.csv",
+          "literal_path_exists": true,
+          "actual_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/verification.csv",
+          "encoding_name_recovery": false,
+          "match": true
+        }
+      ]
+    },
+    {
+      "path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/SHA256SUMS",
+      "entries": 11,
+      "literal_matches": 0,
+      "encoding_recovered_matches": 11,
+      "content_matches": 11,
+      "details": [
+        {
+          "manifest_path": "23ソース_元保存SHA照合表_20261108.csv",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/23πé╜πâ╝πé╣_σàâΣ┐¥σ¡ÿSHAτàºσÉêΦí¿_20261108.csv",
+          "encoding_name_recovery": true,
+          "match": true
+        },
+        {
+          "manifest_path": "E4c_E4d_既存証拠ハッシュ照合表.csv",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/E4c_E4d_µùóσ¡ÿΦ¿╝µïáπâÅπââπé╖πâÑτàºσÉêΦí¿.csv",
+          "encoding_name_recovery": true,
+          "match": true
+        },
+        {
+          "manifest_path": "OMS_E4cE4d_23ソース_独立監査報告_20261108.md",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/OMS_E4cE4d_23πé╜πâ╝πé╣_τï¼τ½ïτ¢úµƒ╗σá▒σæè_20261108.md",
+          "encoding_name_recovery": true,
+          "match": true
+        },
+        {
+          "manifest_path": "README_提出時の区別.md",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/README_µÅÉσç║µÖéπü«σî║σêÑ.md",
+          "encoding_name_recovery": true,
+          "match": true
+        },
+        {
+          "manifest_path": "補助履歴_20261104_cli_baseline/cli-baseline_record.json",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_record.json",
+          "encoding_name_recovery": true,
+          "match": true
+        },
+        {
+          "manifest_path": "補助履歴_20261104_cli_baseline/cli-baseline_resources.txt",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_resources.txt",
+          "encoding_name_recovery": true,
+          "match": true
+        },
+        {
+          "manifest_path": "補助履歴_20261104_cli_baseline/cli-baseline_stderr.log",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_stderr.log",
+          "encoding_name_recovery": true,
+          "match": true
+        },
+        {
+          "manifest_path": "補助履歴_20261104_cli_baseline/cli-baseline_stdout.log",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_stdout.log",
+          "encoding_name_recovery": true,
+          "match": true
+        },
+        {
+          "manifest_path": "補助履歴_20261104_cli_baseline/environment-supplement.json",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/environment-supplement.json",
+          "encoding_name_recovery": true,
+          "match": true
+        },
+        {
+          "manifest_path": "補助履歴_20261104_cli_baseline/run_evidence.py",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/run_evidence.py",
+          "encoding_name_recovery": true,
+          "match": true
+        },
+        {
+          "manifest_path": "補助履歴_20261104_cli_baseline/run_m6.sh",
+          "literal_path_exists": false,
+          "actual_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/run_m6.sh",
+          "encoding_name_recovery": true,
+          "match": true
+        }
+      ]
+    },
+    {
+      "path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/SHA256SUMS",
+      "entries": 6,
+      "literal_matches": 6,
+      "encoding_recovered_matches": 0,
+      "content_matches": 6,
+      "details": [
+        {
+          "manifest_path": "E4_provenance_inventory.json",
+          "literal_path_exists": true,
+          "actual_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/E4_provenance_inventory.json",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "E4_provenance_memo.md",
+          "literal_path_exists": true,
+          "actual_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/E4_provenance_memo.md",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "selected_evidence/log_E4c.txt",
+          "literal_path_exists": true,
+          "actual_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/log_E4c.txt",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "selected_evidence/log_E4d.txt",
+          "literal_path_exists": true,
+          "actual_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/log_E4d.txt",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "selected_evidence/m6_results.csv",
+          "literal_path_exists": true,
+          "actual_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/m6_results.csv",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "selected_evidence/run_m6.sh",
+          "literal_path_exists": true,
+          "actual_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/run_m6.sh",
+          "encoding_name_recovery": false,
+          "match": true
+        }
+      ]
+    },
+    {
+      "path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/SHA256SUMS",
+      "entries": 4,
+      "literal_matches": 4,
+      "encoding_recovered_matches": 0,
+      "content_matches": 4,
+      "details": [
+        {
+          "manifest_path": "OMS_追加証拠_最終照合報告_20261108.pdf",
+          "literal_path_exists": true,
+          "actual_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/OMS_追加証拠_最終照合報告_20261108.pdf",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "OMS_追加証拠_最終照合報告_20261108.md",
+          "literal_path_exists": true,
+          "actual_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/OMS_追加証拠_最終照合報告_20261108.md",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "23ソース_4者照合.csv",
+          "literal_path_exists": true,
+          "actual_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/23ソース_4者照合.csv",
+          "encoding_name_recovery": false,
+          "match": true
+        },
+        {
+          "manifest_path": "独立監査サマリー.json",
+          "literal_path_exists": true,
+          "actual_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/独立監査サマリー.json",
+          "encoding_name_recovery": false,
+          "match": true
+        }
+      ]
+    }
+  ],
+  "pdf_fulltext_check": {
+    "pages": 4,
+    "extracted_characters": 7036,
+    "headings": {
+      "監査の対象と結論": true,
+      "受領した2ファイルの指紋": true,
+      "JSON全体のSHA-256が異なる理由の確定": true,
+      "CSVの状態列に関する解釈": true,
+      "23個のソースの詳細判定": true,
+      "過去の再現性評価をどう更新するか": true,
+      "次に行う作業：再計測不要": true,
+      "STEP 1：原本を変更せず保管する": true,
+      "STEP 2：補足監査資料を付ける": true,
+      "STEP 3：WSL2上で原本のSHAを確認する（任意）": true,
+      "STEP 4：公開前に確認する": true,
+      "監査上の限界": true
+    },
+    "readable_japanese_characters": 2329,
+    "difference": "PDFはSHA表を省略表示する旨を明記。完全SHAはMD/JSONと照合。"
+  },
+  "historical_record_comparisons": [
+    {
+      "path": "sources/OMS-Completion-20261104/filesystem/run-001/source-hashes-before.json",
+      "available": true,
+      "sha256": "77c59439fdb91fff13620a59fda10af234ddcc5d4d47cdc6a60bc6c44b4b429a",
+      "normalized_matches": true
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/filesystem/run-002/source-hashes-before.json",
+      "available": true,
+      "sha256": "77c59439fdb91fff13620a59fda10af234ddcc5d4d47cdc6a60bc6c44b4b429a",
+      "normalized_matches": true
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/filesystem/run-003/source-hashes-before.json",
+      "available": true,
+      "sha256": "77c59439fdb91fff13620a59fda10af234ddcc5d4d47cdc6a60bc6c44b4b429a",
+      "normalized_matches": true
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/filesystem/run-004/source-hashes-before.json",
+      "available": true,
+      "sha256": "77c59439fdb91fff13620a59fda10af234ddcc5d4d47cdc6a60bc6c44b4b429a",
+      "normalized_matches": true
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/filesystem/run-005/source-hashes-before.json",
+      "available": true,
+      "sha256": "77c59439fdb91fff13620a59fda10af234ddcc5d4d47cdc6a60bc6c44b4b429a",
+      "normalized_matches": true
+    }
+  ],
+  "prefix_only_text_difference_confirmed": true,
+  "historical_loader": {
+    "available": true,
+    "matches_record": true
+  },
+  "E4": {
+    "inventory": {
+      "scope": "existing_evidence_inventory_not_execution_reconstruction",
+      "known_historical_MS_MAIN_value": "NOT_CONFIRMED",
+      "historical_CLI_SHA256": "NOT_CONFIRMED",
+      "exact_execution_timestamp": "NOT_CONFIRMED",
+      "hash_hint": null,
+      "hash_hint_matching_object_types": [],
+      "evidence_files": {
+        "script": {
+          "kind": "script",
+          "found": true,
+          "sha256": "f011fb8cb973640e7dafc9daf41da85daa5a49584a3242ffdc24882d79fa28e7",
+          "size_bytes": 6685,
+          "file_mtime_ns_current_metadata_only": 1793967402091775956
+        },
+        "results_csv": {
+          "kind": "results_csv",
+          "found": true,
+          "sha256": "f55e0294d7273d8641360686e57ef3c4539b5927d64cbe1e30e58438b82b13e7",
+          "size_bytes": 878,
+          "file_mtime_ns_current_metadata_only": 1793967409322464669
+        },
+        "E4c_log": {
+          "kind": "E4c_log",
+          "found": true,
+          "sha256": "074229a5fedec8052a798620aec2e5f6fd3dbc21e66ec7578e661e18ab5bb950",
+          "size_bytes": 170,
+          "file_mtime_ns_current_metadata_only": 1793967408354076354
+        },
+        "E4d_log": {
+          "kind": "E4d_log",
+          "found": true,
+          "sha256": "10e7c840616a72cd8cabd945d2ba46b50b87ed77b1499c8f78e5c5d43cc4b2f2",
+          "size_bytes": 23,
+          "file_mtime_ns_current_metadata_only": 1793967409240397862
+        }
+      },
+      "caution": "The E4c/E4d invocation syntax is recorded in run_m6.sh. Its $MS_MAIN is expanded only at runtime; the historical value, exact resolved CLI binary, its SHA256 at execution time, and exact execution timestamp are NOT proven by the CSV/logs or by current shell variables and file metadata. A current candidate CLI SHA is for identification only. Use contemporaneous timestamped process logs or execution-specific records if available."
+    },
+    "selected_vs_previous": [
+      {
+        "file": "run_m6.sh",
+        "current_sha256": "f011fb8cb973640e7dafc9daf41da85daa5a49584a3242ffdc24882d79fa28e7",
+        "previous_sha256": "f011fb8cb973640e7dafc9daf41da85daa5a49584a3242ffdc24882d79fa28e7",
+        "matches_previous": true,
+        "inventory_hash_matches": true,
+        "inventory_size_matches": true
+      },
+      {
+        "file": "m6_results.csv",
+        "current_sha256": "f55e0294d7273d8641360686e57ef3c4539b5927d64cbe1e30e58438b82b13e7",
+        "previous_sha256": "f55e0294d7273d8641360686e57ef3c4539b5927d64cbe1e30e58438b82b13e7",
+        "matches_previous": true,
+        "inventory_hash_matches": true,
+        "inventory_size_matches": true
+      },
+      {
+        "file": "log_E4c.txt",
+        "current_sha256": "074229a5fedec8052a798620aec2e5f6fd3dbc21e66ec7578e661e18ab5bb950",
+        "previous_sha256": "074229a5fedec8052a798620aec2e5f6fd3dbc21e66ec7578e661e18ab5bb950",
+        "matches_previous": true,
+        "inventory_hash_matches": true,
+        "inventory_size_matches": true
+      },
+      {
+        "file": "log_E4d.txt",
+        "current_sha256": "10e7c840616a72cd8cabd945d2ba46b50b87ed77b1499c8f78e5c5d43cc4b2f2",
+        "previous_sha256": "10e7c840616a72cd8cabd945d2ba46b50b87ed77b1499c8f78e5c5d43cc4b2f2",
+        "matches_previous": true,
+        "inventory_hash_matches": true,
+        "inventory_size_matches": true
+      }
+    ],
+    "selected_vs_historical": [
+      {
+        "file": "run_m6.sh",
+        "historical_path": "sources/OMS-Reproduction-20261104/baseline/m6/run_m6.sh",
+        "historical_available": true,
+        "matches_actual_historical": true,
+        "reported_hash_matches": true
+      },
+      {
+        "file": "m6_results.csv",
+        "historical_path": "sources/OMS-Reproduction-20261104/baseline/m6/recorded-20261102/m6_results.csv",
+        "historical_available": true,
+        "matches_actual_historical": true,
+        "reported_hash_matches": true
+      },
+      {
+        "file": "log_E4c.txt",
+        "historical_path": "sources/OMS-Reproduction-20261104/baseline/m6/recorded-20261102/logs/log_E4c.txt",
+        "historical_available": true,
+        "matches_actual_historical": true,
+        "reported_hash_matches": true
+      },
+      {
+        "file": "log_E4d.txt",
+        "historical_path": "sources/OMS-Reproduction-20261104/baseline/m6/recorded-20261102/logs/log_E4d.txt",
+        "historical_available": true,
+        "matches_actual_historical": true,
+        "reported_hash_matches": true
+      }
+    ],
+    "auxiliary_vs_historical": [
+      {
+        "file": "cli-baseline_record.json",
+        "historical_path": "sources/OMS-Reproduction-20261104/runs/cli-baseline/record.json",
+        "historical_available": true,
+        "matches_historical": true
+      },
+      {
+        "file": "cli-baseline_stdout.log",
+        "historical_path": "sources/OMS-Reproduction-20261104/runs/cli-baseline/stdout.log",
+        "historical_available": true,
+        "matches_historical": true
+      },
+      {
+        "file": "cli-baseline_stderr.log",
+        "historical_path": "sources/OMS-Reproduction-20261104/runs/cli-baseline/stderr.log",
+        "historical_available": true,
+        "matches_historical": true
+      },
+      {
+        "file": "cli-baseline_resources.txt",
+        "historical_path": "sources/OMS-Reproduction-20261104/runs/cli-baseline/resources.txt",
+        "historical_available": true,
+        "matches_historical": true
+      },
+      {
+        "file": "run_m6.sh",
+        "historical_path": "sources/OMS-Reproduction-20261104/baseline/m6/run_m6.sh",
+        "historical_available": true,
+        "matches_historical": true
+      },
+      {
+        "file": "run_evidence.py",
+        "historical_path": "sources/OMS-Reproduction-20261104/run_evidence.py",
+        "historical_available": true,
+        "matches_historical": true
+      },
+      {
+        "file": "environment-supplement.json",
+        "historical_path": "sources/OMS-Completion-20261104/environment-supplement.json",
+        "historical_available": true,
+        "matches_historical": true
+      }
+    ],
+    "results": [
+      {
+        "id": "E4c",
+        "experiment": "pinned --san-uri alice: mallory re-signed model",
+        "expected": "reject",
+        "observed": "reject"
+      },
+      {
+        "id": "E4d",
+        "experiment": "pinned --san-uri alice: genuine alice-signed model",
+        "expected": "accept",
+        "observed": "accept"
+      }
+    ],
+    "historical_record": {
+      "label": "cli-baseline",
+      "started_utc": "2026-11-04T03:26:46.051805+00:00",
+      "command": [
+        "bash",
+        "[review-workspace]/OMS-Reproduction-20261104/baseline/m6/run_m6.sh",
+        "[review-workspace]/OMS-Reproduction-20261104/private-cli-work"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "limit_s": 120,
+      "wall_s": 7.907669819000148,
+      "results": []
+    },
+    "memo_hint_count": 1,
+    "memo_hint_matches": [],
+    "console_comparison": {
+      "previous_console_sha256": "b9c708a11b30f997d4e372ea80547a8bba6e88a9ecc30e2bdc6a47e54a048f51",
+      "old_stdout_sha256": "28b6c1bfdb096989cce1f0ce6abe91902ed4820806c009df6a66203ee5f66bec",
+      "byte_identical": false,
+      "first_14_lines_identical": true,
+      "last_line_identical": false
+    },
+    "hint_limit": "前回来歴メモの64桁を候補ファイル実体のSHAと照合。未同定はCLI SHAとは呼ばない。",
+    "prior_console_present": true,
+    "selected_console_present": false
+  },
+  "secret_scan": {
+    "files": 23,
+    "bytes": 199372,
+    "lexical_hits": [
+      {
+        "file": "model_signing/__init__.py",
+        "line": 61
+      },
+      {
+        "file": "model_signing/__init__.py",
+        "line": 81
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 105
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 112
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 121
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 321
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 323
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 324
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 337
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 358
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 387
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 411
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 413
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 414
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 423
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 425
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 431
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 443
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 471
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 477
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 529
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 584
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "line": 743
+      },
+      {
+        "file": "model_signing/_signing/pkcs11uri.py",
+        "line": 224
+      },
+      {
+        "file": "model_signing/_signing/pkcs11uri.py",
+        "line": 229
+      },
+      {
+        "file": "model_signing/_signing/pkcs11uri.py",
+        "line": 231
+      },
+      {
+        "file": "model_signing/_signing/pkcs11uri.py",
+        "line": 242
+      },
+      {
+        "file": "model_signing/_signing/pkcs11uri.py",
+        "line": 248
+      },
+      {
+        "file": "model_signing/_signing/pkcs11uri.py",
+        "line": 267
+      },
+      {
+        "file": "model_signing/_signing/sign_certificate.py",
+        "line": 53
+      },
+      {
+        "file": "model_signing/_signing/sign_certificate.py",
+        "line": 60
+      },
+      {
+        "file": "model_signing/_signing/sign_certificate.py",
+        "line": 72
+      },
+      {
+        "file": "model_signing/_signing/sign_ec_key.py",
+        "line": 44
+      },
+      {
+        "file": "model_signing/_signing/sign_ec_key.py",
+        "line": 83
+      },
+      {
+        "file": "model_signing/_signing/sign_ec_key.py",
+        "line": 86
+      },
+      {
+        "file": "model_signing/_signing/sign_ec_key.py",
+        "line": 88
+      },
+      {
+        "file": "model_signing/_signing/sign_ec_key.py",
+        "line": 91
+      },
+      {
+        "file": "model_signing/_signing/sign_ec_key.py",
+        "line": 92
+      },
+      {
+        "file": "model_signing/_signing/sign_ec_key.py",
+        "line": 95
+      },
+      {
+        "file": "model_signing/_signing/sign_ec_key.py",
+        "line": 147
+      },
+      {
+        "file": "model_signing/_signing/sign_ec_key.py",
+        "line": 154
+      },
+      {
+        "file": "model_signing/_signing/sign_pkcs11.py",
+        "line": 56
+      },
+      {
+        "file": "model_signing/_signing/sign_pkcs11.py",
+        "line": 232
+      },
+      {
+        "file": "model_signing/_signing/sign_pkcs11.py",
+        "line": 244
+      },
+      {
+        "file": "model_signing/_signing/sign_sigstore.py",
+        "line": 38
+      },
+      {
+        "file": "model_signing/_signing/sign_sigstore.py",
+        "line": 75
+      },
+      {
+        "file": "model_signing/_signing/sign_sigstore.py",
+        "line": 105
+      },
+      {
+        "file": "model_signing/_signing/sign_sigstore.py",
+        "line": 110
+      },
+      {
+        "file": "model_signing/_signing/sign_sigstore.py",
+        "line": 137
+      },
+      {
+        "file": "model_signing/_signing/sign_sigstore.py",
+        "line": 159
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 82
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 133
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 163
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 168
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 185
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 191
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 196
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 199
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 200
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 205
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 221
+      },
+      {
+        "file": "model_signing/signing.py",
+        "line": 242
+      },
+      {
+        "file": "model_signing/verifying.py",
+        "line": 254
+      },
+      {
+        "file": "model_signing/verifying.py",
+        "line": 258
+      }
+    ],
+    "high_confidence_pattern_hits": [],
+    "sensitive_named_literal_assignments_for_review": [],
+    "private_path_uri_or_url_credential_literals": [],
+    "headers": [
+      {
+        "file": "model_signing/__init__.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/__main__.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_cli.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_hashing/__init__.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_hashing/hashing.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_hashing/io.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_hashing/memory.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_serialization/__init__.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_serialization/file.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_serialization/file_shard.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_serialization/serialization.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_signing/__init__.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_signing/pkcs11uri.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_signing/sign_certificate.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_signing/sign_ec_key.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_signing/sign_pkcs11.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_signing/sign_sigstore.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_signing/sign_sigstore_pb.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/_signing/signing.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/hashing.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/manifest.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/signing.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      },
+      {
+        "file": "model_signing/verifying.py",
+        "copyright_header": true,
+        "apache_2_header": true
+      }
+    ],
+    "license_notice_files": [],
+    "limit": "全文UTF-8・AST・鍵/token形式・機微名代入を検査。値は出力しない。未知形式・外部参照先の安全保証ではない。"
+  },
+  "input_preservation": {
+    "current_changed": [],
+    "previous_changed": [],
+    "historical_changed": [],
+    "previous_files_hashed": 204,
+    "current_files_hashed": 58,
+    "historical_files_read": 16
+  },
+  "archive_limit": "受領rootは展開済み8点。原ZIP/tar.gzの実体SHAは再測定しておらず、既存input-manifestや報告上のアーカイブSHAは申告として区別。",
+  "B1": "新環境は論文不掲載。既存監査ログは保全可。本監査は論文や公開候補を変更しない。"
+}

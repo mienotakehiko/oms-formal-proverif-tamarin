@@ -1,0 +1,29 @@
+{
+  "mode": "execute",
+  "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r5/record.json",
+  "model_sha256": "3b0a1d02affb682f648b04255ebdee548714a2cc49c2ebc78a0dcf3e94e3911b",
+  "argv": [
+    "/home/author/oms-cold-check/tools-B-full/proverif/proverif2.05/proverif",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/generated/p1_k7_strict.pv"
+  ],
+  "recorded_limit_s": 90,
+  "recorded_result_not_reestablished": true,
+  "started_utc": "2026-11-06T12:07:49.748549+00:00",
+  "command": [
+    "/home/author/oms-cold-check/tools-B-full/proverif/proverif2.05/proverif",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/generated/p1_k7_strict.pv"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/author/oms-cold-check/B-baseline-all/scaling-k7-strict-r5/resources.txt",
+    "/home/author/oms-cold-check/tools-B-full/proverif/proverif2.05/proverif",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/generated/p1_k7_strict.pv"
+  ],
+  "tool_sha256": "5431d9e70552796a949673295f118aa11f7da5954abc4e4412e69b58e9e4d2a7",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 0.016619622999996864,
+  "status": "unclassified; inspect full output; no automatic safety verdict"
+}

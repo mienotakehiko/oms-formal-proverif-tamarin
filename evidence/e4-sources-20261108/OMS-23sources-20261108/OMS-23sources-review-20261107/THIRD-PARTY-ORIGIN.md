@@ -1,0 +1,9 @@
+# 第三者ソースの出所と表示
+
+対象は sources/model_signing/ の23件です。受領原本の著作権・Apache-2.0ヘッダーを保持しています。本文は今回の証拠照合用で、実行時importを証明するものではありません。
+
+固定上流commit: 49285522a7dfe1ae6ae51f9db2b183029727325a
+
+上流LICENSE: https://raw.githubusercontent.com/sigstore/model-transparency/49285522a7dfe1ae6ae51f9db2b183029727325a/LICENSE
+
+2026年11月8日に取得した同commitの完全再帰treeにNOTICE名のファイルはありませんでした。確認した範囲は同repository treeであり、全downstream配布物の確認ではありません。LICENSE全文と取得元・hashは隣接ファイルに収録しました。既存repo全体にライセンスを付けるものではありません。本人・勤務先の公開承認、各ファイルの由来・表示確認は所有者が行います。

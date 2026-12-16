@@ -1,0 +1,14 @@
+[
+  "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+  "/home/user/workspace/OMS-P3-Direct-20261106/models/linked-BS.spthy",
+  "--prove",
+  "--with-maude=/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude",
+  "--heuristic=s",
+  "--bound=20",
+  "--output=/home/user/workspace/OMS-P3-Direct-20261106/runs/01-linked-BS/proof.spthy",
+  "--output-json=/home/user/workspace/OMS-P3-Direct-20261106/runs/01-linked-BS/traces.json",
+  "+RTS",
+  "-N1",
+  "-M600m",
+  "-RTS"
+]

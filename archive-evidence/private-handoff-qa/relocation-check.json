@@ -1,0 +1,63 @@
+{
+  "copied_to_different_root": true,
+  "temporary_copy_removed": true,
+  "no_prover_executed": true,
+  "results": [
+    {
+      "command": [
+        "run.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: run.py [-h] [--record RECORD] [--proverif PROVERIF] [--tamarin TAMARIN]\n              [--maude MAUDE] [--out OUT] [--execute]\n\nRelocatable, opt-in replay of ONE recorded formal invocation. Default is read-\nonly.\n\noptions:\n  -h, --help           show this help message and exit\n  --record RECORD      package-relative path to record.json\n  --proverif PROVERIF\n  --tamarin TAMARIN\n  --maude MAUDE\n  --out OUT            new output directory; outside sources/ required\n  --execute            opt-in replay; omit for dry run\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "adapters/filesystem_runner.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: filesystem_runner.py [-h] [--run-id RUN_ID]\n\noptions:\n  -h, --help       show this help message and exit\n  --run-id RUN_ID\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "direct_runner.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: direct_runner.py [-h] [--execute] [--tamarin TAMARIN] [--maude MAUDE]\n                        [--out OUT]\n\nPinned clean-input ALL-21 replay. Dry-run by default; runs both sequentially.\n\noptions:\n  -h, --help         show this help message and exit\n  --execute\n  --tamarin TAMARIN\n  --maude MAUDE\n  --out OUT\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "direct_runner.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"mode\": \"dry-run\",\n  \"plans\": [\n    {\n      \"model\": \"linked\",\n      \"sha256\": \"1fe0ff5f4389c03ba9badb5214ab1e36ede91de89c9fe99cea6f706bca99c404\",\n      \"command\": [\n        \"tamarin-prover\",\n        \"[RELOCATED_PACKAGE]/direct-proof/models/linked-final-clean.spthy\",\n        \"--prove\",\n        \"--with-maude=maude\",\n        \"--heuristic=s\",\n        \"--bound=24\",\n        \"--output=[RELOCATED_PACKAGE]/new-direct-runs/linked/proof.spthy\",\n        \"--output-json=[RELOCATED_PACKAGE]/new-direct-runs/linked/traces.json\",\n        \"+RTS\",\n        \"-N1\",\n        \"-M600m\",\n        \"-RTS\"\n      ],\n      \"queries\": [\n        \"key_secret\",\n        \"signature_origin\",\n        \"hwm_key_origin\",\n        \"issued_unique\",\n        \"issued_nonzero\",\n        \"issued_outgoing_unique\",\n        \"issued_edge_order\",\n        \"authenticated_predecessor\",\n        \"installed_nonzero\",\n        \"no_reinstall\",\n        \"installed_predecessor\",\n        \"no_revisit\",\n        \"honest_three\",\n        \"issued_predecessor\",\n        \"prefix_predecessor\",\n        \"one_issued_per_time\",\n        \"one_installed_per_time\",\n        \"issued_zero_first\",\n        \"issued_step_cut\",\n        \"prefix_all_earlier\",\n        \"prefix_order_exact\"\n      ],\n      \"input_has_existing_proof\": false\n    },\n    {\n      \"model\": \"succ\",\n      \"sha256\": \"3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4\",\n      \"command\": [\n        \"tamarin-prover\",\n        \"[RELOCATED_PACKAGE]/direct-proof/models/succ-final-clean.spthy\",\n        \"--prove\",\n        \"--with-maude=maude\",\n        \"--heuristic=s\",\n        \"--bound=24\",\n        \"--output=[RELOCATED_PACKAGE]/new-direct-runs/succ/proof.spthy\",\n        \"--output-json=[RELOCATED_PACKAGE]/new-direct-runs/succ/traces.json\",\n        \"+RTS\",\n        \"-N1\",\n        \"-M600m\",\n        \"-RTS\"\n      ],\n      \"queries\": [\n        \"key_secret\",\n        \"signature_origin\",\n        \"hwm_key_origin\",\n        \"issued_unique\",\n        \"issued_nonzero\",\n        \"issued_outgoing_unique\",\n        \"issued_edge_order\",\n        \"authenticated_predecessor\",\n        \"installed_nonzero\",\n        \"no_reinstall\",\n        \"installed_predecessor\",\n        \"no_revisit\",\n        \"honest_three\",\n        \"issued_predecessor\",\n        \"prefix_predecessor\",\n        \"one_issued_per_time\",\n        \"one_installed_per_time\",\n        \"issued_zero_first\",\n        \"issued_step_cut\",\n        \"prefix_all_earlier\",\n        \"prefix_order_exact\"\n      ],\n      \"input_has_existing_proof\": false\n    }\n  ],\n  \"parent_audit\": \"completed static; see direct-proof/audit; no independent replay\",\n  \"author_rerun_performed\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "qa.py",
+        "--out",
+        "/home/user/workspace/OMS-MajorRevision-20261106/reproduction/qa/relocated-g03xh292/audit/aggregate.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"scope\": \"saved source records only; no experiment rerun\",\n  \"baseline_run_records\": 487,\n  \"baseline_verdict_rows\": 1289,\n  \"baseline_measurement_groups\": 47,\n  \"baseline_timeout_count\": 0,\n  \"baseline_exit_zero_count\": 487,\n  \"stdout_to_record_mismatches\": [],\n  \"all_verdicts_exact_row_multiset_match\": true,\n  \"all_measurement_fields_match\": true,\n  \"all_generated_match\": true,\n  \"total_selected_record_json\": 532\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "run.py",
+        "--record",
+        "sources/OMS-P3-FullPrefix-20261106/proof/runs/09-linked-clean/record.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"mode\": \"dry-run\",\n  \"record\": \"sources/OMS-P3-FullPrefix-20261106/proof/runs/09-linked-clean/record.json\",\n  \"model_sha256\": \"67dd25a674b55727a77802442e50fce8b87513e3a79b4437d905b843df525953\",\n  \"argv\": [\n    \"tamarin-prover\",\n    \"[RELOCATED_PACKAGE]/sources/OMS-P3-FullPrefix-20261106/proof/models/linked-closed17.spthy\",\n    \"--prove\",\n    \"--with-maude=maude\",\n    \"--heuristic=s\",\n    \"--bound=18\",\n    \"--output=[RELOCATED_PACKAGE]/new-runs/09-linked-clean/proof.spthy\",\n    \"--output-json=[RELOCATED_PACKAGE]/new-runs/09-linked-clean/traces.json\",\n    \"+RTS\",\n    \"-N1\",\n    \"-M650m\",\n    \"-RTS\"\n  ],\n  \"recorded_limit_s\": 45,\n  \"recorded_result_not_reestablished\": true\n}\n",
+      "stderr": ""
+    }
+  ],
+  "aggregate_relocated_match": true
+}

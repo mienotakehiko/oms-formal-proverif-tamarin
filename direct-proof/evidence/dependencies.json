@@ -1,0 +1,852 @@
+{
+  "linked": {
+    "kind": "conservative availability, not dynamic-minimal dependency graph",
+    "source_note": "key_secret/signature_originはsources前処理の同一閉鎖包み。両方を同一ALL実行で確認。sources群内部の最小非循環依存は主張しない。G/Oはsourcesではなく、後続補題から先行補題へのreuseなし。",
+    "entries": [
+      {
+        "lemma": "key_secret",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "signature_origin",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "hwm_key_origin",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [],
+        "hidden": [],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_unique",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_nonzero",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_outgoing_unique",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_edge_order",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "authenticated_predecessor",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "installed_nonzero",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "no_reinstall",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero"
+        ],
+        "hidden": [],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "installed_predecessor",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "no_revisit",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "honest_three",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_predecessor",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "prefix_predecessor",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "one_issued_per_time",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "one_installed_per_time",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_zero_first",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order"
+        ],
+        "hidden": [
+          "hwm_key_origin",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_step_cut",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "issued_zero_first"
+        ],
+        "hidden": [
+          "hwm_key_origin",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "prefix_all_earlier",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "issued_predecessor",
+          "prefix_predecessor",
+          "issued_zero_first",
+          "issued_step_cut"
+        ],
+        "hidden": [
+          "hwm_key_origin",
+          "installed_predecessor"
+        ],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "prefix_order_exact",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "installed_nonzero",
+          "no_reinstall",
+          "prefix_all_earlier"
+        ],
+        "hidden": [
+          "hwm_key_origin",
+          "authenticated_predecessor",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor",
+          "issued_zero_first",
+          "issued_step_cut"
+        ],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      }
+    ]
+  },
+  "succ": {
+    "kind": "conservative availability, not dynamic-minimal dependency graph",
+    "source_note": "key_secret/signature_originはsources前処理の同一閉鎖包み。両方を同一ALL実行で確認。sources群内部の最小非循環依存は主張しない。G/Oはsourcesではなく、後続補題から先行補題へのreuseなし。",
+    "entries": [
+      {
+        "lemma": "key_secret",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "signature_origin",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "hwm_key_origin",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [],
+        "hidden": [],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_unique",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin"
+        ],
+        "hidden": [],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_nonzero",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_outgoing_unique",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_edge_order",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "authenticated_predecessor",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "installed_nonzero",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "no_reinstall",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero"
+        ],
+        "hidden": [],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "installed_predecessor",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "no_revisit",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "honest_three",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_predecessor",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "prefix_predecessor",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "one_issued_per_time",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "one_installed_per_time",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "hidden": [],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_zero_first",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order"
+        ],
+        "hidden": [
+          "hwm_key_origin",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "issued_step_cut",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "issued_zero_first"
+        ],
+        "hidden": [
+          "hwm_key_origin",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "prefix_all_earlier",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "issued_predecessor",
+          "prefix_predecessor",
+          "issued_zero_first",
+          "issued_step_cut"
+        ],
+        "hidden": [
+          "hwm_key_origin",
+          "installed_predecessor"
+        ],
+        "induction_hypothesis": "strict-shorter-trace",
+        "all_dependencies_closed_in_same_run": true
+      },
+      {
+        "lemma": "prefix_order_exact",
+        "status": "closed",
+        "sources_bundle": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "eligible_preceding_reuse": [
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "installed_nonzero",
+          "no_reinstall",
+          "prefix_all_earlier"
+        ],
+        "hidden": [
+          "hwm_key_origin",
+          "authenticated_predecessor",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor",
+          "issued_zero_first",
+          "issued_step_cut"
+        ],
+        "induction_hypothesis": null,
+        "all_dependencies_closed_in_same_run": true
+      }
+    ]
+  }
+}

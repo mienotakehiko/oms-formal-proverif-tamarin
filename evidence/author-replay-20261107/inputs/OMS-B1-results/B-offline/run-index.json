@@ -1,0 +1,4790 @@
+[
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/linked-target-authenticated_predecessor/record.json",
+    "label": "linked-target-authenticated_predecessor",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 60.020259991000785,
+    "model": null,
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/linked-target-honest_three/record.json",
+    "label": "linked-target-honest_three",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 1.3717861299992364,
+    "model": null,
+    "query_count": 6
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/linked-target-issued_unique/record.json",
+    "label": "linked-target-issued_unique",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.3679375639985665,
+    "model": null,
+    "query_count": 6
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/p1_manifest_two/record.json",
+    "label": "p1_manifest_two",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017322424999292707,
+    "model": null,
+    "query_count": 6
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/p1_unique_names/record.json",
+    "label": "p1_unique_names",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007896366998465965,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/p3-target-authenticated_predecessor/record.json",
+    "label": "p3-target-authenticated_predecessor",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 60.00638000899926,
+    "model": null,
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/p3-target-honest_three/record.json",
+    "label": "p3-target-honest_three",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 17.98599189399829,
+    "model": null,
+    "query_count": 5
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/p3-target-no_reinstall/record.json",
+    "label": "p3-target-no_reinstall",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 60.027764616999775,
+    "model": null,
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/p3-target-no_revisit/record.json",
+    "label": "p3-target-no_revisit",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 60.05297820400301,
+    "model": null,
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/p3-target-state_origin/record.json",
+    "label": "p3-target-state_origin",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.4164563509984873,
+    "model": null,
+    "query_count": 5
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/p3_chain_highwater/record.json",
+    "label": "p3_chain_highwater",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 90.1128384750009,
+    "model": null,
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/p3_chain_no_highwater/record.json",
+    "label": "p3_chain_no_highwater",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 1.278707471999951,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/p3_linked_tokens/record.json",
+    "label": "p3_linked_tokens",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 90.02691358099764,
+    "model": null,
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/toctou_reopen/record.json",
+    "label": "toctou_reopen",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.3655360960001417,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/toctou_snapshot/record.json",
+    "label": "toctou_snapshot",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2163940129976254,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/version-maude/record.json",
+    "label": "version-maude",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.004259334000380477,
+    "model": null,
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Completion-20261104/formal/runs/version-tamarin/record.json",
+    "label": "version-tamarin",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06511922999925446,
+    "model": null,
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Followup-20261104/p3/runs/01-linked-sources/record.json",
+    "label": "01-linked-sources",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 90.00340236600096,
+    "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_sources.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Followup-20261104/p3/runs/02-source-only/record.json",
+    "label": "02-source-only",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.3671149420006259,
+    "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_sources.spthy",
+    "query_count": 9
+  },
+  {
+    "record": "sources/OMS-Followup-20261104/p3/runs/03-linked-normalized/record.json",
+    "label": "03-linked-normalized",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 90.09699565999836,
+    "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_normalized.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Followup-20261104/p3/runs/04-chain-decomposed/record.json",
+    "label": "04-chain-decomposed",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 90.19564290400012,
+    "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/chain_sources.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Followup-20261104/p3/runs/05-linked-auth/record.json",
+    "label": "05-linked-auth",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.7733067510016554,
+    "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_normalized.spthy",
+    "query_count": 10
+  },
+  {
+    "record": "sources/OMS-Followup-20261104/p3/runs/06-chain-auth-reach/record.json",
+    "label": "06-chain-auth-reach",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 90.02831279399834,
+    "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/chain_sources.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Followup-20261104/p3/runs/07-linked-safety/record.json",
+    "label": "07-linked-safety",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 90.0057877399995,
+    "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_normalized.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Followup-20261104/p3/runs/08-policy-disabled/record.json",
+    "label": "08-policy-disabled",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 1.3217895230009162,
+    "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/policy_disabled.spthy",
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/author-runner-preflight/linked-closed17/record.json",
+    "label": "linked-closed17",
+    "exit_code": null,
+    "timeout": false,
+    "wall_s": 3.7775959959981265,
+    "model": null,
+    "query_count": 17
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/author-runner-preflight/succ-closed17/record.json",
+    "label": "succ-closed17",
+    "exit_code": null,
+    "timeout": false,
+    "wall_s": 1.8718282320041908,
+    "model": null,
+    "query_count": 17
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/runs/01-succ-full/record.json",
+    "label": "01-succ-full",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 45.03962597800273,
+    "model": "models/succ-full.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/runs/02-linked-issuer/record.json",
+    "label": "02-linked-issuer",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.41544185599923367,
+    "model": "models/linked-issuer.spthy",
+    "query_count": 5
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/runs/03-linked-full/record.json",
+    "label": "03-linked-full",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 45.03387849099818,
+    "model": "models/linked-full.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/runs/04-succ-issuer/record.json",
+    "label": "04-succ-issuer",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.36503335700399475,
+    "model": "models/succ-issuer.spthy",
+    "query_count": 5
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/runs/05-linked-fo/record.json",
+    "label": "05-linked-fo",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.8358963209975627,
+    "model": "models/linked-full.spthy",
+    "query_count": 19
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/runs/06-succ-fo/record.json",
+    "label": "06-succ-fo",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 1.9231367430038517,
+    "model": "models/succ-full.spthy",
+    "query_count": 19
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/runs/07-succ-induction-I/record.json",
+    "label": "07-succ-induction-I",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 45.03197051300231,
+    "model": "models/succ-full.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/runs/08-linked-induction-I/record.json",
+    "label": "08-linked-induction-I",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 33.98644964599953,
+    "model": "models/linked-full.spthy",
+    "query_count": 19
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/runs/09-linked-clean/record.json",
+    "label": "09-linked-clean",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.9357108309995965,
+    "model": "models/linked-closed17.spthy",
+    "query_count": 17
+  },
+  {
+    "record": "sources/OMS-P3-FullPrefix-20261106/proof/runs/10-succ-clean/record.json",
+    "label": "10-succ-clean",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.021549851997406,
+    "model": "models/succ-closed17.spthy",
+    "query_count": 17
+  },
+  {
+    "record": "sources/OMS-P3-PrefixClosure-20261106/proof/runs/01-linked-issuer-last/record.json",
+    "label": "01-linked-issuer-last",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5656732170027681,
+    "model": "linked-issuer-last.spthy",
+    "query_count": 6
+  },
+  {
+    "record": "sources/OMS-P3-PrefixClosure-20261106/proof/runs/02-linked-full-last/record.json",
+    "label": "02-linked-full-last",
+    "exit_code": 251,
+    "timeout": false,
+    "wall_s": 14.378994284998043,
+    "model": "linked-full-last.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-P3-PrefixClosure-20261106/proof/runs/03-linked-full-ordered/record.json",
+    "label": "03-linked-full-ordered",
+    "exit_code": 251,
+    "timeout": false,
+    "wall_s": 16.791109128003882,
+    "model": "linked-full-ordered.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-P3-PrefixClosure-20261106/proof/runs/04-linked-full-adj/record.json",
+    "label": "04-linked-full-adj",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 20.879426428000443,
+    "model": "linked-full-adj.spthy",
+    "query_count": 20
+  },
+  {
+    "record": "sources/OMS-P3-PrefixClosure-20261106/proof/runs/05-succ-issuer-last/record.json",
+    "label": "05-succ-issuer-last",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5678528659991571,
+    "model": "succ-issuer-last.spthy",
+    "query_count": 6
+  },
+  {
+    "record": "sources/OMS-P3-PrefixClosure-20261106/proof/runs/06-linked-replay-hidden/record.json",
+    "label": "06-linked-replay-hidden",
+    "exit_code": -15,
+    "timeout": true,
+    "wall_s": 45.07880210699659,
+    "model": "linked-replay-hidden.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-P3-PrefixClosure-20261106/proof/runs/07-linked-final-cut/record.json",
+    "label": "07-linked-final-cut",
+    "exit_code": 251,
+    "timeout": false,
+    "wall_s": 20.373247147006623,
+    "model": "linked-final-cut.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-P3-PrefixClosure-20261106/proof/runs/08-linked-scoped/record.json",
+    "label": "08-linked-scoped",
+    "exit_code": 251,
+    "timeout": false,
+    "wall_s": 31.069177949000732,
+    "model": "linked-scoped.spthy",
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/cli-baseline/record.json",
+    "label": "cli-baseline",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 7.907669819000148,
+    "model": null,
+    "query_count": 0
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/extension-p1-verify-then-load/record.json",
+    "label": "extension-p1-verify-then-load",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 17.48401868700239,
+    "model": null,
+    "query_count": 20
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/extension-p2-certificate/record.json",
+    "label": "extension-p2-certificate",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.7187904860002163,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/pv-oms_p1_ignore_paths-r1/record.json",
+    "label": "pv-oms_p1_ignore_paths-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.08575175000078161,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/pv-oms_p1_ignore_unsigned-r1/record.json",
+    "label": "pv-oms_p1_ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.012184858998807613,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/pv-oms_p1_ignore_unsigned_fixed-r1/record.json",
+    "label": "pv-oms_p1_ignore_unsigned_fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01039697200030787,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/pv-oms_p1_strict-r1/record.json",
+    "label": "pv-oms_p1_strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.015868405000219354,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/pv-oms_p2_identity-r1/record.json",
+    "label": "pv-oms_p2_identity-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011228373998164898,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/pv-oms_p3_stateless-r1/record.json",
+    "label": "pv-oms_p3_stateless-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007640781997906743,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/pv-oms_p4_tlog-r1/record.json",
+    "label": "pv-oms_p4_tlog-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007931398002256174,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_paths-r1/record.json",
+    "label": "repeat-pv-oms_p1_ignore_paths-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016906071999983396,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_paths-r10/record.json",
+    "label": "repeat-pv-oms_p1_ignore_paths-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010209877000306733,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_paths-r2/record.json",
+    "label": "repeat-pv-oms_p1_ignore_paths-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03614480900068884,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_paths-r3/record.json",
+    "label": "repeat-pv-oms_p1_ignore_paths-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019153907996951602,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_paths-r4/record.json",
+    "label": "repeat-pv-oms_p1_ignore_paths-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.015885959997831378,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_paths-r5/record.json",
+    "label": "repeat-pv-oms_p1_ignore_paths-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009762498997588409,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_paths-r6/record.json",
+    "label": "repeat-pv-oms_p1_ignore_paths-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01618304499788792,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_paths-r7/record.json",
+    "label": "repeat-pv-oms_p1_ignore_paths-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016247678999206983,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_paths-r8/record.json",
+    "label": "repeat-pv-oms_p1_ignore_paths-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.015878939000685932,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_paths-r9/record.json",
+    "label": "repeat-pv-oms_p1_ignore_paths-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.012092143999325344,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned-r1/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009913678000884829,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned-r10/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.00967181200030609,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned-r2/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.00946521500009112,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned-r3/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008852604001731379,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned-r4/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011670333999063587,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned-r5/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009320360997662647,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned-r6/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009064615998795489,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned-r7/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010973951997584663,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned-r8/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01738410600228235,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned-r9/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010862420000194106,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned_fixed-r1/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned_fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009337143001175718,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned_fixed-r10/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned_fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.012024091000057524,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned_fixed-r2/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned_fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010707143999752589,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned_fixed-r3/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned_fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008817674999590963,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned_fixed-r4/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned_fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01094512199779274,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned_fixed-r5/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned_fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008587513002566993,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned_fixed-r6/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned_fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011881875001563458,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned_fixed-r7/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned_fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017316175002633827,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned_fixed-r8/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned_fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009895593997498509,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_ignore_unsigned_fixed-r9/record.json",
+    "label": "repeat-pv-oms_p1_ignore_unsigned_fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011510923999594525,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_strict-r1/record.json",
+    "label": "repeat-pv-oms_p1_strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009749095999723068,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_strict-r10/record.json",
+    "label": "repeat-pv-oms_p1_strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007393211002636235,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_strict-r2/record.json",
+    "label": "repeat-pv-oms_p1_strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.00930564800000866,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_strict-r3/record.json",
+    "label": "repeat-pv-oms_p1_strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010280121998221148,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_strict-r4/record.json",
+    "label": "repeat-pv-oms_p1_strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009219413001119392,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_strict-r5/record.json",
+    "label": "repeat-pv-oms_p1_strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010454547998961061,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_strict-r6/record.json",
+    "label": "repeat-pv-oms_p1_strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008962538999185199,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_strict-r7/record.json",
+    "label": "repeat-pv-oms_p1_strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010659463001502445,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_strict-r8/record.json",
+    "label": "repeat-pv-oms_p1_strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010580345999187557,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p1_strict-r9/record.json",
+    "label": "repeat-pv-oms_p1_strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010262274998240173,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p2_identity-r1/record.json",
+    "label": "repeat-pv-oms_p2_identity-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011176661999343196,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p2_identity-r10/record.json",
+    "label": "repeat-pv-oms_p2_identity-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0076672079994750675,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p2_identity-r2/record.json",
+    "label": "repeat-pv-oms_p2_identity-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008598033000453142,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p2_identity-r3/record.json",
+    "label": "repeat-pv-oms_p2_identity-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007879771997977514,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p2_identity-r4/record.json",
+    "label": "repeat-pv-oms_p2_identity-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007770214000629494,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p2_identity-r5/record.json",
+    "label": "repeat-pv-oms_p2_identity-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007755302998702973,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p2_identity-r6/record.json",
+    "label": "repeat-pv-oms_p2_identity-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008087194997642655,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p2_identity-r7/record.json",
+    "label": "repeat-pv-oms_p2_identity-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008083276999968803,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p2_identity-r8/record.json",
+    "label": "repeat-pv-oms_p2_identity-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009938761999364942,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p2_identity-r9/record.json",
+    "label": "repeat-pv-oms_p2_identity-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007800502997270087,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p3_stateless-r1/record.json",
+    "label": "repeat-pv-oms_p3_stateless-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007595723000122234,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p3_stateless-r10/record.json",
+    "label": "repeat-pv-oms_p3_stateless-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007774458001222229,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p3_stateless-r2/record.json",
+    "label": "repeat-pv-oms_p3_stateless-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008202480999898398,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p3_stateless-r3/record.json",
+    "label": "repeat-pv-oms_p3_stateless-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.00883020800029044,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p3_stateless-r4/record.json",
+    "label": "repeat-pv-oms_p3_stateless-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.006145388000732055,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p3_stateless-r5/record.json",
+    "label": "repeat-pv-oms_p3_stateless-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007578787000966258,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p3_stateless-r6/record.json",
+    "label": "repeat-pv-oms_p3_stateless-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008065816000453196,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p3_stateless-r7/record.json",
+    "label": "repeat-pv-oms_p3_stateless-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.00775999200050137,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p3_stateless-r8/record.json",
+    "label": "repeat-pv-oms_p3_stateless-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007774218000122346,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p3_stateless-r9/record.json",
+    "label": "repeat-pv-oms_p3_stateless-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.00761964900084422,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p4_tlog-r1/record.json",
+    "label": "repeat-pv-oms_p4_tlog-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007761992997984635,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p4_tlog-r10/record.json",
+    "label": "repeat-pv-oms_p4_tlog-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011946809998335084,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p4_tlog-r2/record.json",
+    "label": "repeat-pv-oms_p4_tlog-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007749869997496717,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p4_tlog-r3/record.json",
+    "label": "repeat-pv-oms_p4_tlog-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009710104000987485,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p4_tlog-r4/record.json",
+    "label": "repeat-pv-oms_p4_tlog-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009734060997288907,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p4_tlog-r5/record.json",
+    "label": "repeat-pv-oms_p4_tlog-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008522017000359483,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p4_tlog-r6/record.json",
+    "label": "repeat-pv-oms_p4_tlog-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010829915998328943,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p4_tlog-r7/record.json",
+    "label": "repeat-pv-oms_p4_tlog-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008794017001491738,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p4_tlog-r8/record.json",
+    "label": "repeat-pv-oms_p4_tlog-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.006446174997108756,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-pv-oms_p4_tlog-r9/record.json",
+    "label": "repeat-pv-oms_p4_tlog-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0077876239993202034,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_ignore_unsigned-r1/record.json",
+    "label": "repeat-tm-oms_p1_ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.8191454059997341,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_ignore_unsigned-r10/record.json",
+    "label": "repeat-tm-oms_p1_ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.7673205480023171,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_ignore_unsigned-r2/record.json",
+    "label": "repeat-tm-oms_p1_ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.7190355230013665,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_ignore_unsigned-r3/record.json",
+    "label": "repeat-tm-oms_p1_ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.7167578740009048,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_ignore_unsigned-r4/record.json",
+    "label": "repeat-tm-oms_p1_ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.720134336999763,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_ignore_unsigned-r5/record.json",
+    "label": "repeat-tm-oms_p1_ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.7206329940017895,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_ignore_unsigned-r6/record.json",
+    "label": "repeat-tm-oms_p1_ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.7193566500027373,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_ignore_unsigned-r7/record.json",
+    "label": "repeat-tm-oms_p1_ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.719712073001574,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_ignore_unsigned-r8/record.json",
+    "label": "repeat-tm-oms_p1_ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.7253077590030443,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_ignore_unsigned-r9/record.json",
+    "label": "repeat-tm-oms_p1_ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.7215039570000954,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r1/record.json",
+    "label": "repeat-tm-oms_p1_inductive-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.730227970998385,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r10/record.json",
+    "label": "repeat-tm-oms_p1_inductive-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.7836658880005416,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r2/record.json",
+    "label": "repeat-tm-oms_p1_inductive-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.73237437699936,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r3/record.json",
+    "label": "repeat-tm-oms_p1_inductive-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.822273647001566,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r4/record.json",
+    "label": "repeat-tm-oms_p1_inductive-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.636058227999456,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r5/record.json",
+    "label": "repeat-tm-oms_p1_inductive-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.634369990999403,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r6/record.json",
+    "label": "repeat-tm-oms_p1_inductive-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.677536406001309,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r7/record.json",
+    "label": "repeat-tm-oms_p1_inductive-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.6867993250016298,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r8/record.json",
+    "label": "repeat-tm-oms_p1_inductive-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.734461754000222,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p1_inductive-r9/record.json",
+    "label": "repeat-tm-oms_p1_inductive-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.836530765001953,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablA-r1/record.json",
+    "label": "repeat-tm-oms_p3_ablA-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5680994879985519,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablA-r10/record.json",
+    "label": "repeat-tm-oms_p3_ablA-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6205306070005463,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablA-r2/record.json",
+    "label": "repeat-tm-oms_p3_ablA-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5717081620023237,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablA-r3/record.json",
+    "label": "repeat-tm-oms_p3_ablA-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6223416889988584,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablA-r4/record.json",
+    "label": "repeat-tm-oms_p3_ablA-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6216797250017407,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablA-r5/record.json",
+    "label": "repeat-tm-oms_p3_ablA-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6214166790014133,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablA-r6/record.json",
+    "label": "repeat-tm-oms_p3_ablA-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6173428849979246,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablA-r7/record.json",
+    "label": "repeat-tm-oms_p3_ablA-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6201596440005233,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablA-r8/record.json",
+    "label": "repeat-tm-oms_p3_ablA-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.569038558001921,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablA-r9/record.json",
+    "label": "repeat-tm-oms_p3_ablA-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6167937069985783,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablB-r1/record.json",
+    "label": "repeat-tm-oms_p3_ablB-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9244040970006608,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablB-r10/record.json",
+    "label": "repeat-tm-oms_p3_ablB-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9201019590000215,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablB-r2/record.json",
+    "label": "repeat-tm-oms_p3_ablB-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.8707483209982456,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablB-r3/record.json",
+    "label": "repeat-tm-oms_p3_ablB-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9197984599995834,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablB-r4/record.json",
+    "label": "repeat-tm-oms_p3_ablB-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9196404819995223,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablB-r5/record.json",
+    "label": "repeat-tm-oms_p3_ablB-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9179950389989244,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablB-r6/record.json",
+    "label": "repeat-tm-oms_p3_ablB-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9187882879996323,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablB-r7/record.json",
+    "label": "repeat-tm-oms_p3_ablB-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9181653880004887,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablB-r8/record.json",
+    "label": "repeat-tm-oms_p3_ablB-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 1.02350369800115,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_ablB-r9/record.json",
+    "label": "repeat-tm-oms_p3_ablB-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9229506000010588,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_base_final-r1/record.json",
+    "label": "repeat-tm-oms_p3_base_final-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6168821410028613,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_base_final-r10/record.json",
+    "label": "repeat-tm-oms_p3_base_final-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6205272199986211,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_base_final-r2/record.json",
+    "label": "repeat-tm-oms_p3_base_final-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5664097150001908,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_base_final-r3/record.json",
+    "label": "repeat-tm-oms_p3_base_final-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6217899559997022,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_base_final-r4/record.json",
+    "label": "repeat-tm-oms_p3_base_final-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6199394450013642,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_base_final-r5/record.json",
+    "label": "repeat-tm-oms_p3_base_final-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5703255129992613,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_base_final-r6/record.json",
+    "label": "repeat-tm-oms_p3_base_final-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5663020069987397,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_base_final-r7/record.json",
+    "label": "repeat-tm-oms_p3_base_final-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5700329089995648,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_base_final-r8/record.json",
+    "label": "repeat-tm-oms_p3_base_final-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6187179929984268,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_base_final-r9/record.json",
+    "label": "repeat-tm-oms_p3_base_final-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6209313580002345,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_fixed_final-r1/record.json",
+    "label": "repeat-tm-oms_p3_fixed_final-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9186890220007626,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_fixed_final-r10/record.json",
+    "label": "repeat-tm-oms_p3_fixed_final-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9212063800005126,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_fixed_final-r2/record.json",
+    "label": "repeat-tm-oms_p3_fixed_final-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9223417049979616,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_fixed_final-r3/record.json",
+    "label": "repeat-tm-oms_p3_fixed_final-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9192308460005734,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_fixed_final-r4/record.json",
+    "label": "repeat-tm-oms_p3_fixed_final-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9706716779983253,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_fixed_final-r5/record.json",
+    "label": "repeat-tm-oms_p3_fixed_final-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9198479930018948,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_fixed_final-r6/record.json",
+    "label": "repeat-tm-oms_p3_fixed_final-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9218079589991248,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_fixed_final-r7/record.json",
+    "label": "repeat-tm-oms_p3_fixed_final-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9191782689995307,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_fixed_final-r8/record.json",
+    "label": "repeat-tm-oms_p3_fixed_final-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9195350139998482,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p3_fixed_final-r9/record.json",
+    "label": "repeat-tm-oms_p3_fixed_final-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9181642699986696,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r1/record.json",
+    "label": "repeat-tm-oms_p4_tlog-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5173334419996536,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r10/record.json",
+    "label": "repeat-tm-oms_p4_tlog-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5200682899994717,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r2/record.json",
+    "label": "repeat-tm-oms_p4_tlog-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5163489510014188,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r3/record.json",
+    "label": "repeat-tm-oms_p4_tlog-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5182279770015157,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r4/record.json",
+    "label": "repeat-tm-oms_p4_tlog-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5698061959992629,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r5/record.json",
+    "label": "repeat-tm-oms_p4_tlog-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5186523039992608,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r6/record.json",
+    "label": "repeat-tm-oms_p4_tlog-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.523665376000281,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r7/record.json",
+    "label": "repeat-tm-oms_p4_tlog-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5161776069980988,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r8/record.json",
+    "label": "repeat-tm-oms_p4_tlog-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.517955029001314,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r9/record.json",
+    "label": "repeat-tm-oms_p4_tlog-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5174288690031972,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-fixed-r1/record.json",
+    "label": "scaling-k10-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2675117250000767,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-fixed-r10/record.json",
+    "label": "scaling-k10-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2675077119965863,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-fixed-r2/record.json",
+    "label": "scaling-k10-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2660602629985078,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-fixed-r3/record.json",
+    "label": "scaling-k10-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2690672970020387,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-fixed-r4/record.json",
+    "label": "scaling-k10-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.26743402300053276,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-fixed-r5/record.json",
+    "label": "scaling-k10-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2673566010016657,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-fixed-r6/record.json",
+    "label": "scaling-k10-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2685082140014856,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-fixed-r7/record.json",
+    "label": "scaling-k10-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2665355280005315,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-fixed-r8/record.json",
+    "label": "scaling-k10-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2675423749969923,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-fixed-r9/record.json",
+    "label": "scaling-k10-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.26738787700014655,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-ignore_unsigned-r1/record.json",
+    "label": "scaling-k10-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2663146900013089,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-ignore_unsigned-r10/record.json",
+    "label": "scaling-k10-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.26742173100137734,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-ignore_unsigned-r2/record.json",
+    "label": "scaling-k10-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2675365880022582,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-ignore_unsigned-r3/record.json",
+    "label": "scaling-k10-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.26739914000063436,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-ignore_unsigned-r4/record.json",
+    "label": "scaling-k10-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.3176280039988342,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-ignore_unsigned-r5/record.json",
+    "label": "scaling-k10-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2690329949982697,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-ignore_unsigned-r6/record.json",
+    "label": "scaling-k10-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.26746184500007075,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-ignore_unsigned-r7/record.json",
+    "label": "scaling-k10-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.265847249997023,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-ignore_unsigned-r8/record.json",
+    "label": "scaling-k10-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2687705900025321,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-ignore_unsigned-r9/record.json",
+    "label": "scaling-k10-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2682229339989135,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-strict-r1/record.json",
+    "label": "scaling-k10-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2679353479979909,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-strict-r10/record.json",
+    "label": "scaling-k10-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.26825598400318995,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-strict-r2/record.json",
+    "label": "scaling-k10-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.269486823999614,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-strict-r3/record.json",
+    "label": "scaling-k10-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.26859754099859856,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-strict-r4/record.json",
+    "label": "scaling-k10-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.26729037199766026,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-strict-r5/record.json",
+    "label": "scaling-k10-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.26925371600009385,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-strict-r6/record.json",
+    "label": "scaling-k10-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.26637337500142166,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-strict-r7/record.json",
+    "label": "scaling-k10-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2671929440002714,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-strict-r8/record.json",
+    "label": "scaling-k10-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2682875540012901,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k10-strict-r9/record.json",
+    "label": "scaling-k10-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.2669914850011992,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-fixed-r1/record.json",
+    "label": "scaling-k11-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.425841837997723,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-fixed-r10/record.json",
+    "label": "scaling-k11-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.4258594579987403,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-fixed-r2/record.json",
+    "label": "scaling-k11-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.474378754999634,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-fixed-r3/record.json",
+    "label": "scaling-k11-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.4280182590009645,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-fixed-r4/record.json",
+    "label": "scaling-k11-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.4272625330013398,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-fixed-r5/record.json",
+    "label": "scaling-k11-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.4269007410002814,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-fixed-r6/record.json",
+    "label": "scaling-k11-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.3768610379993333,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-fixed-r7/record.json",
+    "label": "scaling-k11-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.423479942000995,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-fixed-r8/record.json",
+    "label": "scaling-k11-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.5586469679983566,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-fixed-r9/record.json",
+    "label": "scaling-k11-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.423770998000691,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-ignore_unsigned-r1/record.json",
+    "label": "scaling-k11-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.42539952199877,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-ignore_unsigned-r10/record.json",
+    "label": "scaling-k11-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.4742838849997497,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-ignore_unsigned-r2/record.json",
+    "label": "scaling-k11-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.42553136800052,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-ignore_unsigned-r3/record.json",
+    "label": "scaling-k11-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.423619343997416,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-ignore_unsigned-r4/record.json",
+    "label": "scaling-k11-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.52210228200056,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-ignore_unsigned-r5/record.json",
+    "label": "scaling-k11-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.476907876000041,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-ignore_unsigned-r6/record.json",
+    "label": "scaling-k11-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.490250171998923,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-ignore_unsigned-r7/record.json",
+    "label": "scaling-k11-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.525027117000718,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-ignore_unsigned-r8/record.json",
+    "label": "scaling-k11-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.424761202000809,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-ignore_unsigned-r9/record.json",
+    "label": "scaling-k11-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.4775879769986204,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-strict-r1/record.json",
+    "label": "scaling-k11-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.524651546998939,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-strict-r10/record.json",
+    "label": "scaling-k11-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.430036297002516,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-strict-r2/record.json",
+    "label": "scaling-k11-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.373115180998866,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-strict-r3/record.json",
+    "label": "scaling-k11-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.4921340010005224,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-strict-r4/record.json",
+    "label": "scaling-k11-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.42671113599863,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-strict-r5/record.json",
+    "label": "scaling-k11-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.38136952199784,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-strict-r6/record.json",
+    "label": "scaling-k11-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.376996776998567,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-strict-r7/record.json",
+    "label": "scaling-k11-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.4257083060001605,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-strict-r8/record.json",
+    "label": "scaling-k11-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.425325955999142,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k11-strict-r9/record.json",
+    "label": "scaling-k11-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 2.3760097040030814,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-fixed-r1/record.json",
+    "label": "scaling-k12-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.179131007997057,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-fixed-r10/record.json",
+    "label": "scaling-k12-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.214133196001058,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-fixed-r2/record.json",
+    "label": "scaling-k12-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.45972170299865,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-fixed-r3/record.json",
+    "label": "scaling-k12-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.561113498999475,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-fixed-r4/record.json",
+    "label": "scaling-k12-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 28.36784492299921,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-fixed-r5/record.json",
+    "label": "scaling-k12-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 26.61225078500138,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-fixed-r6/record.json",
+    "label": "scaling-k12-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.426381937999395,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-fixed-r7/record.json",
+    "label": "scaling-k12-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.242152609000186,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-fixed-r8/record.json",
+    "label": "scaling-k12-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.38313830900006,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-fixed-r9/record.json",
+    "label": "scaling-k12-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.478646620998916,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-ignore_unsigned-r1/record.json",
+    "label": "scaling-k12-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.413441230997705,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-ignore_unsigned-r10/record.json",
+    "label": "scaling-k12-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.192412874999718,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-ignore_unsigned-r2/record.json",
+    "label": "scaling-k12-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.67847723199884,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-ignore_unsigned-r3/record.json",
+    "label": "scaling-k12-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.238095135999174,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-ignore_unsigned-r4/record.json",
+    "label": "scaling-k12-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.373094941998716,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-ignore_unsigned-r5/record.json",
+    "label": "scaling-k12-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.506500568000774,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-ignore_unsigned-r6/record.json",
+    "label": "scaling-k12-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.00112542900024,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-ignore_unsigned-r7/record.json",
+    "label": "scaling-k12-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.16979766500299,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-ignore_unsigned-r8/record.json",
+    "label": "scaling-k12-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.356718823000847,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-ignore_unsigned-r9/record.json",
+    "label": "scaling-k12-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.627370376998442,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-strict-r1/record.json",
+    "label": "scaling-k12-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.20596869000292,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-strict-r10/record.json",
+    "label": "scaling-k12-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.07537233799667,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-strict-r2/record.json",
+    "label": "scaling-k12-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.16973187199983,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-strict-r3/record.json",
+    "label": "scaling-k12-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.246419110000716,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-strict-r4/record.json",
+    "label": "scaling-k12-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.445260222000798,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-strict-r5/record.json",
+    "label": "scaling-k12-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 28.571395889000996,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-strict-r6/record.json",
+    "label": "scaling-k12-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.312325125996722,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-strict-r7/record.json",
+    "label": "scaling-k12-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 28.635325433002436,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-strict-r8/record.json",
+    "label": "scaling-k12-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 28.37402228400242,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k12-strict-r9/record.json",
+    "label": "scaling-k12-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 27.54416254899843,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-fixed-r1/record.json",
+    "label": "scaling-k2-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007396839999273652,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-fixed-r10/record.json",
+    "label": "scaling-k2-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011382390999642666,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-fixed-r2/record.json",
+    "label": "scaling-k2-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007786733000102686,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-fixed-r3/record.json",
+    "label": "scaling-k2-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007543576000898611,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-fixed-r4/record.json",
+    "label": "scaling-k2-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016426699003204703,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-fixed-r5/record.json",
+    "label": "scaling-k2-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011409134000132326,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-fixed-r6/record.json",
+    "label": "scaling-k2-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011743167997337878,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-fixed-r7/record.json",
+    "label": "scaling-k2-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011615651001193328,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-fixed-r8/record.json",
+    "label": "scaling-k2-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011633483998593874,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-fixed-r9/record.json",
+    "label": "scaling-k2-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010347508999984711,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-ignore_unsigned-r1/record.json",
+    "label": "scaling-k2-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011584821000724332,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-ignore_unsigned-r10/record.json",
+    "label": "scaling-k2-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007694814001297345,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-ignore_unsigned-r2/record.json",
+    "label": "scaling-k2-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007868512002460193,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-ignore_unsigned-r3/record.json",
+    "label": "scaling-k2-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011658537001494551,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-ignore_unsigned-r4/record.json",
+    "label": "scaling-k2-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009435920997930225,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-ignore_unsigned-r5/record.json",
+    "label": "scaling-k2-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010079485000460409,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-ignore_unsigned-r6/record.json",
+    "label": "scaling-k2-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007584396997117437,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-ignore_unsigned-r7/record.json",
+    "label": "scaling-k2-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007923133998701815,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-ignore_unsigned-r8/record.json",
+    "label": "scaling-k2-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016152235999470577,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-ignore_unsigned-r9/record.json",
+    "label": "scaling-k2-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011136295001051622,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-strict-r1/record.json",
+    "label": "scaling-k2-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01663409999673604,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-strict-r10/record.json",
+    "label": "scaling-k2-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007893099002103554,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-strict-r2/record.json",
+    "label": "scaling-k2-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009660441002779407,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-strict-r3/record.json",
+    "label": "scaling-k2-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01663075999749708,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-strict-r4/record.json",
+    "label": "scaling-k2-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01154035599756753,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-strict-r5/record.json",
+    "label": "scaling-k2-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011036567997507518,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-strict-r6/record.json",
+    "label": "scaling-k2-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.00993573200321407,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-strict-r7/record.json",
+    "label": "scaling-k2-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009762054000020726,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-strict-r8/record.json",
+    "label": "scaling-k2-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007389864997094264,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k2-strict-r9/record.json",
+    "label": "scaling-k2-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007836672997655114,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-fixed-r1/record.json",
+    "label": "scaling-k3-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0167634019999241,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-fixed-r10/record.json",
+    "label": "scaling-k3-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016148860999237513,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-fixed-r2/record.json",
+    "label": "scaling-k3-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011249446997680934,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-fixed-r3/record.json",
+    "label": "scaling-k3-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016335954998794477,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-fixed-r4/record.json",
+    "label": "scaling-k3-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01791759699699469,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-fixed-r5/record.json",
+    "label": "scaling-k3-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008775883998168865,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-fixed-r6/record.json",
+    "label": "scaling-k3-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009937646998878336,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-fixed-r7/record.json",
+    "label": "scaling-k3-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.018043044001387898,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-fixed-r8/record.json",
+    "label": "scaling-k3-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011351229997671908,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-fixed-r9/record.json",
+    "label": "scaling-k3-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011678179998853011,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-ignore_unsigned-r1/record.json",
+    "label": "scaling-k3-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0092108519966132,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-ignore_unsigned-r10/record.json",
+    "label": "scaling-k3-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010736137002822943,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-ignore_unsigned-r2/record.json",
+    "label": "scaling-k3-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009346020000521094,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-ignore_unsigned-r3/record.json",
+    "label": "scaling-k3-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016908319001231575,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-ignore_unsigned-r4/record.json",
+    "label": "scaling-k3-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01148008499876596,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-ignore_unsigned-r5/record.json",
+    "label": "scaling-k3-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016006447000108892,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-ignore_unsigned-r6/record.json",
+    "label": "scaling-k3-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010328511001716834,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-ignore_unsigned-r7/record.json",
+    "label": "scaling-k3-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009147233999101445,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-ignore_unsigned-r8/record.json",
+    "label": "scaling-k3-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010468125001352746,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-ignore_unsigned-r9/record.json",
+    "label": "scaling-k3-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.009039712000230793,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-strict-r1/record.json",
+    "label": "scaling-k3-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011774280999816256,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-strict-r10/record.json",
+    "label": "scaling-k3-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.007820689999789465,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-strict-r2/record.json",
+    "label": "scaling-k3-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011098670998762827,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-strict-r3/record.json",
+    "label": "scaling-k3-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008443156999419443,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-strict-r4/record.json",
+    "label": "scaling-k3-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011265040000580484,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-strict-r5/record.json",
+    "label": "scaling-k3-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011656572001811583,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-strict-r6/record.json",
+    "label": "scaling-k3-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.008006873998965602,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-strict-r7/record.json",
+    "label": "scaling-k3-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011431427999923471,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-strict-r8/record.json",
+    "label": "scaling-k3-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.015994902998500038,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k3-strict-r9/record.json",
+    "label": "scaling-k3-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011522117001732113,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-fixed-r1/record.json",
+    "label": "scaling-k4-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016250895998382475,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-fixed-r10/record.json",
+    "label": "scaling-k4-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016123143999720924,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-fixed-r2/record.json",
+    "label": "scaling-k4-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016941793001024053,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-fixed-r3/record.json",
+    "label": "scaling-k4-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01709614300125395,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-fixed-r4/record.json",
+    "label": "scaling-k4-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01613279500088538,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-fixed-r5/record.json",
+    "label": "scaling-k4-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016475190001074225,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-fixed-r6/record.json",
+    "label": "scaling-k4-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016134712001075968,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-fixed-r7/record.json",
+    "label": "scaling-k4-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017999624000367476,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-fixed-r8/record.json",
+    "label": "scaling-k4-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017167633999633836,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-fixed-r9/record.json",
+    "label": "scaling-k4-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017608796999411425,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-ignore_unsigned-r1/record.json",
+    "label": "scaling-k4-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01038397999946028,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-ignore_unsigned-r10/record.json",
+    "label": "scaling-k4-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01615398899957654,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-ignore_unsigned-r2/record.json",
+    "label": "scaling-k4-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011707220997777767,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-ignore_unsigned-r3/record.json",
+    "label": "scaling-k4-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011915699997189222,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-ignore_unsigned-r4/record.json",
+    "label": "scaling-k4-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01162974200269673,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-ignore_unsigned-r5/record.json",
+    "label": "scaling-k4-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01846541899794829,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-ignore_unsigned-r6/record.json",
+    "label": "scaling-k4-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01723487799972645,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-ignore_unsigned-r7/record.json",
+    "label": "scaling-k4-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017327285997453146,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-ignore_unsigned-r8/record.json",
+    "label": "scaling-k4-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019879980998666724,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-ignore_unsigned-r9/record.json",
+    "label": "scaling-k4-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03350754500206676,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-strict-r1/record.json",
+    "label": "scaling-k4-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016639450997899985,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-strict-r10/record.json",
+    "label": "scaling-k4-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016589897000812925,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-strict-r2/record.json",
+    "label": "scaling-k4-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016356527998141246,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-strict-r3/record.json",
+    "label": "scaling-k4-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0174539290019311,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-strict-r4/record.json",
+    "label": "scaling-k4-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011469090000900906,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-strict-r5/record.json",
+    "label": "scaling-k4-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01135729100133176,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-strict-r6/record.json",
+    "label": "scaling-k4-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017419132000213722,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-strict-r7/record.json",
+    "label": "scaling-k4-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.00943285100220237,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-strict-r8/record.json",
+    "label": "scaling-k4-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.015926444000797346,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k4-strict-r9/record.json",
+    "label": "scaling-k4-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.012054332000843715,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-fixed-r1/record.json",
+    "label": "scaling-k5-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011222248002013657,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-fixed-r10/record.json",
+    "label": "scaling-k5-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011203486999875167,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-fixed-r2/record.json",
+    "label": "scaling-k5-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011249216000578599,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-fixed-r3/record.json",
+    "label": "scaling-k5-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011581947001104709,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-fixed-r4/record.json",
+    "label": "scaling-k5-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011575766002351884,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-fixed-r5/record.json",
+    "label": "scaling-k5-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01158528199812281,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-fixed-r6/record.json",
+    "label": "scaling-k5-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.015872189000219805,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-fixed-r7/record.json",
+    "label": "scaling-k5-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011752385998988757,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-fixed-r8/record.json",
+    "label": "scaling-k5-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011690833998727612,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-fixed-r9/record.json",
+    "label": "scaling-k5-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016257887000392657,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-ignore_unsigned-r1/record.json",
+    "label": "scaling-k5-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0199024509965966,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-ignore_unsigned-r10/record.json",
+    "label": "scaling-k5-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01198379600100452,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-ignore_unsigned-r2/record.json",
+    "label": "scaling-k5-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019737006001378177,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-ignore_unsigned-r3/record.json",
+    "label": "scaling-k5-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03272231799928704,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-ignore_unsigned-r4/record.json",
+    "label": "scaling-k5-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.018028332997346297,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-ignore_unsigned-r5/record.json",
+    "label": "scaling-k5-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016253415000392124,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-ignore_unsigned-r6/record.json",
+    "label": "scaling-k5-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017442188000131864,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-ignore_unsigned-r7/record.json",
+    "label": "scaling-k5-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017317729001661064,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-ignore_unsigned-r8/record.json",
+    "label": "scaling-k5-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011550295999768423,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-ignore_unsigned-r9/record.json",
+    "label": "scaling-k5-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011805793998064473,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-strict-r1/record.json",
+    "label": "scaling-k5-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011338183001498692,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-strict-r10/record.json",
+    "label": "scaling-k5-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019299216000945307,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-strict-r2/record.json",
+    "label": "scaling-k5-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011362077999365283,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-strict-r3/record.json",
+    "label": "scaling-k5-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01695697900140658,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-strict-r4/record.json",
+    "label": "scaling-k5-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01033385299888323,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-strict-r5/record.json",
+    "label": "scaling-k5-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011204238999198424,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-strict-r6/record.json",
+    "label": "scaling-k5-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016731290001189336,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-strict-r7/record.json",
+    "label": "scaling-k5-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011390239000320435,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-strict-r8/record.json",
+    "label": "scaling-k5-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0161429820000194,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k5-strict-r9/record.json",
+    "label": "scaling-k5-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011117624999315012,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-fixed-r1/record.json",
+    "label": "scaling-k6-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017218095999851357,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-fixed-r10/record.json",
+    "label": "scaling-k6-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01638228599767899,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-fixed-r2/record.json",
+    "label": "scaling-k6-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01935269800014794,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-fixed-r3/record.json",
+    "label": "scaling-k6-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019563612000638386,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-fixed-r4/record.json",
+    "label": "scaling-k6-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011773356000048807,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-fixed-r5/record.json",
+    "label": "scaling-k6-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01631169000029331,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-fixed-r6/record.json",
+    "label": "scaling-k6-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01841705199694843,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-fixed-r7/record.json",
+    "label": "scaling-k6-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01129393299925141,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-fixed-r8/record.json",
+    "label": "scaling-k6-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017965389000892173,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-fixed-r9/record.json",
+    "label": "scaling-k6-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016646951000439003,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-ignore_unsigned-r1/record.json",
+    "label": "scaling-k6-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.020128681000642246,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-ignore_unsigned-r10/record.json",
+    "label": "scaling-k6-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.032471627000632,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-ignore_unsigned-r2/record.json",
+    "label": "scaling-k6-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.032740855000156444,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-ignore_unsigned-r3/record.json",
+    "label": "scaling-k6-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01832011900114594,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-ignore_unsigned-r4/record.json",
+    "label": "scaling-k6-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019012499000382377,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-ignore_unsigned-r5/record.json",
+    "label": "scaling-k6-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.02000328299982357,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-ignore_unsigned-r6/record.json",
+    "label": "scaling-k6-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016410645002906676,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-ignore_unsigned-r7/record.json",
+    "label": "scaling-k6-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01837866700225277,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-ignore_unsigned-r8/record.json",
+    "label": "scaling-k6-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01843614800236537,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-ignore_unsigned-r9/record.json",
+    "label": "scaling-k6-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.033712802000081865,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-strict-r1/record.json",
+    "label": "scaling-k6-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010968956001306651,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-strict-r10/record.json",
+    "label": "scaling-k6-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011730230999091873,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-strict-r2/record.json",
+    "label": "scaling-k6-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01163420699958806,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-strict-r3/record.json",
+    "label": "scaling-k6-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016241977999015944,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-strict-r4/record.json",
+    "label": "scaling-k6-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01156064799943124,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-strict-r5/record.json",
+    "label": "scaling-k6-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011374879999493714,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-strict-r6/record.json",
+    "label": "scaling-k6-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016235385999607388,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-strict-r7/record.json",
+    "label": "scaling-k6-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01164668000274105,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-strict-r8/record.json",
+    "label": "scaling-k6-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01655470999685349,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k6-strict-r9/record.json",
+    "label": "scaling-k6-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.010979204998875502,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-fixed-r1/record.json",
+    "label": "scaling-k7-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01853724200191209,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-fixed-r10/record.json",
+    "label": "scaling-k7-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019689299999299692,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-fixed-r2/record.json",
+    "label": "scaling-k7-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019819442000880372,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-fixed-r3/record.json",
+    "label": "scaling-k7-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019624664000730263,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-fixed-r4/record.json",
+    "label": "scaling-k7-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019611019000876695,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-fixed-r5/record.json",
+    "label": "scaling-k7-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01963722599975881,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-fixed-r6/record.json",
+    "label": "scaling-k7-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019526934000168694,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-fixed-r7/record.json",
+    "label": "scaling-k7-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01963002600314212,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-fixed-r8/record.json",
+    "label": "scaling-k7-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019935429001634475,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-fixed-r9/record.json",
+    "label": "scaling-k7-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019094569997832878,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-ignore_unsigned-r1/record.json",
+    "label": "scaling-k7-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01698957600092399,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-ignore_unsigned-r10/record.json",
+    "label": "scaling-k7-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01694795100047486,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-ignore_unsigned-r2/record.json",
+    "label": "scaling-k7-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01850221000131569,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-ignore_unsigned-r3/record.json",
+    "label": "scaling-k7-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019937940000090748,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-ignore_unsigned-r4/record.json",
+    "label": "scaling-k7-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019071966999035794,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-ignore_unsigned-r5/record.json",
+    "label": "scaling-k7-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01985005299866316,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-ignore_unsigned-r6/record.json",
+    "label": "scaling-k7-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03219211499890662,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-ignore_unsigned-r7/record.json",
+    "label": "scaling-k7-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03205423100007465,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-ignore_unsigned-r8/record.json",
+    "label": "scaling-k7-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016871356001502136,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-ignore_unsigned-r9/record.json",
+    "label": "scaling-k7-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.018000677999225445,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r1/record.json",
+    "label": "scaling-k7-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019516718999511795,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r10/record.json",
+    "label": "scaling-k7-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.011679626000841381,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r2/record.json",
+    "label": "scaling-k7-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01983422199919005,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r3/record.json",
+    "label": "scaling-k7-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01955405700209667,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r4/record.json",
+    "label": "scaling-k7-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019977506999566685,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r5/record.json",
+    "label": "scaling-k7-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017069403002096806,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r6/record.json",
+    "label": "scaling-k7-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01853427400055807,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r7/record.json",
+    "label": "scaling-k7-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019057638997765025,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r8/record.json",
+    "label": "scaling-k7-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019756671998038655,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k7-strict-r9/record.json",
+    "label": "scaling-k7-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019367841003258945,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-fixed-r1/record.json",
+    "label": "scaling-k8-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0323348249985429,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-fixed-r10/record.json",
+    "label": "scaling-k8-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03608383199753007,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-fixed-r2/record.json",
+    "label": "scaling-k8-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03510320900022634,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-fixed-r3/record.json",
+    "label": "scaling-k8-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.035839153999404516,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-fixed-r4/record.json",
+    "label": "scaling-k8-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0355117529979907,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-fixed-r5/record.json",
+    "label": "scaling-k8-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03433783899890841,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-fixed-r6/record.json",
+    "label": "scaling-k8-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03259998900102801,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-fixed-r7/record.json",
+    "label": "scaling-k8-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.035527459000149975,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-fixed-r8/record.json",
+    "label": "scaling-k8-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.033045945998310344,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-fixed-r9/record.json",
+    "label": "scaling-k8-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03410476599674439,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r1/record.json",
+    "label": "scaling-k8-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019673021000926383,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r10/record.json",
+    "label": "scaling-k8-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03550582800016855,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r2/record.json",
+    "label": "scaling-k8-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03461008099839091,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r3/record.json",
+    "label": "scaling-k8-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03319062299851794,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r4/record.json",
+    "label": "scaling-k8-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0355421819986077,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r5/record.json",
+    "label": "scaling-k8-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.035822972997266334,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r6/record.json",
+    "label": "scaling-k8-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03598460400098702,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r7/record.json",
+    "label": "scaling-k8-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.035118129999318626,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r8/record.json",
+    "label": "scaling-k8-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03477864399974351,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-ignore_unsigned-r9/record.json",
+    "label": "scaling-k8-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.032506737999938196,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-strict-r1/record.json",
+    "label": "scaling-k8-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01952392600287567,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-strict-r10/record.json",
+    "label": "scaling-k8-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019724269001017092,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-strict-r2/record.json",
+    "label": "scaling-k8-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019656290001876187,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-strict-r3/record.json",
+    "label": "scaling-k8-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.017304068001976702,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-strict-r4/record.json",
+    "label": "scaling-k8-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01794762399731553,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-strict-r5/record.json",
+    "label": "scaling-k8-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.01985667199915042,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-strict-r6/record.json",
+    "label": "scaling-k8-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.019913250998797594,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-strict-r7/record.json",
+    "label": "scaling-k8-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.016729173999920022,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-strict-r8/record.json",
+    "label": "scaling-k8-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03270189499744447,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k8-strict-r9/record.json",
+    "label": "scaling-k8-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.03308641400144552,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-fixed-r1/record.json",
+    "label": "scaling-k9-fixed-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06549836499834782,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-fixed-r10/record.json",
+    "label": "scaling-k9-fixed-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06773798300127964,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-fixed-r2/record.json",
+    "label": "scaling-k9-fixed-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06740508700022474,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-fixed-r3/record.json",
+    "label": "scaling-k9-fixed-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06528222500128322,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-fixed-r4/record.json",
+    "label": "scaling-k9-fixed-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06595285100047477,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-fixed-r5/record.json",
+    "label": "scaling-k9-fixed-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06548813699919265,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-fixed-r6/record.json",
+    "label": "scaling-k9-fixed-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06753267200110713,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-fixed-r7/record.json",
+    "label": "scaling-k9-fixed-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06547468200005824,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-fixed-r8/record.json",
+    "label": "scaling-k9-fixed-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0657105659993249,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-fixed-r9/record.json",
+    "label": "scaling-k9-fixed-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06525908199910191,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-ignore_unsigned-r1/record.json",
+    "label": "scaling-k9-ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06502102399826981,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-ignore_unsigned-r10/record.json",
+    "label": "scaling-k9-ignore_unsigned-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06518806000167388,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-ignore_unsigned-r2/record.json",
+    "label": "scaling-k9-ignore_unsigned-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06761935299800825,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-ignore_unsigned-r3/record.json",
+    "label": "scaling-k9-ignore_unsigned-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.21009384699937073,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-ignore_unsigned-r4/record.json",
+    "label": "scaling-k9-ignore_unsigned-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06583628799853614,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-ignore_unsigned-r5/record.json",
+    "label": "scaling-k9-ignore_unsigned-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06494489699980477,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-ignore_unsigned-r6/record.json",
+    "label": "scaling-k9-ignore_unsigned-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06603440300023067,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-ignore_unsigned-r7/record.json",
+    "label": "scaling-k9-ignore_unsigned-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06751558999894769,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-ignore_unsigned-r8/record.json",
+    "label": "scaling-k9-ignore_unsigned-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06758324000111315,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-ignore_unsigned-r9/record.json",
+    "label": "scaling-k9-ignore_unsigned-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06785333900188562,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-strict-r1/record.json",
+    "label": "scaling-k9-strict-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0677171739989717,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-strict-r10/record.json",
+    "label": "scaling-k9-strict-r10",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06508847399891238,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-strict-r2/record.json",
+    "label": "scaling-k9-strict-r2",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06740652100052102,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-strict-r3/record.json",
+    "label": "scaling-k9-strict-r3",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06587909100198885,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-strict-r4/record.json",
+    "label": "scaling-k9-strict-r4",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.0654871330007154,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-strict-r5/record.json",
+    "label": "scaling-k9-strict-r5",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06725380900024902,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-strict-r6/record.json",
+    "label": "scaling-k9-strict-r6",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06794091399933677,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-strict-r7/record.json",
+    "label": "scaling-k9-strict-r7",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06465392800237169,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-strict-r8/record.json",
+    "label": "scaling-k9-strict-r8",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06678659200042603,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/scaling-k9-strict-r9/record.json",
+    "label": "scaling-k9-strict-r9",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.06697608000104083,
+    "model": null,
+    "query_count": 2
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/tm-oms_p1_ignore_unsigned-r1/record.json",
+    "label": "tm-oms_p1_ignore_unsigned-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.720613774999947,
+    "model": null,
+    "query_count": 4
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/tm-oms_p1_inductive-r1/record.json",
+    "label": "tm-oms_p1_inductive-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 3.676160318998882,
+    "model": null,
+    "query_count": 15
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/tm-oms_p3_ablA-r1/record.json",
+    "label": "tm-oms_p3_ablA-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6695240590015601,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/tm-oms_p3_ablB-r1/record.json",
+    "label": "tm-oms_p3_ablB-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.9180886340000143,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/tm-oms_p3_base_final-r1/record.json",
+    "label": "tm-oms_p3_base_final-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.6185915870009921,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/tm-oms_p3_fixed_final-r1/record.json",
+    "label": "tm-oms_p3_fixed_final-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.8728081669978565,
+    "model": null,
+    "query_count": 3
+  },
+  {
+    "record": "sources/OMS-Reproduction-20261104/runs/tm-oms_p4_tlog-r1/record.json",
+    "label": "tm-oms_p4_tlog-r1",
+    "exit_code": 0,
+    "timeout": false,
+    "wall_s": 0.5178893000011158,
+    "model": null,
+    "query_count": 4
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "m6": {
+    "present": true,
+    "row_count": 14,
+    "all_expected_observed_match": true,
+    "source_sha256": "f55e0294d7273d8641360686e57ef3c4539b5927d64cbe1e30e58438b82b13e7"
+  },
+  "loader": {
+    "present": true,
+    "record_count": 15,
+    "loaded_ids": [
+      [
+        2
+      ],
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "source_sha256": "210d88a1aebbd20deae93682d40a8e07fb532b7d752922867c5866e435806bab"
+  },
+  "filesystem": {
+    "present": true,
+    "status": "completed",
+    "case_count": 10,
+    "all_cases_checks_passed": true,
+    "parser_guard_count": 11,
+    "source_unchanged": true,
+    "source_sha256": "1030e2152900555de910dd1eb917928ae8da0eef421a9c60beff28b1c36987d8"
+  },
+  "extension": {
+    "present": true,
+    "selected_count": 22,
+    "all_verdicts_match": true
+  },
+  "nonpublic_sigstore_S1_S6": {
+    "status": "NOT_REEXECUTED",
+    "reason": "required authorized private bundles, models, expected identity and issuer policy unavailable in public ZIP",
+    "claim": "archived redacted records only; no new cryptographic verification"
+  },
+  "limits": "Local fixtures and selected historical formal invocations only; not product-level, crash-durability, or all-loader verification."
+}

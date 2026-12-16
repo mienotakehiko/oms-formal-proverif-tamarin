@@ -1,0 +1,7 @@
+{
+  "result": "MATCHING_BYTES_COLLECTED_NOT_PROVEN_EXECUTION_ORIGIN",
+  "files": 23,
+  "csv_list_confirmed": true,
+  "source_hash_record_sha256": "3a634202ed5f888add5948b609f72edb188bb01cc39650ef0a9e08b8014a1f0e",
+  "note": "The copied files match the recorded historical SHA256 values byte-for-byte. Source collection today is not a record of historical MS_MAIN, import location, or execution timestamp."
+}

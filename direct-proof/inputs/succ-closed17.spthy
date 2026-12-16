@@ -1,0 +1,56 @@
+theory P3_Chain_Sources
+begin
+builtins: signing
+functions: succ/1
+/* Original chain_highwater rules plus observation actions only. */
+rule Init:
+ [ Fr(~sk) ] --[ Init(), KeyBorn(~sk), Born(pk(~sk),'zero') ]->
+ [ Pub(~sk,'zero'), Hwm(pk(~sk),'zero'), Out(pk(~sk)) ]
+rule Publish:
+ [ Pub(sk,v), In(c) ]
+ --[ Issued(pk(sk),v,succ(v),c), Signed(sk,<v,succ(v),c>) ]->
+ [ Pub(sk,succ(v)), Out(<v,succ(v),c,sign(<v,succ(v),c>,sk)>) ]
+rule Install:
+ [ Hwm(p,v), In(<v,succ(v),c,s>) ]
+ --[ Eq(verify(s,<v,succ(v),c>,p),true), Installed(p,v,succ(v),c),
+ At(p,succ(v)), Left(p,v), Born(p,succ(v)), Used(p,v) ]-> [ Hwm(p,succ(v)) ]
+restriction Eq: "All x y #i. Eq(x,y)@i ==> x=y"
+restriction Once: "All #i #j. Init()@i & Init()@j ==> #i=#j"
+lemma key_secret [sources]:
+ "All sk #i. Init()@i & Born(pk(sk),'zero')@i ==> not (Ex #j. KU(sk)@j)"
+lemma signature_origin [sources]:
+ "All m sk #i. KU(sign(m,sk))@i ==> (Ex #j. Signed(sk,m)@j & #j<#i) | (Ex #j. KU(sk)@j & #j<#i)"
+lemma hwm_key_origin [reuse,use_induction]:
+ "All p a #i. Used(p,a)@i ==> Ex sk #j. Init()@j & Born(pk(sk),'zero')@j & p=pk(sk) & #j<#i"
+lemma issued_unique [reuse,use_induction]:
+ "All p a b c q d e #i #j. Issued(p,a,b,c)@i & Issued(q,d,b,e)@j ==> #i=#j"
+lemma issued_nonzero [reuse]:
+ "All p a b c #i. Issued(p,a,b,c)@i ==> not (b='zero')"
+lemma issued_outgoing_unique [reuse]:
+ "All p a b c d e #i #j. Issued(p,a,b,c)@i & Issued(p,a,d,e)@j ==> #i=#j"
+lemma issued_edge_order [reuse]:
+ "All p a b c d e #i #j. Issued(p,a,b,c)@i & Issued(p,b,d,e)@j ==> #i<#j"
+lemma authenticated_predecessor [reuse]:
+ "All p a b c #i. Installed(p,a,b,c)@i ==> Ex #j. Issued(p,a,b,c)@j & #j<#i"
+lemma installed_nonzero [reuse]:
+ "All p a b c #i. Installed(p,a,b,c)@i ==> not (b='zero')"
+lemma no_reinstall [reuse,use_induction]:
+ "All p a b c d e #i #j. Installed(p,a,b,c)@i & Installed(p,d,b,e)@j ==> #i=#j"
+lemma installed_predecessor [reuse]:
+ "All p a b c #i. Installed(p,a,b,c)@i ==> a='zero' | (Ex x d #k. Installed(p,x,a,d)@k & #k<#i)"
+lemma no_revisit:
+ "All p a b c d e #i #j. Installed(p,a,b,c)@i & Installed(p,d,a,e)@j ==> #j<#i"
+lemma honest_three: exists-trace
+ "Ex p a b c #i #j #k. Installed(p,'zero',a,'shared')@i &
+ Installed(p,a,b,'shared')@j & Installed(p,b,c,'shared')@k & #i<#j & #j<#k"
+
+lemma issued_predecessor [reuse,use_induction]:
+ "All p a b c #i. Issued(p,a,b,c)@i ==> a='zero' | (Ex x d #j. Issued(p,x,a,d)@j & #j<#i)"
+lemma prefix_predecessor [reuse]:
+ "All p x a d b c #u #i. Issued(p,x,a,d)@u & Installed(p,a,b,c)@i ==> (Ex #k. Installed(p,x,a,d)@k & #k<#i)"
+lemma one_issued_per_time:
+ "All p a b c d e f #i. Issued(p,a,b,c)@i & Issued(p,d,e,f)@i ==> a=d & b=e & c=f"
+lemma one_installed_per_time:
+ "All p a b c d e f #i. Installed(p,a,b,c)@i & Installed(p,d,e,f)@i ==> a=d & b=e & c=f"
+
+end

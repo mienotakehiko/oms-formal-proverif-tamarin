@@ -1,0 +1,206 @@
+Process 0 (that is, the initial process):
+{1}new sk: skey;
+{2}out(c, pk(sk));
+(
+    {3}!
+    {4}let sk_1: skey = sk in
+    {5}new w: bitstring;
+    {6}out(c, (w,sign(h(w),sk_1)))
+) | (
+    {7}!
+    {8}let pkP: pkey = pk(sk) in
+    {9}in(c, (d: bitstring,s: bitstring));
+    {10}if (checksign(s,pkP) = d) then
+    {11}event Logged(d);
+    {12}insert tlog(d,s)
+) | (
+    {13}out(c, sk)
+) | (
+    {14}!
+    {15}let pkP_1: pkey = pk(sk) in
+    {16}in(c, (w_1: bitstring,s_1: bitstring));
+    {17}if (checksign(s_1,pkP_1) = h(w_1)) then
+    {19}get tlog(=h(w_1),=s_1) in
+    {18}event AcceptSigstore(h(w_1))
+) | (
+    {20}!
+    {21}let pkP_2: pkey = pk(sk) in
+    {22}in(c, (w_2: bitstring,s_2: bitstring));
+    {23}if (checksign(s_2,pkP_2) = h(w_2)) then
+    {24}event AcceptKey(h(w_2))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new sk: skey;
+{2}out(c, pk(sk));
+(
+    {3}!
+    {5}new w: bitstring;
+    {4}let sk_1: skey = sk in
+    {6}out(c, (w,sign(h(w),sk_1)))
+) | (
+    {7}!
+    {9}in(c, (d: bitstring,s: bitstring));
+    {8}let pkP: pkey = pk(sk) in
+    {10}if (checksign(s,pkP) = d) then
+    {11}event Logged(d);
+    {12}insert tlog(d,s)
+) | (
+    {13}out(c, sk)
+) | (
+    {14}!
+    {16}in(c, (w_1: bitstring,s_1: bitstring));
+    {15}let pkP_1: pkey = pk(sk) in
+    {17}if (checksign(s_1,pkP_1) = h(w_1)) then
+    {19}get tlog(=h(w_1),=s_1) in
+    {18}event AcceptSigstore(h(w_1))
+) | (
+    {20}!
+    {22}in(c, (w_2: bitstring,s_2: bitstring));
+    {21}let pkP_2: pkey = pk(sk) in
+    {23}if (checksign(s_2,pkP_2) = h(w_2)) then
+    {24}event AcceptKey(h(w_2))
+)
+
+-- Query event(AcceptSigstore(d_1)) ==> event(Logged(d_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(AcceptSigstore(d_1)) ==> event(Logged(d_1))
+goal reachable: b-event(Logged(h(w_3))) && attacker(w_3) -> event(AcceptSigstore(h(w_3)))
+RESULT event(AcceptSigstore(d_1)) ==> event(Logged(d_1)) is true.
+-- Query event(AcceptKey(d_1)) ==> event(Logged(d_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(AcceptKey(d_1)) ==> event(Logged(d_1))
+goal reachable: attacker(w_3) -> event(AcceptKey(h(w_3)))
+
+Derivation:
+
+1. The message sk[] may be sent to the attacker at output {13}.
+attacker(sk[]).
+
+2. We assume as hypothesis that
+attacker(w_3).
+
+3. By 2, the attacker may know w_3.
+Using the function h the attacker may obtain h(w_3).
+attacker(h(w_3)).
+
+4. By 3, the attacker may know h(w_3).
+By 1, the attacker may know sk[].
+Using the function sign the attacker may obtain sign(h(w_3),sk[]).
+attacker(sign(h(w_3),sk[])).
+
+5. By 2, the attacker may know w_3.
+By 4, the attacker may know sign(h(w_3),sk[]).
+Using the function 2-tuple the attacker may obtain (w_3,sign(h(w_3),sk[])).
+attacker((w_3,sign(h(w_3),sk[]))).
+
+6. The message (w_3,sign(h(w_3),sk[])) that the attacker may have by 5 may be received at input {22}.
+So event AcceptKey(h(w_3)) may be executed at {24}.
+event(AcceptKey(h(w_3))).
+
+7. By 6, event(AcceptKey(h(w_3))).
+The goal is reached, represented in the following fact:
+event(AcceptKey(h(w_3))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk: skey creating sk_2 at {1}
+
+out(c, ~M) with ~M = pk(sk_2) at {2}
+
+out(c, ~M_1) with ~M_1 = sk_2 at {13}
+
+in(c, (a,sign(h(a),~M_1))) with sign(h(a),~M_1) = sign(h(a),sk_2) at {22} in copy a_1
+
+event AcceptKey(h(a)) at {24} in copy a_1 (goal)
+
+The event AcceptKey(h(a)) is executed at {24} in copy a_1.
+A trace has been found.
+RESULT event(AcceptKey(d_1)) ==> event(Logged(d_1)) is false.
+-- Query not event(AcceptSigstore(d_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(AcceptSigstore(d_1))
+goal reachable: attacker(w_3) -> event(AcceptSigstore(h(w_3)))
+
+Derivation:
+
+1. The message sk[] may be sent to the attacker at output {13}.
+attacker(sk[]).
+
+2. We assume as hypothesis that
+attacker(w_3).
+
+3. By 2, the attacker may know w_3.
+Using the function h the attacker may obtain h(w_3).
+attacker(h(w_3)).
+
+4. By 3, the attacker may know h(w_3).
+By 1, the attacker may know sk[].
+Using the function sign the attacker may obtain sign(h(w_3),sk[]).
+attacker(sign(h(w_3),sk[])).
+
+5. By 2, the attacker may know w_3.
+By 4, the attacker may know sign(h(w_3),sk[]).
+Using the function 2-tuple the attacker may obtain (w_3,sign(h(w_3),sk[])).
+attacker((w_3,sign(h(w_3),sk[]))).
+
+6. By 3, the attacker may know h(w_3).
+By 4, the attacker may know sign(h(w_3),sk[]).
+Using the function 2-tuple the attacker may obtain (h(w_3),sign(h(w_3),sk[])).
+attacker((h(w_3),sign(h(w_3),sk[]))).
+
+7. The message (h(w_3),sign(h(w_3),sk[])) that the attacker may have by 6 may be received at input {9}.
+So the entry tlog(h(w_3),sign(h(w_3),sk[])) may be inserted in a table at insert {12}.
+table(tlog(h(w_3),sign(h(w_3),sk[]))).
+
+8. The message (w_3,sign(h(w_3),sk[])) that the attacker may have by 5 may be received at input {16}.
+The entry tlog(h(w_3),sign(h(w_3),sk[])) that may be in a table by 7 may be read at get {19}.
+So event AcceptSigstore(h(w_3)) may be executed at {18}.
+event(AcceptSigstore(h(w_3))).
+
+9. By 8, event(AcceptSigstore(h(w_3))).
+The goal is reached, represented in the following fact:
+event(AcceptSigstore(h(w_3))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk: skey creating sk_2 at {1}
+
+out(c, ~M) with ~M = pk(sk_2) at {2}
+
+out(c, ~M_1) with ~M_1 = sk_2 at {13}
+
+in(c, (h(a),sign(h(a),~M_1))) with sign(h(a),~M_1) = sign(h(a),sk_2) at {9} in copy a_1
+
+event Logged(h(a)) at {11} in copy a_1
+
+insert tlog(h(a),sign(h(a),sk_2)) at {12} in copy a_1
+
+in(c, (a,sign(h(a),~M_1))) with sign(h(a),~M_1) = sign(h(a),sk_2) at {16} in copy a_2
+
+get tlog(h(a),sign(h(a),sk_2)) at {19} in copy a_2
+
+event AcceptSigstore(h(a)) at {18} in copy a_2 (goal)
+
+The event AcceptSigstore(h(a)) is executed at {18} in copy a_2.
+A trace has been found.
+RESULT not event(AcceptSigstore(d_1)) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(AcceptSigstore(d_1)) ==> event(Logged(d_1)) is true.
+
+Query event(AcceptKey(d_1)) ==> event(Logged(d_1)) is false.
+
+Query not event(AcceptSigstore(d_1)) is false.
+
+--------------------------------------------------------------
+

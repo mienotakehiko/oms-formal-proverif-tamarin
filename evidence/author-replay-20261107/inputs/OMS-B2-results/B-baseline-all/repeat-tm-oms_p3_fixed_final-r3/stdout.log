@@ -1,0 +1,317 @@
+theory OMS_P3_Countermeasure
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, pair/2, pk/1, sign/2, snd/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+rule (modulo E) Publisher_Setup:
+   [ Fr( ~sk ) ]
+  --[ OnlyOnce( 'pub' ) ]->
+   [ !Ltk( $P, ~sk ), !Pk( $P, pk(~sk) ), Out( pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Release_v1:
+   [ !Ltk( P, sk ), Fr( ~w ) ]
+  --[ Release( P, '1', ~w ), OnlyOnce( <P, '1'> ) ]->
+   [ !Rel( P, '1' ), Out( <'1', ~w, sign(<'1', h(~w)>, sk)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Release_v2:
+   [ !Ltk( P, sk ), !Rel( P, '1' ), Fr( ~w ) ]
+  --[ Release( P, '2', ~w ), OnlyOnce( <P, '2'> ) ]->
+   [ Out( <'2', ~w, sign(<'2', h(~w)>, sk)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Verifier_Init:
+   [ !Pk( P, pkP ) ] --[ OnlyOnce( 'ver' ) ]-> [ VSt( $V, P, pkP, '0' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Verify_Install_v1:
+   [ VSt( V, P, pkP, '0' ), In( <'1', w, sig> ) ]
+  --[ Eq( verify(sig, <'1', h(w)>, pkP), true ), Install( V, P, w ) ]->
+   [ VSt( V, P, pkP, '1' ) ]
+
+  /*
+  rule (modulo AC) Verify_Install_v1:
+     [ VSt( V, P, pkP, '0' ), In( <'1', w, sig> ) ]
+    --[ Eq( z, true ), Install( V, P, w ) ]->
+     [ VSt( V, P, pkP, '1' ) ]
+    variants (modulo AC)
+    1. pkP   = pkP.12
+       sig   = sig.13
+       w     = w.14
+       z     = verify(sig.13, <'1', h(w.14)>, pkP.12)
+    
+    2. pkP   = pk(x.22)
+       sig   = sign(<'1', h(w.14)>, x.22)
+       w     = w.14
+       z     = true
+  */
+
+rule (modulo E) Verify_Install_v2_from0:
+   [ VSt( V, P, pkP, '0' ), In( <'2', w, sig> ) ]
+  --[ Eq( verify(sig, <'2', h(w)>, pkP), true ), Install( V, P, w ) ]->
+   [ VSt( V, P, pkP, '2' ) ]
+
+  /*
+  rule (modulo AC) Verify_Install_v2_from0:
+     [ VSt( V, P, pkP, '0' ), In( <'2', w, sig> ) ]
+    --[ Eq( z, true ), Install( V, P, w ) ]->
+     [ VSt( V, P, pkP, '2' ) ]
+    variants (modulo AC)
+    1. pkP   = pkP.12
+       sig   = sig.13
+       w     = w.14
+       z     = verify(sig.13, <'2', h(w.14)>, pkP.12)
+    
+    2. pkP   = pk(x.22)
+       sig   = sign(<'2', h(w.14)>, x.22)
+       w     = w.14
+       z     = true
+  */
+
+rule (modulo E) Verify_Install_v2_from1:
+   [ VSt( V, P, pkP, '1' ), In( <'2', w, sig> ) ]
+  --[ Eq( verify(sig, <'2', h(w)>, pkP), true ), Install( V, P, w ) ]->
+   [ VSt( V, P, pkP, '2' ) ]
+
+  /*
+  rule (modulo AC) Verify_Install_v2_from1:
+     [ VSt( V, P, pkP, '1' ), In( <'2', w, sig> ) ]
+    --[ Eq( z, true ), Install( V, P, w ) ]->
+     [ VSt( V, P, pkP, '2' ) ]
+    variants (modulo AC)
+    1. pkP   = pkP.12
+       sig   = sig.13
+       w     = w.14
+       z     = verify(sig.13, <'2', h(w.14)>, pkP.12)
+    
+    2. pkP   = pk(x.22)
+       sig   = sign(<'2', h(w.14)>, x.22)
+       w     = w.14
+       z     = true
+  */
+
+restriction Eq:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction OnlyOnce:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma exec_honest:
+  exists-trace
+  "∃ V P w #i #j. (Release( P, '2', w ) @ #i) ∧ (Install( V, P, w ) @ #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ V P w #i #j. (Release( P, '2', w ) @ #i) ∧ (Install( V, P, w ) @ #j)"
+*/
+simplify
+solve( Release( P, '2', w ) @ #i )
+  case Release_v2
+  solve( !Ltk( P, sk ) ▶₀ #i )
+    case Publisher_Setup
+    solve( !Rel( $P, '1' ) ▶₁ #i )
+      case Release_v1
+      solve( Install( V, $P, ~w ) @ #j )
+        case Verify_Install_v2_from0
+        solve( VSt( V, $P, pk(x), '0' ) ▶₀ #j )
+          case Verifier_Init
+          solve( !KU( ~w ) @ #vk.3 )
+            case Release_v2
+            solve( !KU( sign(<'2', h(~w)>, ~sk) ) @ #vk.4 )
+              case Release_v2
+              SOLVED // trace found
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma install_authentic:
+  all-traces
+  "∀ V P w #i.
+    (Install( V, P, w ) @ #i) ⇒
+    (∃ v #j. (Release( P, v, w ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ V P w #i.
+  (Install( V, P, w ) @ #i)
+ ∧
+  ∀ v #j. (Release( P, v, w ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( Install( V, P, w ) @ #i )
+  case Verify_Install_v1
+  solve( VSt( V, P, pk(x), '0' ) ▶₀ #i )
+    case Verifier_Init
+    solve( !KU( sign(<'1', h(w)>, ~sk) ) @ #vk.4 )
+      case Release_v1
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      by solve( !KU( ~sk ) @ #vk.6 )
+    qed
+  qed
+next
+  case Verify_Install_v2_from0
+  solve( VSt( V, P, pk(x), '0' ) ▶₀ #i )
+    case Verifier_Init
+    solve( !KU( sign(<'2', h(w)>, ~sk) ) @ #vk.4 )
+      case Release_v2
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      by solve( !KU( ~sk ) @ #vk.6 )
+    qed
+  qed
+next
+  case Verify_Install_v2_from1
+  solve( VSt( V, P, pk(x), '1' ) ▶₀ #i )
+    case Verify_Install_v1
+    solve( !KU( sign(<'2', h(w)>, ~sk) ) @ #vk.4 )
+      case Release_v2
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      by solve( !KU( ~sk ) @ #vk.11 )
+    qed
+  qed
+qed
+
+lemma rollback_resistance:
+  all-traces
+  "∀ V P w1 w2 #a #b #i #j.
+    ((((Release( P, '1', w1 ) @ #a) ∧ (Release( P, '2', w2 ) @ #b)) ∧
+      (Install( V, P, w2 ) @ #i)) ∧
+     (Install( V, P, w1 ) @ #j)) ⇒
+    (¬(#i < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ V P w1 w2 #a #b #i #j.
+  (Release( P, '1', w1 ) @ #a) ∧
+  (Release( P, '2', w2 ) @ #b) ∧
+  (Install( V, P, w2 ) @ #i) ∧
+  (Install( V, P, w1 ) @ #j)
+ ∧
+  #i < #j"
+*/
+simplify
+solve( Release( P, '1', w1 ) @ #a )
+  case Release_v1
+  solve( !Ltk( P, sk ) ▶₀ #a )
+    case Publisher_Setup
+    solve( Release( $P, '2', w2 ) @ #b )
+      case Release_v2
+      solve( !Ltk( $P, sk.1 ) ▶₀ #b )
+        case Publisher_Setup
+        solve( !Rel( $P, '1' ) ▶₁ #b )
+          case Release_v1
+          solve( Install( V, $P, ~w.1 ) @ #i )
+            case Verify_Install_v1
+            solve( VSt( V, $P, pk(x), '0' ) ▶₀ #i )
+              case Verifier_Init
+              solve( Install( $V, $P, ~w ) @ #j )
+                case Verify_Install_v1
+                by solve( VSt( $V, $P, pk(x), '0' ) ▶₀ #j )
+              next
+                case Verify_Install_v2_from0
+                by solve( VSt( $V, $P, pk(x), '0' ) ▶₀ #j )
+              next
+                case Verify_Install_v2_from1
+                solve( VSt( $V, $P, pk(x), '1' ) ▶₀ #j )
+                  case Verify_Install_v1
+                  solve( !KU( sign(<'1', h(~w.1)>, ~sk) ) @ #vk.4 )
+                    case c_sign
+                    by solve( !KU( ~sk ) @ #vk.11 )
+                  qed
+                qed
+              qed
+            qed
+          next
+            case Verify_Install_v2_from0
+            solve( VSt( V, $P, pk(x), '0' ) ▶₀ #i )
+              case Verifier_Init
+              solve( Install( $V, $P, ~w ) @ #j )
+                case Verify_Install_v1
+                by solve( VSt( $V, $P, pk(x), '0' ) ▶₀ #j )
+              next
+                case Verify_Install_v2_from0
+                by solve( VSt( $V, $P, pk(x), '0' ) ▶₀ #j )
+              next
+                case Verify_Install_v2_from1
+                by solve( VSt( $V, $P, pk(x), '1' ) ▶₀ #j )
+              qed
+            qed
+          next
+            case Verify_Install_v2_from1
+            solve( VSt( V, $P, pk(x), '1' ) ▶₀ #i )
+              case Verify_Install_v1
+              solve( Install( $V, $P, ~w ) @ #j )
+                case Verify_Install_v1
+                solve( VSt( $V, $P, pk(x), '0' ) ▶₀ #j )
+                  case Verifier_Init
+                  by contradiction /* cyclic */
+                qed
+              next
+                case Verify_Install_v2_from0
+                by solve( VSt( $V, $P, pk(x), '0' ) ▶₀ #j )
+              next
+                case Verify_Install_v2_from1
+                by solve( VSt( $V, $P, pk(x), '1' ) ▶₀ #j )
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p3_fixed_final.spthy
+
+  processing time: 0.64s
+  
+  exec_honest (exists-trace): verified (9 steps)
+  install_authentic (all-traces): verified (14 steps)
+  rollback_resistance (all-traces): verified (25 steps)
+
+==============================================================================

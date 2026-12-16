@@ -1,0 +1,21 @@
+{
+  "mode": "dry-run",
+  "formal_invocations": 486,
+  "excluded": "one CLI driver; direct21 and later extensions are separate",
+  "output": "/home/author/oms-cold-check/B-baseline-plan",
+  "first_command": [
+    "/home/linuxbrew/.linuxbrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "/home/author/oms-cold-check/repo-B/run.py",
+    "--record",
+    "sources/OMS-Reproduction-20261104/runs/extension-p1-verify-then-load/record.json",
+    "--tamarin",
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--maude",
+    "/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--proverif",
+    "/home/author/oms-cold-check/tools-B-full/proverif/proverif2.05/proverif",
+    "--out",
+    "/home/author/oms-cold-check/B-baseline-plan/extension-p1-verify-then-load"
+  ]
+}

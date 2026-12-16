@@ -1,0 +1,7 @@
+case,archived_phenomenon,new_verification,exclusion_reason
+S1-valid,archived acceptance,NOT_RUN,authorized private bundle/model/identity/issuer unavailable
+S2-wrong-identity,archived identity-policy rejection,NOT_RUN,authorized private bundle/model/identity/issuer unavailable
+S3-wrong-issuer,archived issuer-policy rejection,NOT_RUN,authorized private bundle/model/identity/issuer unavailable
+S4-changed-listed-bytes,archived listed-file digest mismatch,NOT_RUN,authorized private bundle/model/identity/issuer unavailable
+S5-missing-log-evidence,archived structural parse rejection; not a cryptographic log proof,NOT_RUN,authorized private bundle/model/identity/issuer unavailable
+S6-changed-inclusion-proof,archived Merkle inclusion-proof rejection,NOT_RUN,authorized private bundle/model/identity/issuer unavailable

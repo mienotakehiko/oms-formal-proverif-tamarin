@@ -1,0 +1,222 @@
+Process 0 (that is, the initial process):
+{1}new sk: skey;
+{2}out(c, pk(sk));
+(
+    {3}let sk_1: skey = sk in
+    {4}new w1: bitstring;
+    {5}event Release(v1,w1);
+    {6}out(c, (v1,w1,sign(h(w1),sk_1)));
+    {7}new w2: bitstring;
+    {8}event Release(v2,w2);
+    {9}out(c, (v2,w2,sign(h(w2),sk_1)))
+) | (
+    {10}!
+    {11}let pkP: pkey = pk(sk) in
+    {12}in(c, (lab: bitstring,w: bitstring,s: bitstring));
+    {13}if (checksign(s,pkP) = h(w)) then
+    {14}event Install(w)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new sk: skey;
+{2}out(c, pk(sk));
+(
+    {4}new w1: bitstring;
+    {5}event Release(v1,w1);
+    {3}let sk_1: skey = sk in
+    {6}out(c, (v1,w1,sign(h(w1),sk_1)));
+    {7}new w2: bitstring;
+    {8}event Release(v2,w2);
+    {9}out(c, (v2,w2,sign(h(w2),sk_1)))
+) | (
+    {10}!
+    {12}in(c, (lab: bitstring,w: bitstring,s: bitstring));
+    {11}let pkP: pkey = pk(sk) in
+    {13}if (checksign(s,pkP) = h(w)) then
+    {14}event Install(w)
+)
+
+-- Query not event(Install(exp)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(Install(exp))
+goal reachable: event(Install(w2[]))
+
+Derivation:
+
+1. The message (v2[],w2[],sign(h(w2[]),sk[])) may be sent to the attacker at output {9}.
+attacker((v2[],w2[],sign(h(w2[]),sk[]))).
+
+2. By 1, the attacker may know (v2[],w2[],sign(h(w2[]),sk[])).
+Using the function 3-proj-3-tuple the attacker may obtain sign(h(w2[]),sk[]).
+attacker(sign(h(w2[]),sk[])).
+
+3. By 1, the attacker may know (v2[],w2[],sign(h(w2[]),sk[])).
+Using the function 2-proj-3-tuple the attacker may obtain w2[].
+attacker(w2[]).
+
+4. The attacker has some term lab_1.
+attacker(lab_1).
+
+5. By 4, the attacker may know lab_1.
+By 3, the attacker may know w2[].
+By 2, the attacker may know sign(h(w2[]),sk[]).
+Using the function 3-tuple the attacker may obtain (lab_1,w2[],sign(h(w2[]),sk[])).
+attacker((lab_1,w2[],sign(h(w2[]),sk[]))).
+
+6. The message (lab_1,w2[],sign(h(w2[]),sk[])) that the attacker may have by 5 may be received at input {12}.
+So event Install(w2[]) may be executed at {14}.
+event(Install(w2[])).
+
+7. By 6, event(Install(w2[])).
+The goal is reached, represented in the following fact:
+event(Install(w2[])).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk: skey creating sk_2 at {1}
+
+out(c, ~M) with ~M = pk(sk_2) at {2}
+
+new w1: bitstring creating w1_1 at {4}
+
+event Release(v1,w1_1) at {5}
+
+out(c, (~M_1,~M_2,~M_3)) with ~M_1 = v1, ~M_2 = w1_1, ~M_3 = sign(h(w1_1),sk_2) at {6}
+
+new w2: bitstring creating w2_1 at {7}
+
+event Release(v2,w2_1) at {8}
+
+out(c, (~M_4,~M_5,~M_6)) with ~M_4 = v2, ~M_5 = w2_1, ~M_6 = sign(h(w2_1),sk_2) at {9}
+
+in(c, (a,~M_5,~M_6)) with ~M_5 = w2_1, ~M_6 = sign(h(w2_1),sk_2) at {12} in copy a_1
+
+event Install(w2_1) at {14} in copy a_1 (goal)
+
+The event Install(w2_1) is executed at {14} in copy a_1.
+A trace has been found.
+RESULT not event(Install(exp)) is false.
+-- Query event(Release(v1[],w1_1))@t1 && event(Release(v2[],w2_1))@t2 && event(Install(w2_1))@t3 && event(Install(w1_1))@t4 ==> t3 > t4 encoded as event(Release(v1[],w1_1)) && event(Release(v2[],w2_1)) && event(Install(w2_1))@i && event(v,Install(w1_1)) ==> event(v,Install(w1_1))@i_1 && i > i_1 in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Release(v1[],w1_1))@t1 && event(Release(v2[],w2_1))@t2 && event(Install(w2_1))@t3 && event(Install(w1_1))@t4 ==> t3 > t4
+goal reachable: attacker(lab_1) && attacker(lab_2) -> event(Release(v1[],w1[])) && event(Release(v2[],w2[])) && inj-event(Install(w2[]),@occ14_1) && inj-event(Install(w1[]),@occ14_2)
+The 1st hypothesis occurs before the 3rd conclusion.
+The 2nd hypothesis occurs before the 4th conclusion.
+Abbreviations:
+@occ14_1 = @occ14[s = sign(h(w2[]),sk[]),w = w2[],lab = lab_1,!1 = @sid]
+@occ14_2 = @occ14[s = sign(h(w1[]),sk[]),w = w1[],lab = lab_2,!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+@occ14_1 = @occ14[s = sign(h(w2[]),sk[]),w = w2[],lab = lab_1,!1 = @sid]
+@occ14_2 = @occ14[s = sign(h(w1[]),sk[]),w = w1[],lab = lab_2,!1 = @sid_1]
+
+1. The message (v1[],w1[],sign(h(w1[]),sk[])) may be sent to the attacker at output {6}.
+attacker((v1[],w1[],sign(h(w1[]),sk[]))).
+
+2. By 1, the attacker may know (v1[],w1[],sign(h(w1[]),sk[])).
+Using the function 3-proj-3-tuple the attacker may obtain sign(h(w1[]),sk[]).
+attacker(sign(h(w1[]),sk[])).
+
+3. By 1, the attacker may know (v1[],w1[],sign(h(w1[]),sk[])).
+Using the function 2-proj-3-tuple the attacker may obtain w1[].
+attacker(w1[]).
+
+4. We assume as hypothesis that
+attacker(lab_2).
+
+5. By 4, the attacker may know lab_2.
+By 3, the attacker may know w1[].
+By 2, the attacker may know sign(h(w1[]),sk[]).
+Using the function 3-tuple the attacker may obtain (lab_2,w1[],sign(h(w1[]),sk[])).
+attacker((lab_2,w1[],sign(h(w1[]),sk[]))).
+
+6. The message (lab_2,w1[],sign(h(w1[]),sk[])) that the attacker may have by 5 may be received at input {12}.
+So event Install(w1[]) may be executed at {14} in session @sid_1.
+inj-event(Install(w1[]),@occ14_2).
+
+7. The message (v2[],w2[],sign(h(w2[]),sk[])) may be sent to the attacker at output {9}.
+attacker((v2[],w2[],sign(h(w2[]),sk[]))).
+
+8. By 7, the attacker may know (v2[],w2[],sign(h(w2[]),sk[])).
+Using the function 3-proj-3-tuple the attacker may obtain sign(h(w2[]),sk[]).
+attacker(sign(h(w2[]),sk[])).
+
+9. By 7, the attacker may know (v2[],w2[],sign(h(w2[]),sk[])).
+Using the function 2-proj-3-tuple the attacker may obtain w2[].
+attacker(w2[]).
+
+10. We assume as hypothesis that
+attacker(lab_1).
+
+11. By 10, the attacker may know lab_1.
+By 9, the attacker may know w2[].
+By 8, the attacker may know sign(h(w2[]),sk[]).
+Using the function 3-tuple the attacker may obtain (lab_1,w2[],sign(h(w2[]),sk[])).
+attacker((lab_1,w2[],sign(h(w2[]),sk[]))).
+
+12. The message (lab_1,w2[],sign(h(w2[]),sk[])) that the attacker may have by 11 may be received at input {12}.
+So event Install(w2[]) may be executed at {14} in session @sid.
+inj-event(Install(w2[]),@occ14_1).
+
+13. Event Release(v2[],w2[]) may be executed at {8}.
+event(Release(v2[],w2[])).
+
+14. Event Release(v1[],w1[]) may be executed at {5}.
+event(Release(v1[],w1[])).
+
+15. By 14, event(Release(v1[],w1[])).
+By 13, event(Release(v2[],w2[])).
+By 12, inj-event(Install(w2[]),@occ14_1).
+By 6, inj-event(Install(w1[]),@occ14_2).
+The goals are reached, combined in the following fact:
+event(Release(v1[],w1[])) && event(Release(v2[],w2[])) && inj-event(Install(w2[]),@occ14_1) && inj-event(Install(w1[]),@occ14_2).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk: skey creating sk_2 at {1}
+
+out(c, ~M) with ~M = pk(sk_2) at {2}
+
+new w1: bitstring creating w1_1 at {4}
+
+event Release(v1,w1_1) at {5} (goal)
+
+out(c, (~M_1,~M_2,~M_3)) with ~M_1 = v1, ~M_2 = w1_1, ~M_3 = sign(h(w1_1),sk_2) at {6}
+
+new w2: bitstring creating w2_1 at {7}
+
+event Release(v2,w2_1) at {8} (goal)
+
+out(c, (~M_4,~M_5,~M_6)) with ~M_4 = v2, ~M_5 = w2_1, ~M_6 = sign(h(w2_1),sk_2) at {9}
+
+in(c, (a,~M_5,~M_6)) with ~M_5 = w2_1, ~M_6 = sign(h(w2_1),sk_2) at {12} in copy a_1
+
+event Install(w2_1) at {14} in copy a_1 (goal)
+
+in(c, (a_2,~M_2,~M_3)) with ~M_2 = w1_1, ~M_3 = sign(h(w1_1),sk_2) at {12} in copy a_3
+
+event Install(w1_1) at {14} in copy a_3 (goal)
+
+The event Release(v1,w1_1) is executed at {5}.
+The event Release(v2,w2_1) is executed at {8}.
+The event Install(w2_1) is executed at {14} in copy a_1.
+The event Install(w1_1) is executed at {14} in copy a_3.
+A trace has been found.
+RESULT event(Release(v1[],w1_1))@t1 && event(Release(v2[],w2_1))@t2 && event(Install(w2_1))@t3 && event(Install(w1_1))@t4 ==> t3 > t4 is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(Install(exp)) is false.
+
+Query event(Release(v1[],w1_1))@t1 && event(Release(v2[],w2_1))@t2 && event(Install(w2_1))@t3 && event(Install(w1_1))@t4 ==> t3 > t4 is false.
+
+--------------------------------------------------------------
+

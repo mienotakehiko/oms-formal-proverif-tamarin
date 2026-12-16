@@ -1,0 +1,65 @@
+{
+  "raw_and_audit_files_hash_checked": 95,
+  "hash_mismatches": [],
+  "standalone_version_maude_failure_preserved": true,
+  "final_proof_checks": [
+    {
+      "model": "linked",
+      "sources": {
+        "key_secret": {
+          "metadata_null": true,
+          "proof_induction": true
+        },
+        "signature_origin": {
+          "metadata_null": true,
+          "proof_induction": true
+        }
+      },
+      "G_induction": true,
+      "O_simplify": true,
+      "git_in_final_proof": true,
+      "explicit_maude": true,
+      "stderr_maude_checks_ok": true,
+      "record_exit_zero": true
+    },
+    {
+      "model": "succ",
+      "sources": {
+        "key_secret": {
+          "metadata_null": true,
+          "proof_induction": true
+        },
+        "signature_origin": {
+          "metadata_null": true,
+          "proof_induction": true
+        }
+      },
+      "G_induction": true,
+      "O_simplify": true,
+      "git_in_final_proof": true,
+      "explicit_maude": true,
+      "stderr_maude_checks_ok": true,
+      "record_exit_zero": true
+    }
+  ],
+  "figure_input": {
+    "parent_script": "plot_analysis_cost.py",
+    "script_sha256_read_only": "09c081711477ba1bc7c8d43872a593153e142b85a3cbc89bafa9cf357979bc9b",
+    "preferred_packaged_csv": "sources/OMS-Reproduction-20261104/measurements.csv",
+    "preferred_path_verified": true,
+    "csv_sha256": "30803777239004e45612f3e79c8e752d264e76d84dc3bc08e9a775e4a2db1991",
+    "script_executed": false,
+    "script_or_figures_edited": false
+  },
+  "static_independent_audit": "completed; no blocker within stated scope",
+  "author_or_independent_prover_rerun": false,
+  "parent_tool_provenance": {
+    "source": "../tool-provenance-addendum.json",
+    "copy": "provenance/tool-provenance-addendum.json",
+    "source_and_copy_sha256": "0fb97789a7afaa2e579d18e7fee2dc3dc9c972ada48f83b69cd4a492e0827be5",
+    "byte_identical": true,
+    "archive_sha256": "201be06f469e47cff554df6ca93db8366fc2c69d70c61fcbd1370a1074b469c6",
+    "parent_confirmed_binary_sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "attribution": "Parent static archive/member check; no new prover execution; archive binary already carries dirty marker; no pristine source-build certification"
+  }
+}

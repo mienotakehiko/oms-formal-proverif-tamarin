@@ -1,0 +1,15 @@
+id,expected,observed,match
+E1a,accept,accept,True
+E1b,reject,reject,True
+E1c,accept,accept,True
+E1d,reject,reject,True
+E2a,accept,accept,True
+E3a,accept,accept,True
+E3b,accept,accept,True
+E3c,reject,reject,True
+E4a,accept,accept,True
+E4b,reject,reject,True
+E4c,reject,reject,True
+E4d,accept,accept,True
+E5,0,0,True
+E5,0,0,True

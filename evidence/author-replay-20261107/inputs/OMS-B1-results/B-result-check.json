@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "models": {
+    "linked": {
+      "passed": true,
+      "all_traces": 20,
+      "exists_trace": 1,
+      "failed_checks": [],
+      "proof_sha256": "e559078c6108ff4c7bcbc56418ce23030268137425026ee265a4c0b70b81c5ed"
+    },
+    "succ": {
+      "passed": true,
+      "all_traces": 20,
+      "exists_trace": 1,
+      "failed_checks": [],
+      "proof_sha256": "ccb325a5468f02bda00701855dd0a3b37b556edf06d20f868d0265022a0ffc72"
+    }
+  },
+  "scope": "local output consistency; not proof-kernel/source-build/implementation verification"
+}

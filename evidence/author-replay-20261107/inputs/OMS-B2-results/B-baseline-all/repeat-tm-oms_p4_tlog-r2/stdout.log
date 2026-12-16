@@ -1,0 +1,232 @@
+theory OMS_P4_TransparencyLog
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, pair/2, pk/1, sign/2, snd/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+rule (modulo E) Setup:
+   [ Fr( ~sk ) ]
+  --[ OnlyOnce( 'pub' ) ]->
+   [ !Ltk( $P, ~sk ), !Pk( $P, pk(~sk) ), Out( pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Publish:
+   [ !Ltk( P, sk ), Fr( ~w ) ]
+  --[ Published( P, h(~w) ) ]->
+   [ Out( <~w, sign(h(~w), sk)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Compromise:
+   [ !Ltk( P, sk ) ] --[ Compromised( P ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Log_Append:
+   [ !Pk( P, pkP ), In( <d, s> ) ]
+  --[ Eq( verify(s, d, pkP), true ), Logged( P, d ) ]->
+   [ !LogEntry( P, d, s ) ]
+
+  /*
+  rule (modulo AC) Log_Append:
+     [ !Pk( P, pkP ), In( <d, s> ) ]
+    --[ Eq( z, true ), Logged( P, d ) ]->
+     [ !LogEntry( P, d, s ) ]
+    variants (modulo AC)
+    1. d     = d.6
+       pkP   = pkP.6
+       s     = s.6
+       z     = verify(s.6, d.6, pkP.6)
+    
+    2. d     = x.6
+       pkP   = pk(x.7)
+       s     = sign(x.6, x.7)
+       z     = true
+  */
+
+rule (modulo E) Verify_Sigstore:
+   [ !Pk( P, pkP ), !LogEntry( P, h(w), s ), In( <w, s> ) ]
+  --[ Eq( verify(s, h(w), pkP), true ), AcceptSig( P, h(w) ) ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Verify_Sigstore:
+     [ !Pk( P, pkP ), !LogEntry( P, h(w), s ), In( <w, s> ) ]
+    --[ Eq( z, true ), AcceptSig( P, h(w) ) ]->
+     [ ]
+    variants (modulo AC)
+    1. pkP   = pkP.6
+       s     = s.6
+       w     = w.6
+       z     = verify(s.6, h(w.6), pkP.6)
+    
+    2. pkP   = pk(x.6)
+       s     = sign(h(x.7), x.6)
+       w     = x.7
+       z     = true
+  */
+
+rule (modulo E) Verify_Key:
+   [ !Pk( P, pkP ), In( <w, s> ) ]
+  --[ Eq( verify(s, h(w), pkP), true ), AcceptKey( P, h(w) ) ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Verify_Key:
+     [ !Pk( P, pkP ), In( <w, s> ) ]
+    --[ Eq( z, true ), AcceptKey( P, h(w) ) ]->
+     [ ]
+    variants (modulo AC)
+    1. pkP   = pkP.6
+       s     = s.6
+       w     = w.6
+       z     = verify(s.6, h(w.6), pkP.6)
+    
+    2. pkP   = pk(x.6)
+       s     = sign(h(x.7), x.6)
+       w     = x.7
+       z     = true
+  */
+
+restriction Eq:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction OnlyOnce:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma exec_sigstore:
+  exists-trace "∃ P d #i. AcceptSig( P, d ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ P d #i. (AcceptSig( P, d ) @ #i)"
+*/
+simplify
+solve( !Pk( P, pk(x) ) ▶₀ #i )
+  case Setup
+  solve( !LogEntry( $P, h(w), sign(h(w), ~sk) ) ▶₁ #i )
+    case Log_Append
+    solve( !KU( sign(h(w), ~sk) ) @ #vk.2 )
+      case Publish
+      solve( !KU( h(~w) ) @ #vk.4 )
+        case c_h
+        solve( !KU( ~w ) @ #vk.4 )
+          case Publish
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma p4_detectable_sigstore:
+  all-traces
+  "∀ P d #i.
+    (AcceptSig( P, d ) @ #i) ⇒ (∃ #j. (Logged( P, d ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P d #i.
+  (AcceptSig( P, d ) @ #i) ∧ ∀ #j. (Logged( P, d ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( !Pk( P, pk(x) ) ▶₀ #i )
+  case Setup
+  solve( !LogEntry( $P, h(w), sign(h(w), ~sk) ) ▶₁ #i )
+    case Log_Append
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma p4_detectable_key:
+  all-traces
+  "∀ P d #i.
+    (AcceptKey( P, d ) @ #i) ⇒ (∃ #j. (Logged( P, d ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P d #i.
+  (AcceptKey( P, d ) @ #i) ∧ ∀ #j. (Logged( P, d ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( !Pk( P, pk(x) ) ▶₀ #i )
+  case Setup
+  solve( !KU( sign(h(w), ~sk) ) @ #vk.2 )
+    case Publish
+    solve( !KU( ~w ) @ #vk.2 )
+      case Publish
+      SOLVED // trace found
+    qed
+  qed
+qed
+
+lemma p2_auth_unless_compromised:
+  all-traces
+  "∀ P d #i.
+    (AcceptKey( P, d ) @ #i) ⇒
+    ((∃ #j. (Published( P, d ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #k. (Compromised( P ) @ #k) ∧ (#k < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P d #i.
+  (AcceptKey( P, d ) @ #i)
+ ∧
+  (∀ #j. (Published( P, d ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #k. (Compromised( P ) @ #k) ⇒ ¬(#k < #i))"
+*/
+simplify
+solve( !Pk( P, pk(x) ) ▶₀ #i )
+  case Setup
+  solve( !KU( sign(h(w), ~sk) ) @ #vk.2 )
+    case Publish
+    by contradiction /* from formulas */
+  next
+    case c_sign
+    solve( !KU( ~sk ) @ #vk.4 )
+      case Compromise
+      by contradiction /* from formulas */
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p4_tlog.spthy
+
+  processing time: 0.36s
+  
+  exec_sigstore (exists-trace): verified (7 steps)
+  p4_detectable_sigstore (all-traces): verified (4 steps)
+  p4_detectable_key (all-traces): falsified - found trace (5 steps)
+  p2_auth_unless_compromised (all-traces): verified (6 steps)
+
+==============================================================================

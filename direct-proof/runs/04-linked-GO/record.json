@@ -1,0 +1,162 @@
+{
+  "label": "04-linked-GO",
+  "input": "/home/user/workspace/OMS-P3-Direct-20261106/models/linked-GO.spthy",
+  "start_utc": "2026-11-06T09:33:34.438389+00:00",
+  "elapsed_seconds": 8.751612183994439,
+  "returncode": 0,
+  "timeout": false,
+  "queries": "ALL",
+  "expected": [
+    "key_secret",
+    "signature_origin",
+    "hwm_key_origin",
+    "issued_unique",
+    "issued_nonzero",
+    "issued_outgoing_unique",
+    "issued_edge_order",
+    "authenticated_predecessor",
+    "installed_nonzero",
+    "no_reinstall",
+    "installed_predecessor",
+    "no_revisit",
+    "honest_three",
+    "issued_predecessor",
+    "prefix_predecessor",
+    "one_issued_per_time",
+    "one_installed_per_time",
+    "issued_zero_first",
+    "issued_step_cut",
+    "prefix_all_earlier",
+    "prefix_order_exact"
+  ],
+  "statuses": [
+    [
+      "key_secret",
+      "all-traces",
+      "verified (14 steps)"
+    ],
+    [
+      "signature_origin",
+      "all-traces",
+      "verified (11 steps)"
+    ],
+    [
+      "hwm_key_origin",
+      "all-traces",
+      "verified (7 steps)"
+    ],
+    [
+      "issued_unique",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "issued_outgoing_unique",
+      "all-traces",
+      "verified (11 steps)"
+    ],
+    [
+      "issued_edge_order",
+      "all-traces",
+      "verified (8 steps)"
+    ],
+    [
+      "authenticated_predecessor",
+      "all-traces",
+      "verified (41 steps)"
+    ],
+    [
+      "installed_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "no_reinstall",
+      "all-traces",
+      "verified (15 steps)"
+    ],
+    [
+      "installed_predecessor",
+      "all-traces",
+      "verified (5 steps)"
+    ],
+    [
+      "no_revisit",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "honest_three",
+      "exists-trace",
+      "verified (190 steps)"
+    ],
+    [
+      "issued_predecessor",
+      "all-traces",
+      "verified (8 steps)"
+    ],
+    [
+      "prefix_predecessor",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "one_issued_per_time",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "one_installed_per_time",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_zero_first",
+      "all-traces",
+      "verified (4 steps)"
+    ],
+    [
+      "issued_step_cut",
+      "all-traces",
+      "verified (9 steps)"
+    ],
+    [
+      "prefix_all_earlier",
+      "all-traces",
+      "verified (17 steps)"
+    ],
+    [
+      "prefix_order_exact",
+      "all-traces",
+      "verified (12 steps)"
+    ]
+  ],
+  "input_sha256": "d0120f47618f08d2b0e56dcfcec626c388731333b3b8e667ba71a7a2a738dfc7",
+  "proof_sha256": "9ca80b97976539aa4c9d12c6238cf673c42898f9c2b4358ea19525f153bfec66",
+  "binary_hashes": {
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+  },
+  "all_closed": true,
+  "proof_has_unclosed_marker": false,
+  "heap_exhausted": false,
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "/home/user/workspace/OMS-P3-Direct-20261106/models/linked-GO.spthy",
+    "--prove",
+    "--with-maude=/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude",
+    "--heuristic=s",
+    "--bound=24",
+    "--output=/home/user/workspace/OMS-P3-Direct-20261106/runs/04-linked-GO/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-P3-Direct-20261106/runs/04-linked-GO/traces.json",
+    "+RTS",
+    "-N1",
+    "-M600m",
+    "-RTS"
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "model": "succ",
+  "sha256": "3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4",
+  "command": [
+    "/home/author/oms-author-check/tools-A/tamarin/tamarin-prover",
+    "/home/author/oms-author-check/repo-A/direct-proof/models/succ-final-clean.spthy",
+    "--prove",
+    "--with-maude=/home/author/oms-author-check/tools-A/maude/maude",
+    "--heuristic=s",
+    "--bound=24",
+    "--output=/home/author/oms-author-check/A-direct21/succ/proof.spthy",
+    "--output-json=/home/author/oms-author-check/A-direct21/succ/traces.json",
+    "+RTS",
+    "-N1",
+    "-M600m",
+    "-RTS"
+  ],
+  "queries": [
+    "key_secret",
+    "signature_origin",
+    "hwm_key_origin",
+    "issued_unique",
+    "issued_nonzero",
+    "issued_outgoing_unique",
+    "issued_edge_order",
+    "authenticated_predecessor",
+    "installed_nonzero",
+    "no_reinstall",
+    "installed_predecessor",
+    "no_revisit",
+    "honest_three",
+    "issued_predecessor",
+    "prefix_predecessor",
+    "one_issued_per_time",
+    "one_installed_per_time",
+    "issued_zero_first",
+    "issued_step_cut",
+    "prefix_all_earlier",
+    "prefix_order_exact"
+  ],
+  "input_has_existing_proof": false,
+  "start_utc": "2026-11-06T11:17:05.761177+00:00",
+  "elapsed_seconds": 2.958857371999784,
+  "returncode": 0,
+  "timeout": false,
+  "statuses": [
+    [
+      "key_secret",
+      "all-traces",
+      "verified (14 steps)"
+    ],
+    [
+      "signature_origin",
+      "all-traces",
+      "verified (11 steps)"
+    ],
+    [
+      "hwm_key_origin",
+      "all-traces",
+      "verified (7 steps)"
+    ],
+    [
+      "issued_unique",
+      "all-traces",
+      "verified (13 steps)"
+    ],
+    [
+      "issued_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "issued_outgoing_unique",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_edge_order",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "authenticated_predecessor",
+      "all-traces",
+      "verified (41 steps)"
+    ],
+    [
+      "installed_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "no_reinstall",
+      "all-traces",
+      "verified (15 steps)"
+    ],
+    [
+      "installed_predecessor",
+      "all-traces",
+      "verified (5 steps)"
+    ],
+    [
+      "no_revisit",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "honest_three",
+      "exists-trace",
+      "verified (15 steps)"
+    ],
+    [
+      "issued_predecessor",
+      "all-traces",
+      "verified (8 steps)"
+    ],
+    [
+      "prefix_predecessor",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "one_issued_per_time",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "one_installed_per_time",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_zero_first",
+      "all-traces",
+      "verified (3 steps)"
+    ],
+    [
+      "issued_step_cut",
+      "all-traces",
+      "verified (9 steps)"
+    ],
+    [
+      "prefix_all_earlier",
+      "all-traces",
+      "verified (17 steps)"
+    ],
+    [
+      "prefix_order_exact",
+      "all-traces",
+      "verified (12 steps)"
+    ]
+  ],
+  "all21_closed": true,
+  "tool_hashes": {
+    "tamarin": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+  },
+  "proof_sha256": "ccb325a5468f02bda00701855dd0a3b37b556edf06d20f868d0265022a0ffc72",
+  "scope": "new local run; not equivalence to historical timings; inspect full stdout/stderr"
+}

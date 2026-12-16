@@ -1,0 +1,136 @@
+{
+  "runs": [
+    {
+      "run": "01-linked-BS",
+      "record": "direct-proof/runs/01-linked-BS/record.json",
+      "input": "direct-proof/runs/01-linked-BS/input.spthy",
+      "proof": "direct-proof/runs/01-linked-BS/proof.spthy",
+      "queries": 19,
+      "wall_seconds_unchanged": 5.236179797000659,
+      "all_closed_static": true
+    },
+    {
+      "run": "02-linked-G-BS",
+      "record": "direct-proof/runs/02-linked-G-BS/record.json",
+      "input": "direct-proof/runs/02-linked-G-BS/input.spthy",
+      "proof": "direct-proof/runs/02-linked-G-BS/proof.spthy",
+      "queries": 20,
+      "wall_seconds_unchanged": 8.358109004002472,
+      "all_closed_static": true
+    },
+    {
+      "run": "03-succ-G-BS",
+      "record": "direct-proof/runs/03-succ-G-BS/record.json",
+      "input": "direct-proof/runs/03-succ-G-BS/input.spthy",
+      "proof": "direct-proof/runs/03-succ-G-BS/proof.spthy",
+      "queries": 20,
+      "wall_seconds_unchanged": 3.381349611998303,
+      "all_closed_static": true
+    },
+    {
+      "run": "04-linked-GO",
+      "record": "direct-proof/runs/04-linked-GO/record.json",
+      "input": "direct-proof/runs/04-linked-GO/input.spthy",
+      "proof": "direct-proof/runs/04-linked-GO/proof.spthy",
+      "queries": 21,
+      "wall_seconds_unchanged": 8.751612183994439,
+      "all_closed_static": true
+    },
+    {
+      "run": "05-succ-GO",
+      "record": "direct-proof/runs/05-succ-GO/record.json",
+      "input": "direct-proof/runs/05-succ-GO/input.spthy",
+      "proof": "direct-proof/runs/05-succ-GO/proof.spthy",
+      "queries": 21,
+      "wall_seconds_unchanged": 3.381548407000082,
+      "all_closed_static": true
+    },
+    {
+      "run": "06-linked-final-clean",
+      "record": "direct-proof/runs/06-linked-final-clean/record.json",
+      "input": "direct-proof/runs/06-linked-final-clean/input.spthy",
+      "proof": "direct-proof/runs/06-linked-final-clean/proof.spthy",
+      "queries": 21,
+      "wall_seconds_unchanged": 4.585895917000016,
+      "all_closed_static": true
+    },
+    {
+      "run": "07-succ-final-clean",
+      "record": "direct-proof/runs/07-succ-final-clean/record.json",
+      "input": "direct-proof/runs/07-succ-final-clean/input.spthy",
+      "proof": "direct-proof/runs/07-succ-final-clean/proof.spthy",
+      "queries": 21,
+      "wall_seconds_unchanged": 3.17734704400209,
+      "all_closed_static": true
+    }
+  ],
+  "attempts": 7,
+  "raw_wall_sum": 36.87204196499806,
+  "latest_final_clean": {
+    "linked": {
+      "model": "models/linked-final-clean.spthy",
+      "sha256": "1fe0ff5f4389c03ba9badb5214ab1e36ede91de89c9fe99cea6f706bca99c404",
+      "queries": [
+        "key_secret",
+        "signature_origin",
+        "hwm_key_origin",
+        "issued_unique",
+        "issued_nonzero",
+        "issued_outgoing_unique",
+        "issued_edge_order",
+        "authenticated_predecessor",
+        "installed_nonzero",
+        "no_reinstall",
+        "installed_predecessor",
+        "no_revisit",
+        "honest_three",
+        "issued_predecessor",
+        "prefix_predecessor",
+        "one_issued_per_time",
+        "one_installed_per_time",
+        "issued_zero_first",
+        "issued_step_cut",
+        "prefix_all_earlier",
+        "prefix_order_exact"
+      ],
+      "historical_record": "runs/06-linked-final-clean/record.json",
+      "historical_proof_sha256": "e559078c6108ff4c7bcbc56418ce23030268137425026ee265a4c0b70b81c5ed"
+    },
+    "succ": {
+      "model": "models/succ-final-clean.spthy",
+      "sha256": "3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4",
+      "queries": [
+        "key_secret",
+        "signature_origin",
+        "hwm_key_origin",
+        "issued_unique",
+        "issued_nonzero",
+        "issued_outgoing_unique",
+        "issued_edge_order",
+        "authenticated_predecessor",
+        "installed_nonzero",
+        "no_reinstall",
+        "installed_predecessor",
+        "no_revisit",
+        "honest_three",
+        "issued_predecessor",
+        "prefix_predecessor",
+        "one_issued_per_time",
+        "one_installed_per_time",
+        "issued_zero_first",
+        "issued_step_cut",
+        "prefix_all_earlier",
+        "prefix_order_exact"
+      ],
+      "historical_record": "runs/07-succ-final-clean/record.json",
+      "historical_proof_sha256": "ccb325a5468f02bda00701855dd0a3b37b556edf06d20f868d0265022a0ffc72"
+    }
+  },
+  "source_and_copy_hashes_match": true,
+  "parent_independent_audit": "completed static independent audit; no blocking issue found within scope; not independent prover replay",
+  "bound_semantics_audit": "saved help states proof depth bound, not a 24-update/transition/session limit; same-hash help provenance and pristine source build not certified",
+  "author_rerun_performed": false,
+  "prover_executed_this_turn": false,
+  "independent_audit_path": "direct-proof/audit/direct-proof-independent-audit.md",
+  "raw_record_explanations": "direct-proof/AUDIT-ADDENDUM.md"
+}

@@ -1,0 +1,36 @@
+# New local outputs only: historical sources/ and direct-proof/ stay visible.
+/new-runs/
+/new-direct-runs/
+/new-audit/
+/local-work/
+/work-private/
+/private-runs/
+/auth-material/
+/credentials/
+/tokens/
+/trust-cache/
+/downloads/
+/tools/
+/delivery/
+.venv/
+venv/
+loader-env/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.cache/
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.kdbx
+id_rsa*
+id_ed25519*
+*private*.pem
+*secret*.pem
+.DS_Store
+# No global *.log/*.json/*.pem rule: saved evidence/public fixtures must remain visible.

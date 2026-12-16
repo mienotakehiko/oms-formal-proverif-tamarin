@@ -1,0 +1,77 @@
+{
+  "tokenizers_version": "0.22.1",
+  "records": [
+    {
+      "label": "keygen",
+      "exit_code": 0
+    },
+    {
+      "label": "public",
+      "exit_code": 0
+    },
+    {
+      "label": "unlisted-sign",
+      "exit_code": 0
+    },
+    {
+      "label": "unlisted-strict",
+      "exit_code": 1
+    },
+    {
+      "label": "unlisted-permissive",
+      "exit_code": 0
+    },
+    {
+      "label": "unlisted-load",
+      "outcome": "loaded",
+      "ids": [
+        2
+      ],
+      "listed": false
+    },
+    {
+      "label": "unlisted-guarded",
+      "outcome": "blocked-before-load"
+    },
+    {
+      "label": "excluded-sign",
+      "exit_code": 0
+    },
+    {
+      "label": "excluded-default",
+      "exit_code": 0
+    },
+    {
+      "label": "excluded-load",
+      "outcome": "loaded",
+      "ids": [
+        2
+      ],
+      "listed": false
+    },
+    {
+      "label": "excluded-guarded",
+      "outcome": "blocked-before-load"
+    },
+    {
+      "label": "listed-sign",
+      "exit_code": 0
+    },
+    {
+      "label": "listed-baseline",
+      "exit_code": 0
+    },
+    {
+      "label": "listed-baseline-load",
+      "outcome": "loaded",
+      "ids": [
+        1
+      ],
+      "listed": true
+    },
+    {
+      "label": "listed-modified",
+      "exit_code": 1
+    }
+  ]
+}

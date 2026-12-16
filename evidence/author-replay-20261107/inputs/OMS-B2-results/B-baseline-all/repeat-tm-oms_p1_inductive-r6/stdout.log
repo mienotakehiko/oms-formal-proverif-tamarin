@@ -1,0 +1,999 @@
+theory OMS_P1_Inductive
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, pair/2, pk/1, sign/2, snd/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+rule (modulo E) Publisher_Setup:
+   [ Fr( ~sk ) ]
+  --[ Setup( $P ), Key( $P, ~sk ) ]->
+   [ !Ltk( $P, ~sk ), !Pk( $P, pk(~sk) ), Out( pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Rel_Start:
+   [ !Ltk( P, sk ), Fr( ~r ) ]
+  --[ BuildA( P, ~r, 'nil' ) ]->
+   [ Build( P, ~r, 'nil' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Rel_Add:
+   [ Build( P, r, L ), Fr( ~w ) ]
+  --[
+  InRel( P, r, $n, ~w ), BuildA( P, r, <<$n, h(~w)>, L> ),
+  Ext( P, r, <<$n, h(~w)>, L>, L )
+  ]->
+   [ Build( P, r, <<$n, h(~w)>, L> ), Out( ~w ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Rel_Sign:
+   [ Build( P, r, L ), !Ltk( P, sk ) ]
+  --[ Signed( P, r, L ) ]->
+   [ Out( sign(L, sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Ver_Start:
+   [ !Pk( P, pkP ), In( <<<n0, d0>, R0>, s> ), Fr( ~v ) ]
+  --[
+  Eq( verify(s, <<n0, d0>, R0>, pkP), true ),
+  VStart( P, ~v, <<n0, d0>, R0> ),
+  WalkA( P, ~v, <<n0, d0>, R0>, <<n0, d0>, R0> )
+  ]->
+   [ Walk( P, ~v, <<n0, d0>, R0>, <<n0, d0>, R0> ) ]
+
+  /*
+  rule (modulo AC) Ver_Start:
+     [ !Pk( P, pkP ), In( <<<n0, d0>, R0>, s> ), Fr( ~v ) ]
+    --[
+    Eq( z, true ), VStart( P, ~v, <<n0, d0>, R0> ),
+    WalkA( P, ~v, <<n0, d0>, R0>, <<n0, d0>, R0> )
+    ]->
+     [ Walk( P, ~v, <<n0, d0>, R0>, <<n0, d0>, R0> ) ]
+    variants (modulo AC)
+    1. R0    = R0.9
+       d0    = d0.9
+       n0    = n0.9
+       pkP   = pkP.9
+       s     = s.9
+       z     = verify(s.9, <<n0.9, d0.9>, R0.9>, pkP.9)
+    
+    2. R0    = x.9
+       d0    = x.10
+       n0    = x.11
+       pkP   = pk(x.12)
+       s     = sign(<<x.11, x.10>, x.9>, x.12)
+       z     = true
+  */
+
+rule (modulo E) Ver_Step:
+   [ Walk( P, v, L0, <<n, h(c)>, rest> ), In( c ) ]
+  --[ Load( P, v, L0, n, c ), WalkA( P, v, L0, rest ) ]->
+   [ Walk( P, v, L0, rest ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Ver_End_Strict:
+   [ Walk( P, v, L0, 'nil' ) ] --[ Accept( P, v ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Ver_End_IgnoreUnsigned:
+   [ Walk( P, v, L0, 'nil' ), In( <fx, cx> ) ]
+  --[ Accept( P, v ), LoadX( P, v, fx, cx ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+restriction Eq:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction OneKey:
+  "∀ P #i #j. ((Setup( P ) @ #i) ∧ (Setup( P ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ P #i #j. ((Setup( P ) @ #i) ∧ (Setup( P ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma exec_k2:
+  exists-trace
+  "∃ P v L n1 n2 c1 c2 #a #b #d.
+    (((Load( P, v, L, n1, c1 ) @ #a) ∧ (Load( P, v, L, n2, c2 ) @ #b)) ∧
+     (Accept( P, v ) @ #d)) ∧
+    (#a < #b)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ P v L n1 n2 c1 c2 #a #b #d.
+  (Load( P, v, L, n1, c1 ) @ #a) ∧
+  (Load( P, v, L, n2, c2 ) @ #b) ∧
+  (Accept( P, v ) @ #d)
+ ∧
+  #a < #b"
+*/
+simplify
+solve( Accept( P, v ) @ #d )
+  case Ver_End_IgnoreUnsigned
+  solve( Walk( P, v, L0, 'nil' ) ▶₀ #d )
+    case Ver_Step
+    solve( Walk( P, v, L, <<n1, h(c1)>, rest> ) ▶₀ #a )
+      case Ver_Start
+      solve( !KU( sign(<<n1, h(c1)>, rest>, ~sk) ) @ #vk.12 )
+        case Rel_Sign
+        solve( !KU( h(~w) ) @ #vk.11 )
+          case c_h
+          solve( Walk( $P, ~v, <<$n, h(~w)>, rest>, <<n2, h(c2)>, rest.1> ) ▶₀ #b )
+            case Ver_Step
+            solve( Walk( $P, ~v, L0, <<n.1, h(c)>, 'nil'> ) ▶₀ #vr )
+              case Ver_Step
+              solve( Build( $P, r, rest ) ▶₀ #vr.4 )
+                case Rel_Add
+                solve( !KU( h(~w.1) ) @ #vk.17 )
+                  case c_h
+                  solve( Walk( $P, ~v, <<$n, h(~w)>, <$n.1, h(~w.1)>, L>,
+                               <<n.3, h(c.1)>, <n2, h(c2)>, rest>
+                         ) ▶₀ #vr.5 )
+                    case Ver_Start
+                    solve( Walk( $P, ~v, L0, <<n.3, h(c.1)>, <n.2, h(c)>, 'nil'> ) ▶₀ #vr.5 )
+                      case Ver_Start
+                      solve( Build( $P, r, 'nil' ) ▶₀ #vr.4 )
+                        case Rel_Start
+                        solve( !KU( ~w ) @ #vk.8 )
+                          case Rel_Add
+                          solve( !KU( ~w.1 ) @ #vk.9 )
+                            case Rel_Add
+                            SOLVED // trace found
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma key_secret [reuse]:
+  all-traces "∀ P sk #i. (Key( P, sk ) @ #i) ⇒ (¬(∃ #j. K( sk ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P sk #i. (Key( P, sk ) @ #i) ∧ ∃ #j. (K( sk ) @ #j)"
+*/
+simplify
+by solve( !KU( ~sk ) @ #vk )
+
+lemma vstart_signed [reuse]:
+  all-traces
+  "∀ P v L0 #i.
+    (VStart( P, v, L0 ) @ #i) ⇒
+    (∃ r #j. (Signed( P, r, L0 ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P v L0 #i.
+  (VStart( P, v, L0 ) @ #i)
+ ∧
+  ∀ r #j. (Signed( P, r, L0 ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( !Pk( P, pk(x) ) ▶₀ #i )
+  case Publisher_Setup
+  solve( !KU( sign(<<n0, d0>, R0>, ~sk) ) @ #vk.6 )
+    case Rel_Sign
+    by contradiction /* from formulas */
+  next
+    case c_sign
+    by solve( !KU( ~sk ) @ #vk.7 )
+  qed
+qed
+
+lemma build_entry [reuse]:
+  all-traces
+  "∀ P r n hc rest #i.
+    (BuildA( P, r, <<n, hc>, rest> ) @ #i) ⇒
+    (∃ w.
+      ((InRel( P, r, n, w ) @ #i) ∧ (hc = h(w))) ∧
+      (Ext( P, r, <<n, hc>, rest>, rest ) @ #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P r n hc rest #i.
+  (BuildA( P, r, <<n, hc>, rest> ) @ #i)
+ ∧
+  ∀ w.
+   (InRel( P, r, n, w ) @ #i) ∧
+   (hc = h(w)) ∧
+   (Ext( P, r, <<n, hc>, rest>, rest ) @ #i)
+  ⇒
+   ⊥"
+*/
+simplify
+solve( BuildA( P, r, <<n, hc>, rest> ) @ #i )
+  case Rel_Add
+  by contradiction /* from formulas */
+qed
+
+lemma build_prefix:
+  all-traces
+  "∀ P r F R #i.
+    (Ext( P, r, F, R ) @ #i) ⇒ (∃ #k. (BuildA( P, r, R ) @ #k) ∧ (#k < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P r F R #i.
+  (Ext( P, r, F, R ) @ #i) ∧ ∀ #k. (BuildA( P, r, R ) @ #k) ⇒ ¬(#k < #i)"
+*/
+simplify
+solve( Build( P, r, R ) ▶₀ #i )
+  case Rel_Add
+  by contradiction /* from formulas */
+next
+  case Rel_Start
+  by contradiction /* from formulas */
+qed
+
+lemma signed_is_built [reuse]:
+  all-traces
+  "∀ P r L #i.
+    (Signed( P, r, L ) @ #i) ⇒ (∃ #j. (BuildA( P, r, L ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P r L #i.
+  (Signed( P, r, L ) @ #i) ∧ ∀ #j. (BuildA( P, r, L ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( Build( P, r, L ) ▶₀ #i )
+  case Rel_Add
+  by contradiction /* from formulas */
+next
+  case Rel_Start
+  by contradiction /* from formulas */
+qed
+
+lemma walk_suffix [reuse, use_induction]:
+  all-traces
+  "∀ P v L0 L #i.
+    (WalkA( P, v, L0, L ) @ #i) ⇒
+    (∃ r #k. (BuildA( P, r, L ) @ #k) ∧ (#k < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P v L0 L #i.
+  (WalkA( P, v, L0, L ) @ #i)
+ ∧
+  ∀ r #k. (BuildA( P, r, L ) @ #k) ⇒ ¬(#k < #i)"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#i))  ∥
+         (∃ r #k. (BuildA( P, r, L ) @ #k) ∧ (¬(last(#k))) ∧ (#k < #i)) )
+    case case_1
+    solve( WalkA( P, v, L0, L ) @ #i )
+      case Ver_Start
+      by contradiction /* from formulas */
+    next
+      case Ver_Step
+      solve( Walk( P, v, L0, <<n, h(c)>, L> ) ▶₀ #i )
+        case Ver_Start
+        solve( Build( $P, r, <<$n, h(~w)>, L> ) ▶₀ #j )
+          case Rel_Add
+          solve( !Ltk( $P, sk ) ▶₁ #j )
+            case Publisher_Setup
+            solve( BuildA( $P, r, <<$n, h(~w)>, L> ) @ #k )
+              case Rel_Add
+              solve( !KU( h(~w) ) @ #vk.5 )
+                case c_h
+                solve( Build( $P, r, L ) ▶₀ #k )
+                  case Rel_Add
+                  by contradiction /* from formulas */
+                next
+                  case Rel_Start
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case Ver_Step
+        solve( BuildA( P, r, <<$n, h(~w)>, L> ) @ #k )
+          case Rel_Add
+          solve( Walk( P, v, L0, <<n.1, h(c)>, <$n, h(~w)>, L> ) ▶₀ #vr )
+            case Ver_Start
+            solve( Build( $P, r.1, <<$n, h(~w)>, <$n.1, h(~w.1)>, L> ) ▶₀ #j )
+              case Rel_Add
+              solve( !Ltk( $P, sk ) ▶₁ #j )
+                case Publisher_Setup
+                solve( BuildA( $P, r, <<$n, h(~w)>, <$n.1, h(~w.1)>, L> ) @ #k.1 )
+                  case Rel_Add
+                  solve( !KU( h(~w) ) @ #vk.6 )
+                    case c_h
+                    solve( !KU( h(~w.1) ) @ #vk.11 )
+                      case c_h
+                      solve( Build( $P, r.1, L ) ▶₀ #k )
+                        case Rel_Add
+                        by contradiction /* from formulas */
+                      next
+                        case Rel_Start
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          next
+            case Ver_Step
+            solve( BuildA( P, r.1, <<$n.1, h(~w.1)>, <$n, h(~w)>, L> ) @ #k.1 )
+              case Rel_Add
+              solve( Build( P, r, L ) ▶₀ #k )
+                case Rel_Add
+                by contradiction /* from formulas */
+              next
+                case Rel_Start
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma walk_same_release [reuse, use_induction]:
+  all-traces
+  "∀ P v L0 L #i.
+    (WalkA( P, v, L0, L ) @ #i) ⇒
+    (∃ r #a #k. (Signed( P, r, L0 ) @ #a) ∧ (BuildA( P, r, L ) @ #k))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P v L0 L #i.
+  (WalkA( P, v, L0, L ) @ #i)
+ ∧
+  ∀ r #a #k. (Signed( P, r, L0 ) @ #a) ∧ (BuildA( P, r, L ) @ #k) ⇒ ⊥"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#i))  ∥
+         (∃ r #a #k.
+           (Signed( P, r, L0 ) @ #a) ∧ (BuildA( P, r, L ) @ #k)
+          ∧
+           (¬(last(#k))) ∧ (¬(last(#a)))) )
+    case case_1
+    solve( WalkA( P, v, L0, L ) @ #i )
+      case Ver_Start
+      by contradiction /* from formulas */
+    next
+      case Ver_Step
+      solve( BuildA( P, r, L ) @ #k )
+        case Rel_Add
+        solve( Walk( P, v, L0, <<n, h(c)>, <$n.1, h(~w)>, L> ) ▶₀ #i )
+          case Ver_Start
+          solve( Build( $P, r.1, <<$n, h(~w)>, <$n.1, h(~w.1)>, L> ) ▶₀ #j )
+            case Rel_Add
+            solve( !Ltk( $P, sk.1 ) ▶₁ #j )
+              case Publisher_Setup
+              solve( Build( $P, r, <<$n, h(~w)>, <$n.1, h(~w.1)>, L> ) ▶₀ #a )
+                case Rel_Add
+                solve( BuildA( $P, r, <<$n, h(~w)>, <$n.1, h(~w.1)>, L> ) @ #k.1 )
+                  case Rel_Add
+                  solve( !KU( h(~w) ) @ #vk.5 )
+                    case c_h
+                    solve( !KU( h(~w.1) ) @ #vk.10 )
+                      case c_h
+                      solve( Build( $P, r.1, L ) ▶₀ #k )
+                        case Rel_Add
+                        solve( !KU( h(~w.2) ) @ #vk.15 )
+                          case c_h
+                          solve( Build( $P, r, <<$n.1, h(~w.1)>, <$n.2, h(~w.2)>, L> ) ▶₀ #k.1 )
+                            case Rel_Add
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      next
+                        case Rel_Start
+                        solve( Build( $P, r, <<$n.1, h(~w.1)>, 'nil'> ) ▶₀ #k.1 )
+                          case Rel_Add
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case Ver_Step
+          solve( Build( P, r.1, L0 ) ▶₀ #a )
+            case Rel_Add
+            solve( !Ltk( P, sk ) ▶₁ #a )
+              case Publisher_Setup
+              solve( BuildA( $P, r, <<$n.1, h(~w.1)>, <$n.2, h(~w.2)>, L.1> ) @ #k.1 )
+                case Rel_Add
+                solve( BuildA( $P, r, <<$n, h(~w)>, L> ) @ #j )
+                  case Rel_Add
+                  solve( Build( $P, r.1, L.1 ) ▶₀ #k )
+                    case Rel_Add
+                    solve( Walk( $P, v, <<$n, h(~w)>, L>,
+                                 <<n.4, h(c)>, <$n.1, h(~w.1)>, <$n.2, h(~w.2)>, <$n.3, h(~w.3)>, L.1>
+                           ) ▶₀ #vr )
+                      case Ver_Start
+                      solve( Build( $P, r,
+                                    <<$n, h(~w)>, <$n.1, h(~w.1)>, <$n.2, h(~w.2)>, <$n.3, h(~w.3)>, L>
+                             ) ▶₀ #j.1 )
+                        case Rel_Add
+                        solve( Build( $P, r,
+                                      <<$n, h(~w)>, <$n.1, h(~w.1)>, <$n.2, h(~w.2)>, <$n.3, h(~w.3)>, L>
+                               ) ▶₀ #a.1 )
+                          case Rel_Add
+                          solve( !KU( h(~w) ) @ #vk.6 )
+                            case c_h
+                            solve( !KU( h(~w.1) ) @ #vk.11 )
+                              case c_h
+                              solve( !KU( h(~w.2) ) @ #vk.15 )
+                                case c_h
+                                solve( !KU( h(~w.3) ) @ #vk.19 )
+                                  case c_h
+                                  solve( Build( $P, r, <<$n.2, h(~w.2)>, <$n.3, h(~w.3)>, L> ) ▶₀ #k.1 )
+                                    case Rel_Add
+                                    by contradiction /* from formulas */
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    next
+                      case Ver_Step
+                      solve( Build( $P, r, <<$n, h(~w)>, L> ) ▶₀ #a.1 )
+                        case Rel_Add
+                        solve( BuildA( $P, r,
+                                       <<$n.4, h(~w.4)>, <$n.1, h(~w.1)>, <$n.2, h(~w.2)>, <$n.3, h(~w.3)>, 
+                                        L.1>
+                               ) @ #k.2 )
+                          case Rel_Add
+                          solve( Build( $P, r, <<$n.2, h(~w.2)>, <$n.3, h(~w.3)>, L.1> ) ▶₀ #k.1 )
+                            case Rel_Add
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  next
+                    case Rel_Start
+                    solve( Walk( $P, v, <<$n, h(~w)>, L>,
+                                 <<n.3, h(c)>, <$n.1, h(~w.1)>, <$n.2, h(~w.2)>, 'nil'>
+                           ) ▶₀ #vr )
+                      case Ver_Start
+                      solve( Build( $P, r,
+                                    <<$n, h(~w)>, <$n.1, h(~w.1)>, <$n.2, h(~w.2)>, 'nil'>
+                             ) ▶₀ #j.1 )
+                        case Rel_Add
+                        solve( Build( $P, r,
+                                      <<$n, h(~w)>, <$n.1, h(~w.1)>, <$n.2, h(~w.2)>, 'nil'>
+                               ) ▶₀ #a.1 )
+                          case Rel_Add
+                          solve( !KU( h(~w) ) @ #vk.6 )
+                            case c_h
+                            solve( !KU( h(~w.1) ) @ #vk.11 )
+                              case c_h
+                              solve( !KU( h(~w.2) ) @ #vk.15 )
+                                case c_h
+                                solve( Build( $P, r, <<$n.2, h(~w.2)>, 'nil'> ) ▶₀ #k.1 )
+                                  case Rel_Add
+                                  by contradiction /* from formulas */
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    next
+                      case Ver_Step
+                      solve( Build( $P, r, <<$n, h(~w)>, L> ) ▶₀ #a.1 )
+                        case Rel_Add
+                        solve( BuildA( $P, r,
+                                       <<$n.3, h(~w.3)>, <$n.1, h(~w.1)>, <$n.2, h(~w.2)>, 'nil'>
+                               ) @ #k.2 )
+                          case Rel_Add
+                          solve( Build( $P, r, <<$n.2, h(~w.2)>, 'nil'> ) ▶₀ #k.1 )
+                            case Rel_Add
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          next
+            case Rel_Start
+            solve( !Ltk( $P, sk ) ▶₁ #a )
+              case Publisher_Setup
+              solve( BuildA( $P, ~r, <<$n, h(~w)>, <$n.1, h(~w.1)>, L> ) @ #k.1 )
+                case Rel_Add
+                solve( BuildA( $P, ~r, 'nil' ) @ #j )
+                  case Rel_Start
+                  solve( BuildA( $P, ~r, 'nil' ) @ #j.1 )
+                    case Rel_Start
+                    solve( Build( $P, r.1, L ) ▶₀ #k )
+                      case Rel_Add
+                      solve( Walk( $P, v, 'nil',
+                                   <<n.3, h(c)>, <$n, h(~w)>, <$n.1, h(~w.1)>, <$n.2, h(~w.2)>, L>
+                             ) ▶₀ #vr )
+                        case Ver_Step
+                        solve( Build( $P, r.2, 'nil' ) ▶₀ #a.1 )
+                          case Rel_Start
+                          solve( !Ltk( $P, sk.1 ) ▶₁ #a.1 )
+                            case Publisher_Setup
+                            solve( BuildA( $P, ~r.2,
+                                           <<$n.3, h(~w.3)>, <$n, h(~w)>, <$n.1, h(~w.1)>, <$n.2, h(~w.2)>, L>
+                                   ) @ #k.2 )
+                              case Rel_Add
+                              solve( BuildA( $P, ~r.2, 'nil' ) @ #j.1 )
+                                case Rel_Start
+                                solve( BuildA( $P, ~r.2, 'nil' ) @ #j.2 )
+                                  case Rel_Start
+                                  solve( Build( $P, ~r, <<$n.1, h(~w.1)>, <$n.2, h(~w.2)>, L> ) ▶₀ #k.1 )
+                                    case Rel_Add
+                                    by contradiction /* from formulas */
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    next
+                      case Rel_Start
+                      solve( Walk( $P, v, 'nil',
+                                   <<n.2, h(c)>, <$n, h(~w)>, <$n.1, h(~w.1)>, 'nil'>
+                             ) ▶₀ #vr )
+                        case Ver_Step
+                        solve( Build( $P, r.2, 'nil' ) ▶₀ #a.1 )
+                          case Rel_Start
+                          solve( !Ltk( $P, sk.1 ) ▶₁ #a.1 )
+                            case Publisher_Setup
+                            solve( BuildA( $P, ~r.2,
+                                           <<$n.2, h(~w.2)>, <$n, h(~w)>, <$n.1, h(~w.1)>, 'nil'>
+                                   ) @ #k.2 )
+                              case Rel_Add
+                              solve( BuildA( $P, ~r.2, 'nil' ) @ #j.1 )
+                                case Rel_Start
+                                solve( BuildA( $P, ~r.2, 'nil' ) @ #j.2 )
+                                  case Rel_Start
+                                  by solve( Build( $P, ~r, <<$n.1, h(~w.1)>, 'nil'> ) ▶₀ #k.1 )
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case Rel_Start
+        solve( !Ltk( P, sk ) ▶₀ #k )
+          case Publisher_Setup
+          solve( Walk( $P, v, L0, <<n, h(c)>, 'nil'> ) ▶₀ #i )
+            case Ver_Start
+            solve( Build( $P, r.1, <<$n, h(~w)>, 'nil'> ) ▶₀ #j )
+              case Rel_Add
+              solve( !Ltk( $P, sk.1 ) ▶₁ #j )
+                case Publisher_Setup
+                solve( Build( $P, r, <<$n, h(~w)>, 'nil'> ) ▶₀ #a )
+                  case Rel_Add
+                  solve( BuildA( $P, r, <<$n, h(~w)>, 'nil'> ) @ #k.1 )
+                    case Rel_Add
+                    solve( !KU( h(~w) ) @ #vk.5 )
+                      case c_h
+                      solve( Build( $P, r, 'nil' ) ▶₀ #k.1 )
+                        case Rel_Start
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          next
+            case Ver_Step
+            solve( Build( $P, r.1, L0 ) ▶₀ #a )
+              case Rel_Add
+              solve( !Ltk( $P, sk ) ▶₁ #a )
+                case Publisher_Setup
+                solve( BuildA( $P, r, <<$n.1, h(~w.1)>, 'nil'> ) @ #k.1 )
+                  case Rel_Add
+                  solve( BuildA( $P, r, <<$n, h(~w)>, L> ) @ #j )
+                    case Rel_Add
+                    solve( Walk( $P, v, <<$n, h(~w)>, L>,
+                                 <<n.2, h(c)>, <$n.1, h(~w.1)>, 'nil'>
+                           ) ▶₀ #vr.1 )
+                      case Ver_Start
+                      solve( Build( $P, r, <<$n, h(~w)>, <$n.1, h(~w.1)>, 'nil'> ) ▶₀ #j.1 )
+                        case Rel_Add
+                        solve( Build( $P, r, <<$n, h(~w)>, <$n.1, h(~w.1)>, 'nil'> ) ▶₀ #a.1 )
+                          case Rel_Add
+                          solve( !KU( h(~w) ) @ #vk.6 )
+                            case c_h
+                            solve( !KU( h(~w.1) ) @ #vk.11 )
+                              case c_h
+                              solve( Build( $P, r, 'nil' ) ▶₀ #k.1 )
+                                case Rel_Start
+                                by contradiction /* from formulas */
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    next
+                      case Ver_Step
+                      solve( Build( $P, r, <<$n, h(~w)>, L> ) ▶₀ #a.1 )
+                        case Rel_Add
+                        solve( BuildA( $P, r, <<$n.2, h(~w.2)>, <$n.1, h(~w.1)>, 'nil'>
+                               ) @ #k.2 )
+                          case Rel_Add
+                          solve( Build( $P, r, 'nil' ) ▶₀ #k.1 )
+                            case Rel_Start
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case Rel_Start
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma release_unique [reuse]:
+  all-traces
+  "∀ P r1 r2 n1 n2 w R1 R2 #i #j.
+    ((BuildA( P, r1, <<n1, h(w)>, R1> ) @ #i) ∧
+     (BuildA( P, r2, <<n2, h(w)>, R2> ) @ #j)) ⇒
+    (r1 = r2)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P r1 r2 n1 n2 w R1 R2 #i #j.
+  (BuildA( P, r1, <<n1, h(w)>, R1> ) @ #i) ∧
+  (BuildA( P, r2, <<n2, h(w)>, R2> ) @ #j)
+ ∧
+  ¬(r1 = r2)"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma p1_coverage_any_k:
+  all-traces
+  "∀ P v L0 n c #i.
+    (Load( P, v, L0, n, c ) @ #i) ⇒
+    (∃ r #j. (InRel( P, r, n, c ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P v L0 n c #i.
+  (Load( P, v, L0, n, c ) @ #i)
+ ∧
+  ∀ r #j. (InRel( P, r, n, c ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( Build( P, r, L0 ) ▶₀ #a )
+  case Rel_Add
+  solve( !Ltk( P, sk ) ▶₁ #a )
+    case Publisher_Setup
+    solve( BuildA( $P, r, rest ) @ #k.1 )
+      case Rel_Add
+      solve( BuildA( $P, r, <<$n, h(~w)>, L> ) @ #j )
+        case Rel_Add
+        solve( Walk( $P, v, <<$n, h(~w)>, L>, <<n.1, h(c)>, <$n.2, h(~w.1)>, L.1>
+               ) ▶₀ #i )
+          case Ver_Start
+          by contradiction /* from formulas */
+        next
+          case Ver_Step
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case Rel_Start
+      solve( !Ltk( $P, sk.1 ) ▶₀ #k )
+        case Publisher_Setup
+        solve( BuildA( $P, r.1, 'nil' ) @ #k.1 )
+          case Rel_Start
+          solve( !Ltk( $P, sk.1 ) ▶₀ #k.1 )
+            case Publisher_Setup
+            solve( BuildA( $P, ~r, <<$n, h(~w)>, L> ) @ #j )
+              case Rel_Add
+              solve( Walk( $P, v, <<$n, h(~w)>, L>, <<n.1, h(c)>, 'nil'> ) ▶₀ #i )
+                case Ver_Start
+                by contradiction /* from formulas */
+              next
+                case Ver_Step
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case Rel_Start
+  solve( !Ltk( $P, sk ) ▶₁ #a )
+    case Publisher_Setup
+    solve( BuildA( $P, ~r, rest ) @ #k.1 )
+      case Rel_Add
+      solve( BuildA( $P, ~r, 'nil' ) @ #j )
+        case Rel_Start
+        solve( Walk( $P, v, 'nil', <<n, h(c)>, <$n.1, h(~w)>, L> ) ▶₀ #i )
+          case Ver_Step
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case Rel_Start
+      solve( BuildA( $P, r.2, 'nil' ) @ #k )
+        case Rel_Start
+        solve( !Ltk( $P, sk.1 ) ▶₀ #k )
+          case Publisher_Setup
+          solve( BuildA( $P, ~r, 'nil' ) @ #j )
+            case Rel_Start
+            solve( Walk( $P, v, 'nil', <<n, h(c)>, 'nil'> ) ▶₀ #i )
+              case Ver_Step
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma fresh_file_unique [reuse]:
+  all-traces
+  "∀ P1 P2 r1 r2 n1 n2 w #i #j.
+    ((InRel( P1, r1, n1, w ) @ #i) ∧ (InRel( P2, r2, n2, w ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P1 P2 r1 r2 n1 n2 w #i #j.
+  (InRel( P1, r1, n1, w ) @ #i) ∧ (InRel( P2, r2, n2, w ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma signed_release_unique [reuse]:
+  all-traces
+  "∀ P r1 r2 n d R #i #j.
+    ((Signed( P, r1, <<n, d>, R> ) @ #i) ∧
+     (Signed( P, r2, <<n, d>, R> ) @ #j)) ⇒
+    (r1 = r2)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P r1 r2 n d R #i #j.
+  (Signed( P, r1, <<n, d>, R> ) @ #i) ∧ (Signed( P, r2, <<n, d>, R> ) @ #j)
+ ∧
+  ¬(r1 = r2)"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma load_from_signed_release [reuse]:
+  all-traces
+  "∀ P v n0 d0 R0 n c #i.
+    (Load( P, v, <<n0, d0>, R0>, n, c ) @ #i) ⇒
+    (∃ r #a #b.
+      (Signed( P, r, <<n0, d0>, R0> ) @ #a) ∧ (InRel( P, r, n, c ) @ #b))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P v n0 d0 R0 n c #i.
+  (Load( P, v, <<n0, d0>, R0>, n, c ) @ #i)
+ ∧
+  ∀ r #a #b.
+   (Signed( P, r, <<n0, d0>, R0> ) @ #a) ∧ (InRel( P, r, n, c ) @ #b) ⇒ ⊥"
+*/
+simplify
+solve( Build( P, r, <<$n, h(~w)>, R0> ) ▶₀ #a )
+  case Rel_Add
+  solve( !Ltk( P, sk ) ▶₁ #a )
+    case Publisher_Setup
+    solve( BuildA( $P, r, rest ) @ #k.1 )
+      case Rel_Add
+      solve( BuildA( $P, r, <<$n, h(~w)>, R0> ) @ #j )
+        case Rel_Add
+        solve( Walk( $P, v, <<$n, h(~w)>, R0>, <<n.1, h(c)>, <$n.2, h(~w.1)>, L>
+               ) ▶₀ #i )
+          case Ver_Start
+          by contradiction /* from formulas */
+        next
+          case Ver_Step
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case Rel_Start
+      solve( !Ltk( $P, sk.1 ) ▶₀ #k )
+        case Publisher_Setup
+        solve( BuildA( $P, r.1, 'nil' ) @ #k.1 )
+          case Rel_Start
+          solve( !Ltk( $P, sk.1 ) ▶₀ #k.1 )
+            case Publisher_Setup
+            solve( BuildA( $P, ~r, <<$n, h(~w)>, R0> ) @ #j )
+              case Rel_Add
+              solve( Walk( $P, v, <<$n, h(~w)>, R0>, <<n.1, h(c)>, 'nil'> ) ▶₀ #i )
+                case Ver_Start
+                by contradiction /* from formulas */
+              next
+                case Ver_Step
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma p1_no_mix_and_match_any_k:
+  all-traces
+  "∀ P v n0 d0 R0 n1 c1 n2 c2 #i #j.
+    ((Load( P, v, <<n0, d0>, R0>, n1, c1 ) @ #i) ∧
+     (Load( P, v, <<n0, d0>, R0>, n2, c2 ) @ #j)) ⇒
+    (∃ r #a #b. (InRel( P, r, n1, c1 ) @ #a) ∧ (InRel( P, r, n2, c2 ) @ #b))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P v n0 d0 R0 n1 c1 n2 c2 #i #j.
+  (Load( P, v, <<n0, d0>, R0>, n1, c1 ) @ #i) ∧
+  (Load( P, v, <<n0, d0>, R0>, n2, c2 ) @ #j)
+ ∧
+  ∀ r #a #b.
+   (InRel( P, r, n1, c1 ) @ #a) ∧ (InRel( P, r, n2, c2 ) @ #b) ⇒ ⊥"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma p1_coverage_ignore_unsigned_any_k:
+  all-traces
+  "∀ P v n c #i.
+    (LoadX( P, v, n, c ) @ #i) ⇒ (∃ r #j. InRel( P, r, n, c ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P v n c #i.
+  (LoadX( P, v, n, c ) @ #i) ∧ ∀ r #j. (InRel( P, r, n, c ) @ #j) ⇒ ⊥"
+*/
+simplify
+solve( Walk( P, v, L0, 'nil' ) ▶₀ #i )
+  case Ver_Step
+  solve( Build( P, r, L0 ) ▶₀ #a )
+    case Rel_Add
+    solve( !Ltk( P, sk ) ▶₁ #a )
+      case Publisher_Setup
+      solve( Build( $P, r, <<$n, h(~w)>, L> ) ▶₀ #a.1 )
+        case Rel_Add
+        solve( BuildA( $P, r, 'nil' ) @ #k.1 )
+          case Rel_Start
+          solve( !Ltk( $P, sk.1 ) ▶₀ #k )
+            case Publisher_Setup
+            solve( BuildA( $P, r.1, 'nil' ) @ #k.1 )
+              case Rel_Start
+              solve( !Ltk( $P, sk.1 ) ▶₀ #k.1 )
+                case Publisher_Setup
+                solve( BuildA( $P, ~r, <<$n, h(~w)>, L> ) @ #j )
+                  case Rel_Add
+                  solve( Walk( $P, v, <<$n, h(~w)>, L>, <<$n.1, h(~w.1)>, 'nil'> ) ▶₀ #vr )
+                    case Ver_Start
+                    solve( Build( $P, ~r, <<$n, h(~w)>, 'nil'> ) ▶₀ #a.1 )
+                      case Rel_Add
+                      solve( Build( $P, ~r, <<$n, h(~w)>, 'nil'> ) ▶₀ #j )
+                        case Rel_Add
+                        solve( !KU( h(~w) ) @ #vk.8 )
+                          case c_h
+                          solve( Build( $P, ~r, 'nil' ) ▶₀ #b )
+                            case Rel_Start
+                            solve( !KU( ~w ) @ #vk.5 )
+                              case Rel_Add
+                              solve( !KU( sign(<<$n, h(~w)>, 'nil'>, ~sk) ) @ #vk.10 )
+                                case Rel_Sign
+                                SOLVED // trace found
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p1_inductive.spthy
+
+  processing time: 3.95s
+  
+  exec_k2 (exists-trace): verified (16 steps)
+  key_secret (all-traces): verified (2 steps)
+  vstart_signed (all-traces): verified (5 steps)
+  build_entry (all-traces): verified (3 steps)
+  build_prefix (all-traces): verified (4 steps)
+  signed_is_built (all-traces): verified (4 steps)
+  walk_suffix (all-traces): verified (28 steps)
+  walk_same_release (all-traces): verified (95 steps)
+  release_unique (all-traces): verified (2 steps)
+  p1_coverage_any_k (all-traces): verified (25 steps)
+  fresh_file_unique (all-traces): verified (2 steps)
+  signed_release_unique (all-traces): verified (2 steps)
+  load_from_signed_release (all-traces): verified (15 steps)
+  p1_no_mix_and_match_any_k (all-traces): verified (2 steps)
+  p1_coverage_ignore_unsigned_any_k (all-traces): falsified - found trace (18 steps)
+
+==============================================================================

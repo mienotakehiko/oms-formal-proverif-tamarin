@@ -1,0 +1,10 @@
+maude tool: '/home/author/oms-cold-check/tools-B-full/maude/maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory OMS_P3_Baseline] Theory loaded
+[Theory OMS_P3_Baseline] Theory translated
+[Theory OMS_P3_Baseline] Derivation checks started
+[Theory OMS_P3_Baseline] Derivation checks ended
+[Theory OMS_P3_Baseline] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done

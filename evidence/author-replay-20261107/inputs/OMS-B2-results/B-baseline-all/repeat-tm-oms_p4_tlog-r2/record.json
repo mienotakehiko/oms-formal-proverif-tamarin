@@ -1,0 +1,47 @@
+{
+  "mode": "execute",
+  "record": "sources/OMS-Reproduction-20261104/runs/repeat-tm-oms_p4_tlog-r2/record.json",
+  "model_sha256": "d564624e81062841a56a4d27c30dc585d62a2ef04de4d45565cd7fe6d1bdbf75",
+  "argv": [
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p4_tlog.spthy",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "recorded_limit_s": 60,
+  "recorded_result_not_reestablished": true,
+  "started_utc": "2026-11-06T11:54:42.790086+00:00",
+  "command": [
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p4_tlog.spthy",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/author/oms-cold-check/B-baseline-all/repeat-tm-oms_p4_tlog-r2/resources.txt",
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p4_tlog.spthy",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "tool_sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 0.4201034449999952,
+  "status": "unclassified; inspect full output; no automatic safety verdict"
+}

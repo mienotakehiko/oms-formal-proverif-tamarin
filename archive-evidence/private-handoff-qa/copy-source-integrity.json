@@ -1,0 +1,51 @@
+{
+  "compared": 3138,
+  "mismatches": [],
+  "email_redacted_copies": [
+    {
+      "path": "sources/OMS-Reproduction-20261104/baseline/CITATION.cff",
+      "reason": "redacted email identity only"
+    },
+    {
+      "path": "sources/OMS-Reproduction-20261104/baseline/README.md",
+      "reason": "redacted email identity only"
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/sigstore-public-fixture/records/wrong-identity.json",
+      "reason": "redacted email identity only"
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/sigstore-public-fixture/records/wrong-identity.stderr.txt",
+      "reason": "redacted email identity only"
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/sigstore-public-fixture/initial-run-uninstrumented-network/records/wrong-identity.json",
+      "reason": "redacted email identity only"
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/sigstore-public-fixture/initial-run-uninstrumented-network/records/wrong-identity.stderr.txt",
+      "reason": "redacted email identity only"
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/sigstore-public-fixture/summary.json",
+      "reason": "redacted email identity only"
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/sigstore-public-fixture/provenance.json",
+      "reason": "redacted email identity only"
+    },
+    {
+      "path": "sources/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+      "reason": "redacted email identity only"
+    },
+    {
+      "path": "sources/OMS-Followup-20261104/author-validation/author-verification-redacted/S2-wrong-identity.stderr.log",
+      "reason": "redacted email identity only"
+    },
+    {
+      "path": "sources/OMS-Followup-20261104/author-validation/author-verification-redacted/records.json",
+      "reason": "redacted email identity only"
+    }
+  ],
+  "note": "Source hashes taken at selection and read again now; no claim of pre-turn global tree snapshot. No source write operations are performed."
+}

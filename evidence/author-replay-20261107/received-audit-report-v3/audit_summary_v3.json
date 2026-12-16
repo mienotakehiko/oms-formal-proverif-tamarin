@@ -1,0 +1,41 @@
+{
+  "report_version": "3.0",
+  "date": "2026-11-07",
+  "v2_sha256": "6e416bc542b1a5c427df031e2a7b163c3e897fc492d3e66ebcded6105e85e0f6",
+  "v2_audit_summary": {
+    "audit_version": "v2",
+    "selected_runs": 22,
+    "expected_historical_verdict_rows": 195,
+    "actual_new_verdict_rows": 195,
+    "all_verdict_sequences_match": true,
+    "all_inputs_and_outputs_verified": true,
+    "all_pass": true,
+    "passed_runs": 22,
+    "failed_runs": [],
+    "verified_rows": 140,
+    "falsified_rows": 4,
+    "analysis_incomplete_rows": 42,
+    "pv_true_rows": 5,
+    "pv_false_rows": 4
+  },
+  "independent_checks": {
+    "v2_json_csv_cases_equal": true,
+    "v2_case_count": 22,
+    "case_names_match_published_index": true,
+    "historical_stdout_case_counts_match_v2": true,
+    "new_22_stdout_not_attached_to_v2": true,
+    "A_B1_proof_trace_digests_match": true
+  },
+  "B1_environment": "new OS cold reproduction confirmed by executing author; OS creation independent evidence not attached",
+  "sigstore_S1_S6": "archived redacted observations only; authorized original fixture and identity/issuer policy excluded; no independent replay",
+  "source_archive_sha256": {
+    "OMS-GitHub-Reproduction-20261106.zip": "ea2813faab8164c269a2521eb4f00509f75a2232b138542aa8851a1979576145",
+    "OMS-A-results.tar.gz": "7a12bcce3a36db06a2dc217ad8b7e71c953ea406111a46678f5a4686d16759e3",
+    "OMS-B1-results.tar.gz": "cb55b1d42ca4343b0963f5bed4f23a399ae2c2c03f660f7c625b4c22608b65bf",
+    "OMS-B2-results.tar.gz": "c159d5bf401f4af54fca2bffb0908462cda54344b74b3efa2b355b6dec9d6af1",
+    "OMS-B3-share-review-01.tar.gz": "a43a22517408b326a8be6bce12dd22f3a07dc22a065d063fd70cd72424aab9a6",
+    "OMS-B35-corrected-audit-20261107.tar.gz": "ef534842003b5b0dd05cbbcb1e62b16152b7e8eb9d275d12ada24b303f028d60",
+    "OMS-B35-audit-v2-20261107.tar.gz": "6e416bc542b1a5c427df031e2a7b163c3e897fc492d3e66ebcded6105e85e0f6",
+    "results.json": "1030e2152900555de910dd1eb917928ae8da0eef421a9c60beff28b1c36987d8"
+  }
+}

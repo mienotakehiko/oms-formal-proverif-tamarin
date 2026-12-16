@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# SHA256SUMS and inventory.json record the exact bytes of every file in this tree.
+# Git therefore stores and checks out all files without line ending conversion.
+* -text
+*.spthy text eol=lf
+*.pv text eol=lf

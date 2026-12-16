@@ -1,0 +1,11 @@
+{
+  "method": "offline filename, magic, PEM/JWT/provider-secret/auth-assignment, email, JSON base64 inspection and Python AST; no credential use or network",
+  "files_scanned": 3275,
+  "findings": [],
+  "manual_review": [],
+  "counts": {
+    "synthetic_email_occurrences": 15
+  },
+  "python_ast_errors": [],
+  "limitations": "Heuristic scan cannot prove absence of arbitrary encodings/secrets or confer redistribution rights. Paths/field names mentioning private keys in historical commands are not key bytes."
+}

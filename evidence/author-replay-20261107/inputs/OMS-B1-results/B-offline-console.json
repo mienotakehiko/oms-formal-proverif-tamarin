@@ -1,0 +1,13 @@
+{
+  "scope": "saved source records only; no experiment rerun",
+  "baseline_run_records": 487,
+  "baseline_verdict_rows": 1289,
+  "baseline_measurement_groups": 47,
+  "baseline_timeout_count": 0,
+  "baseline_exit_zero_count": 487,
+  "stdout_to_record_mismatches": [],
+  "all_verdicts_exact_row_multiset_match": true,
+  "all_measurement_fields_match": true,
+  "all_generated_match": true,
+  "total_selected_record_json": 532
+}
