@@ -14,7 +14,7 @@ The chapter has a limit of twenty pages. This supplement carries the details tha
 | S4 | Update chains: lemmas, proof strategy and the prefix theorem | VI.E |
 | S5 | Cost of reproducing the analyses | VI.G |
 | S6 | Author replays and audit of the saved evidence | VI.G |
-| S7 | Implementation observations in detail | VII |
+| S7 | Implementation observations in detail | VII, IX |
 | S8 | Scope of the evidence, access and remaining obligations | IX |
 
 Files in this folder:
@@ -26,6 +26,7 @@ Files in this folder:
 | `verdicts-by-model.csv` | Every query and lemma of the 22 cited models with the recorded verdict |
 | `build_verdict_table.py` | Rebuilds `verdicts-by-model.csv` from saved outputs and checks `claim-evidence.csv` against it |
 | `figures/fig-s1-generated-instance-cost.png` | Figure S1 |
+| `local-checks-20261216/` | Scripts and records of the two supplementary local checks of Section S7 |
 
 Check the two tables against the saved prover outputs from the repository root:
 
@@ -35,7 +36,7 @@ python3 -B chapter-supplement/build_verdict_table.py --check
 
 The check reads saved outputs only. It reports 136 verdict rows and confirms that each of the 51 formal rows in `claim-evidence.csv` names a verdict that a saved output records.
 
-Labels follow the chapter. P1 to P4 are the security properties. W1 to W5 are the conditional weaknesses. M1 to M5 are the countermeasures. E1a to E5 are the experiments with the reference command line interface (CLI).
+Labels follow the chapter. P1 to P4 are the security properties. W1 to W5 are the conditional weaknesses. M1 to M5 are the countermeasures. E1a to E5 are the experiments with the reference command line interface (CLI). Checks A and B are the two supplementary local checks of Section S7, and they belong to none of these groups.
 
 ## S1 Pinned versions and sources
 
@@ -56,13 +57,14 @@ Table S1. Pinned revisions.
 
 Implementation v1.1.0 introduced tolerance of unsigned files in the CLI and the propagation of signed ignore paths. Version v1.1.1 fixes a type error in default signing through the programming interface. A return to v1.1.0 would add that known error and improve no coverage. The specification writes the tolerance option as `--ignore-unsigned-files`. The released CLI writes `--ignore_unsigned_files`. Both spellings denote the same policy, and later upstream revisions standardize the form with hyphens.
 
-Four upstream changes after v1.1.1 matter for the reading of the results.
+Five upstream changes after v1.1.1 matter for the reading of the results.
 
 | Change | Effect | Relation to the chapter |
 | --- | --- | --- |
 | Pull request 649, commit `1cb0e75f` of 26 July 2026 | Optional check of the URI in the Subject Alternative Name for certificate verification. Defaults stay unchanged | Countermeasure M3. Experiments E4c and E4d use this commit |
 | Pull request 650, commit `6208d21` of 26 July 2026 | Scopes the hashing configuration to one verification call, so ignore paths no longer leak across calls that share a configuration object | Shows why a result for the strict symbolic model does not assure a whole implementation. The CLI experiments start a fresh process each time and do not exercise this case |
 | Pull request 667, commit `29ab573` of 14 September 2026 | Applies the symbolic link policy of the manifest during verification | Symbolic links lie outside the abstraction |
+| Pull request 664, commit `8337cbc` of 17 September 2026 | Checks certificate chains at the current time instead of the start of the validity period of the leaf certificate, and rejects an expired or not yet valid certificate at signing | Release v1.1.1 accepts a bundle whose leaf certificate has expired or is not yet valid (check A in Section S7), so expiry of that certificate sets no time limit on an old signature there. The certificates of E4a to E4d lie inside their validity period, so those results do not depend on this change. Pull request 620 later checks the chain at the time of a trusted timestamp when the bundle carries one |
 | Pull request 620, commit `e0bba73a9f513fa34b087e288f0f1c989e83709c` of 23 October 2026 | Adds trusted timestamps under RFC 3161 for certificate signing | Timestamp verification changes reasoning about certificate time and needs a trust model for the timestamp authority. It does not remember the newest installed release |
 
 The recommended baseline for a reader who wants to repeat the experiments is specification v1.0 with implementation v1.1.1, plus the commit of pull request 649 for the two tests of identity policy. No model or experiment here covers a newer verification path. A study of the latest branch should first add tests for a reused configuration object, file system semantics and a model of trusted time.
@@ -409,11 +411,31 @@ The author bundle has six archived cases: acceptance of the unmodified input, re
 
 The saved output of the trust root update contains the warning `failed to verify root`, while the historical verification reports success with exit status zero. The redacted records explain neither the cause nor the complete path of trust validation. The warning therefore proves no compromise, and the records give no ground to dismiss it. The observations establish no direct search in the log, no completeness of monitoring, no current control of the account and no correctness of the certificate and log services.
 
+### Supplementary local checks of release v1.1.1
+
+Section IX of the chapter reports two tests that bound the reading of the results. The author ran them on 16 December 2026 with `model_signing` 1.1.1. They test no prediction of the models and do not count among the experiments E1a to E5. They are no formal result and no replication by a third party. The folder `local-checks-20261216/` holds the scripts, the record of the run of the author and the console output of a reference run, and its `README.md` gives the details.
+
+Table S11. Supplementary local checks. Check A concerns the time of the certificate chain check. Check B concerns a subdirectory that neither the signer nor the verifier can list.
+
+| Check and case | Condition | Recorded outcome | Reading |
+| --- | --- | --- | --- |
+| A `expired` | Leaf certificate valid from 1 to 11 January 2021 | Signing and verification succeed | Release v1.1.1 accepts a bundle with an expired leaf certificate |
+| A `current` | Leaf certificate valid on the test date | Signing and verification succeed | Control |
+| A `future` | Leaf certificate valid from 1 to 11 January 2035 | Signing and verification succeed | Release v1.1.1 accepts a bundle whose leaf certificate is not yet valid |
+| A `before_ca` | Leaf certificate valid from 1 to 11 June 2019, before the validity period of its authority begins in 2020 | Verification rejects | The time of the chain check is the start of the validity period of the leaf certificate, when the authority is not yet valid |
+| A `other_ca` | Leaf certificate from an authority that the verifier does not trust | Verification rejects | The trust anchor still decides |
+| B `initial` | Subdirectory with mode 0111, signer and verifier without root rights | Signing and verification succeed. The manifest omits the file in the subdirectory | The default verifier accepts a model with a file that it cannot see |
+| B `control` | Same model and same signature, subdirectory with mode 0755 | Verification rejects the extra file | The default verifier rejects the file once it can list the subdirectory, as in E1b |
+
+**Check A.** Release v1.1.1 sets the time of the chain check to the start of the validity period of the leaf certificate, in lines 209 and 210 of `sign_certificate.py`. Expiry of the leaf certificate therefore sets no time limit on an old signature in that release, and a consumer cannot infer release order from this check of certificate validity. Pull request 664 changes the check (Section S1). Check A installs nothing and exercises no rollback, so it is no further experiment on W4.
+
+**Check B.** Signing and verification in release v1.1.1 pass over a subdirectory that they cannot list. The condition differs from W1 and W2, because the verifier runs with its default behavior and the publisher excludes no path. The symbolic models give the verifier every delivered file, so the case lies outside the abstraction. Upstream pull request 652, commit `a8f6a4f` of 14 December 2026, raises an error instead. That change postdates the review date, so Section S1 does not list it. Check B loads nothing, executes nothing and adds no file after signing.
+
 ## S8 Scope of the evidence, access and remaining obligations
 
 ### Layers of evidence
 
-Table S11. Layers of evidence and their scope. Separate theories form no single cumulative proof.
+Table S12. Layers of evidence and their scope. Separate theories form no single cumulative proof.
 
 | Layer | Established scope | Boundary |
 | --- | --- | --- |
@@ -424,16 +446,17 @@ Table S11. Layers of evidence and their scope. Separate theories form no single 
 | Update chains | Linked and successor theories, each with 20 `all-traces` lemmas and 1 `exists-trace` lemma | One initialization and linear state. No replication by a third party |
 | Prefix theorem | Tamarin lemmas for authentication, coverage and order plus mathematics outside the tool | No refinement proof and no durability proof |
 | Observations | Twelve CLI decisions, one inspection of log entries, loader and file system fixtures, archived Sigstore controls | Selected paths and scheduled controls. No theorem about an implementation |
+| Supplementary local checks | Seven verification results of release v1.1.1 in checks A and B | Local runs of the author outside the experiments E1a to E5. No prediction of a model, no rollback and no loading |
 
 ### What the repository contains and withholds
 
 The repository keeps fixed inputs, raw records, verdicts, observations and scripts apart from the manuscript. The file `claim-evidence.csv` in this folder is the entry point for a reader of the chapter. The older index `claim-model-query-log-observation-limits.csv` at the repository root stays as historical evidence. An inventory with hashes at the root distinguishes original records from transformed or redacted copies.
 
-The repository withholds signing secrets, authentication tokens, virtual environments, tool binaries, purchased literature and private bundle inputs that identify the author. A redacted log is no unchanged cryptographic fixture, and the summaries cannot verify the withheld bundles again. A new or synthetic fixture is a different experiment and does not repeat the six archived Sigstore cases of S7.
+The repository withholds signing secrets, authentication tokens, virtual environments, tool binaries, purchased literature and private bundle inputs that identify the author. It also withholds the console logs and the work directories of the run of the author for the two supplementary checks of S7, and `local-checks-20261216/author-run/run.json` records the hashes of those logs. A redacted log is no unchanged cryptographic fixture, and the summaries cannot verify the withheld bundles again. A new or synthetic fixture is a different experiment and does not repeat the six archived Sigstore cases of S7.
 
 ### What a reader can repeat
 
-A formal replay is optional and writes to a new output directory. The root `README.md` gives the commands. Inspection and a planning run establish no proof again. The harness of the CLI experiments generates new local test keys. Verification of an existing authorized bundle differs from a new signature with an identity login. The evidence therefore supports inspection of the model results and a conditional replay. It does not support the repetition of every private observation with one command.
+A formal replay is optional and writes to a new output directory. The root `README.md` gives the commands. Inspection and a planning run establish no proof again. The harness of the CLI experiments generates new local test keys. Verification of an existing authorized bundle differs from a new signature with an identity login. The evidence therefore supports inspection of the model results and a conditional replay. It does not support the repetition of every private observation with one command. The two supplementary checks of Section S7 run from their scripts with `model_signing` 1.1.1 and create new test keys and certificates on every run.
 
 ### Remaining obligations
 

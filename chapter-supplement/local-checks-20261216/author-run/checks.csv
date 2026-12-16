@@ -1,0 +1,8 @@
+﻿item,case,sign_exit,verify_exit,expected_verify,case_result,item_result
+a,expired,0,0,0,OK,MATCH
+a,current,0,0,0,OK,MATCH
+a,future,0,0,0,OK,MATCH
+a,before_ca,0,1,1,OK,MATCH
+a,other_ca,0,1,1,OK,MATCH
+b,initial,0,0,0,OK,MATCH
+b,control,,1,1,OK,MATCH

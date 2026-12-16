@@ -1,0 +1,41 @@
+== versions
+model_signing, version 1.1.1
+cryptography 46.0.7
+pyOpenSSL 25.3.0
+test date (UTC): 2026-12-16T03:44:31Z
+== source lines that set the time of the chain check
+/home/user/work/venv-release/lib/python3.13/site-packages/model_signing/_signing/sign_certificate.py
+209 max_signing_time = signing_certificate.not_valid_before_utc
+210 self._store.set_time(max_signing_time)
+== certificates
+leaf_expired: notBefore=2021-01-01T00:00:00+00:00 notAfter=2021-01-11T00:00:00+00:00
+leaf_current: notBefore=2026-12-15T03:44:31+00:00 notAfter=2026-12-26T03:44:31+00:00
+leaf_future: notBefore=2035-01-01T00:00:00+00:00 notAfter=2035-01-11T00:00:00+00:00
+leaf_before_ca: notBefore=2019-06-01T00:00:00+00:00 notAfter=2019-06-11T00:00:00+00:00
+leaf_other_ca: notBefore=2026-12-15T03:44:31+00:00 notAfter=2026-12-26T03:44:31+00:00
+test time (UTC): 2026-12-16T03:44:31+00:00
+== case: expired
+sign exit: 0
+Signing succeeded
+verify exit: 0
+Verification succeeded
+== case: current
+sign exit: 0
+Signing succeeded
+verify exit: 0
+Verification succeeded
+== case: future
+sign exit: 0
+Signing succeeded
+verify exit: 0
+Verification succeeded
+== case: before_ca
+sign exit: 0
+Signing succeeded
+verify exit: 1
+Verification failed with error: certificate is not yet valid
+== case: other_ca
+sign exit: 0
+Signing succeeded
+verify exit: 1
+Verification failed with error: self-signed certificate in certificate chain

@@ -1,0 +1,20 @@
+== identity (must not be root)
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+== versions
+model_signing, version 1.1.1
+== build a model that carries a directory which cannot be listed
+permissions:
+d--x--x--x 2 nobody nogroup 4096 Dec 16 03:41 model/unlisted_dir
+== sign with a key
+Signing succeeded
+sign exit: 0
+== files named in the signed manifest
+model name (subject): ['model']
+hashed files (resources): ['normal/a.txt', 'weights.bin']
+unlisted_dir/unhashed_file.txt is NOT in the manifest
+== verify (the directory still cannot be listed)
+Verification succeeded
+verify exit: 0
+== control: make the directory readable and verify again
+Verification failed with error: Signature mismatch: ["Extra files found in model 'model': unlisted_dir/unhashed_file.txt"]
+verify exit: 1

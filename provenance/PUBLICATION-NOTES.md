@@ -22,6 +22,8 @@ Set `OMS_RECORDED_SOURCE` to the absolute packaged `sources/OMS-Reproduction-202
 
 Offline checks cover syntax, saved records, planning and mocked helper control flow only. They do not certify dynamic compatibility, fresh dependency builds, clean-OS setup, signing/verification, loader execution, OIDC, timing equivalence or cryptographic authenticity of historical processes. Submitted A/B replay outputs document recorded executions; inspecting them does not constitute a new execution. The six archived Sigstore cases, which the records label S1 to S6 (not the supplement sections), cannot complete from this tree alone; preserve that exclusion instead of supplying private fixtures.
 
+The two supplementary local checks of 16 December 2026 reside in `chapter-supplement/local-checks-20261216/` with their scripts, the record of the run of the author and the console output of a reference run. A repetition installs packages and creates new test keys, so it is a new execution outside the offline checks. The console logs and the work directories of the run of the author stay outside this tree, and `author-run/run.json` records the hashes of those logs.
+
 ## Source acquisition and notices
 
 The retained acquisition leads below identify recorded versions, not a guarantee of current availability or license terms. Check the matching source and applicable notices before use:
@@ -35,7 +37,7 @@ The retained acquisition leads below identify recorded versions, not a guarantee
 
 The earlier selection excludes `sources/OMS-Completion-20261104/filesystem/source-excerpts.txt` because the handoff did not establish redistribution notices for those numbered implementation excerpts. Retained `source-line-map.csv`, source hashes and version records support matching-code acquisition; their references do not imply that the excerpt ships. Obtain any missing code outside evidence, compare recorded pins/hashes and inspect applicable license/NOTICE terms. Public accessibility alone does not establish redistribution permission.
 
-The E4 snapshot's `THIRD-PARTY-ORIGIN.md` and neighboring origin/license records describe the separately received 23 implementation sources and the later notice acquisition. Preserve them and the legal text without stylistic edits. Inspect `provenance/fixture-decisions.json` for the synthetic public certificates/keys and withheld identity-bearing materials. The root `LICENSE` grants the MIT License for the material whose copyright the author holds, and the root `CITATION.cff` records the author and the affiliation. The baseline MIT notice and the historical `CITATION.cff` remain frozen evidence; that citation records an older editorial version and does not identify a new release or DOI.
+The E4 snapshot's `THIRD-PARTY-ORIGIN.md` and neighboring origin/license records describe the separately received 23 implementation sources and the later notice acquisition. Preserve them and the legal text without stylistic edits. Inspect `provenance/fixture-decisions.json` for the synthetic public certificates/keys and withheld identity-bearing materials. The root `LICENSE` grants the MIT License for the material whose copyright the author holds, and the root `CITATION.cff` records the author, the affiliation and the ORCID identifier. The copyright notice names the author as an individual. The baseline MIT notice and the historical `CITATION.cff` remain frozen evidence; that citation records an older editorial version and does not identify a new release or DOI.
 
 ## Claim interpretation and related work
 
@@ -51,4 +53,4 @@ The comparison distinguishes concrete Merkle verification/CT accountability from
 
 ## Rights and remaining limits
 
-The root `LICENSE` and `CITATION.cff` record the license and the affiliation that the author chose for this repository. Third-party notices keep their scope, and quoted text and tool output keep the terms of their sources. The heuristic scanner does not detect every encoded secret. Author bundles and real expected identity/issuer policies remain absent. These records identify no new public commit or DOI, and guarantee neither absence of plagiarism nor error-free grammar.
+The root `LICENSE` and `CITATION.cff` record the license and the affiliation that the author chose for this repository. The author holds the copyright as an individual, and the affiliation identifies the author without naming a further rights holder. Third-party notices keep their scope, and quoted text and tool output keep the terms of their sources. The heuristic scanner does not detect every encoded secret. Author bundles and real expected identity/issuer policies remain absent. These records identify no new public commit or DOI, and guarantee neither absence of plagiarism nor error-free grammar.

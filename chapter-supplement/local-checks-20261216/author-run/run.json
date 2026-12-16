@@ -1,0 +1,63 @@
+{
+  "kind": "rev020 local comparison, not bundled reference logs",
+  "created_utc": "2026-12-16T08:05:25Z",
+  "input_zip_sha256": "03ba1d220be64cdc20a1bf9ab9f749707a2374fc36b7cd34bb8858ead3393df8",
+  "helper_sha256": "260b902a536ff0a22321c52c94f7bbf8ae5bfb3eaafca8c6dbf8aeb44dd86d28",
+  "environment": {
+    "python": "3.12.3",
+    "packages": {
+      "model-signing": "1.1.1",
+      "cryptography": "46.0.7",
+      "pyOpenSSL": "25.3.0",
+      "sigstore": "4.0.0"
+    },
+    "cli_sha256": "7bc702dcea8661dbbffa23403fad2afd9f6c3b303c1d16ed070a01432039e49d",
+    "sign_certificate_sha256": "f2a8a06b180da180b7119996c20f615fc7d0dc3e2c71826e9ea627bb9eaa672e"
+  },
+  "items": {
+    "a": {
+      "result": "MATCH",
+      "checks": {
+        "version": true,
+        "no_tool_error": true,
+        "time_source": true,
+        "five_labels": true,
+        "cert_intervals": true,
+        "exit_count": true,
+        "finished": true,
+        "ten_logs": true
+      },
+      "run": {
+        "start_utc": "2026-12-16T08:04:38Z",
+        "end_utc": "2026-12-16T08:04:42Z",
+        "exit": 0,
+        "script_sha256": "770aef7611e9930c0863725c940e1d13fa60efc9bcef72bfc9ce91f05a63ff49",
+        "log_sha256": "880df83782e6b5140ddfcfcc1d26a2df12d09806dfd46449d6e5704537129df0"
+      },
+      "console_sha256": "880df83782e6b5140ddfcfcc1d26a2df12d09806dfd46449d6e5704537129df0"
+    },
+    "b": {
+      "result": "MATCH",
+      "checks": {
+        "version": true,
+        "no_tool_error": true,
+        "two_sections": true,
+        "nonroot": true,
+        "permission": true,
+        "resources": true,
+        "manifest": true,
+        "exit_count": true,
+        "finished": true,
+        "permission_restored": true
+      },
+      "run": {
+        "start_utc": "2026-12-16T08:04:52Z",
+        "end_utc": "2026-12-16T08:04:53Z",
+        "exit": 0,
+        "script_sha256": "d701a4488265138817029e8959227711a666a069d898fc6045c7d5a2d6357b11",
+        "log_sha256": "929d8de65c5253030ffa5bf2c84afa826f9eb85b6f6485dbf90722744c6f1657"
+      },
+      "console_sha256": "929d8de65c5253030ffa5bf2c84afa826f9eb85b6f6485dbf90722744c6f1657"
+    }
+  }
+}
