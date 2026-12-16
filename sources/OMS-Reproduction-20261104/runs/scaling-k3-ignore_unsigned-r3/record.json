@@ -1,0 +1,22 @@
+{
+  "label": "scaling-k3-ignore_unsigned-r3",
+  "started_utc": "2026-11-04T03:27:03.775366+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif",
+    "/home/user/workspace/OMS-Reproduction-20261104/generated/p1_k3_ignore_unsigned.pv"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 90,
+  "wall_s": 0.016908319001231575,
+  "results": [
+    {
+      "query": "event(Load(n,x)) ==> event(Signed(n,x))",
+      "verdict": "false"
+    },
+    {
+      "query": "not event(Accept)",
+      "verdict": "false"
+    }
+  ]
+}

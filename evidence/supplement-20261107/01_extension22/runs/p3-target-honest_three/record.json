@@ -1,0 +1,53 @@
+{
+  "mode": "execute",
+  "record": "sources/OMS-Completion-20261104/formal/runs/p3-target-honest_three/record.json",
+  "model_sha256": "c8636df029a18eb09729e1b0e8f4c00b463ffdd33201ec0392893d23236069c6",
+  "argv": [
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove=honest_three",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_chain_highwater.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/p3-target-honest_three/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/p3-target-honest_three/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "recorded_limit_s": 60,
+  "recorded_result_not_reestablished": true,
+  "started_utc": "2026-11-07T01:57:10.090340+00:00",
+  "command": [
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove=honest_three",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_chain_highwater.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/p3-target-honest_three/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/p3-target-honest_three/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/author/oms-extension-check/batch22/runs/p3-target-honest_three/resources.txt",
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove=honest_three",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_chain_highwater.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/p3-target-honest_three/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/p3-target-honest_three/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "tool_sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 9.06333945199998,
+  "status": "unclassified; inspect full output; no automatic safety verdict"
+}

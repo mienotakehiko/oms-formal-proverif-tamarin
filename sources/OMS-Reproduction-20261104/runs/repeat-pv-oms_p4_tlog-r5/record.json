@@ -1,0 +1,26 @@
+{
+  "label": "repeat-pv-oms_p4_tlog-r5",
+  "started_utc": "2026-11-04T03:42:58.372578+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif",
+    "/home/user/workspace/OMS-Reproduction-20261104/baseline/models/proverif/oms_p4_tlog.pv"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 0.008522017000359483,
+  "results": [
+    {
+      "query": "event(AcceptSigstore(d_1)) ==> event(Logged(d_1))",
+      "verdict": "true"
+    },
+    {
+      "query": "event(AcceptKey(d_1)) ==> event(Logged(d_1))",
+      "verdict": "false"
+    },
+    {
+      "query": "not event(AcceptSigstore(d_1))",
+      "verdict": "false"
+    }
+  ]
+}

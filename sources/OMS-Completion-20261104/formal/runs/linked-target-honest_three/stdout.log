@@ -1,0 +1,17 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/user/workspace/OMS-Completion-20261104/formal/models/p3_linked_tokens.spthy
+
+  output:          /home/user/workspace/OMS-Completion-20261104/formal/runs/linked-target-honest_three/proof.spthy
+  processing time: 1.25s
+  
+  issued_unique (all-traces): analysis incomplete (1 steps)
+  authenticated_predecessor (all-traces): analysis incomplete (1 steps)
+  issued_edge_once (all-traces): analysis incomplete (1 steps)
+  no_reinstall (all-traces): analysis incomplete (1 steps)
+  no_revisit (all-traces): analysis incomplete (1 steps)
+  honest_three (exists-trace): verified (16 steps)
+
+==============================================================================

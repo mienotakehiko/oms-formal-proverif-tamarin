@@ -1,0 +1,31 @@
+{
+  "audit_date": "2026-11-08",
+  "uploaded_csv_sha256": "a0b1e1c3f10fefc9faf6f012a67d39bdcb7b2e37141dd8b6b01330745c353364",
+  "uploaded_before_json_sha256": "3a634202ed5f888add5948b609f72edb188bb01cc39650ef0a9e08b8014a1f0e",
+  "historical_zip_before_json_sha256": "77c59439fdb91fff13620a59fda10af234ddcc5d4d47cdc6a60bc6c44b4b429a",
+  "historical_before_json_runs": 5,
+  "historical_all_five_byte_identical": true,
+  "upload_vs_historical_same_normalized_24_hashes": true,
+  "uploaded_json_entries": 24,
+  "model_signing_source_entries": 23,
+  "csv_rows": 23,
+  "csv_unique_paths": 23,
+  "csv_matches_23_source_list": true,
+  "csv_status_counts": {
+    "source_body_not_supplied": 23
+  },
+  "collected_source_files": 23,
+  "sources_checked_against_csv_json_historical_zip_archive": 23,
+  "sources_failed": 0,
+  "archived_checksum_checked": 25,
+  "archived_checksum_passed": 25,
+  "historical_loader_experiment_sha256": "7c2620bb0eb5df43703594f978830fd2bff19b807f513355c820d8a87d56edfe",
+  "historical_loader_source_in_zip_matches": true,
+  "prior_scope_json_source_hash_record_matches_current_upload": true,
+  "archive_bytes_total": 199372,
+  "comparison_limitations": [
+    "No contemporaneous import trace linking historical process to these files",
+    "E4c/E4d historical MS_MAIN and CLI hash not established",
+    "Current CSV status describes original missing-source request, not current collection results"
+  ]
+}

@@ -1,0 +1,34 @@
+--- sources/OMS-Completion-20261104/filesystem/runner.py
++++ adapters/filesystem_runner.py
+@@ -22,11 +22,11 @@
+ import types
+ 
+ ROOT = Path(__file__).absolute().parent
+-EXPECTED = Path('/home/user/workspace/OMS-Completion-20261104/filesystem')
+-ORIGINAL = Path('/home/user/workspace/OMS-Reproduction-20261104')
+-AUDIT = Path('/home/user/workspace/audit-env')
+-LOADER = ORIGINAL / 'loader-env/bin/python'
+-SOURCE = AUDIT / 'lib/python3.12/site-packages/model_signing'
++EXPECTED = ROOT.resolve()  # adapter: isolated script parent is the write root
++ORIGINAL = Path(os.environ.get('OMS_RECORDED_SOURCE', '/missing/set-OMS_RECORDED_SOURCE'))
++AUDIT = Path(os.environ.get('OMS_AUDIT_ENV', '/missing/set-OMS_AUDIT_ENV'))
++LOADER = Path(os.environ.get('OMS_LOADER_PYTHON', '/missing/set-OMS_LOADER_PYTHON'))
++SOURCE = Path(os.environ.get('OMS_MODEL_SIGNING_SOURCE', '/missing/set-OMS_MODEL_SIGNING_SOURCE'))
+ LIMIT = 1024 * 1024
+ 
+ 
+@@ -158,10 +158,13 @@
+ 
+ 
+ def main():
+-    assert ROOT == EXPECTED and ROOT.resolve() == EXPECTED
++    assert ROOT.resolve() == EXPECTED
+     parser = argparse.ArgumentParser()
+     parser.add_argument('--run-id', default='run-001')
+     args = parser.parse_args()
++    for needed in [ORIGINAL / 'loader_experiment.py', AUDIT / 'bin/model_signing', LOADER, SOURCE]:
++        if not needed.exists():
++            parser.error('adapter prerequisite missing: ' + str(needed))
+     if not re.fullmatch('run-[0-9]{3}', args.run_id):
+         parser.error('run-id must be run-NNN')
+     run = ROOT / args.run_id

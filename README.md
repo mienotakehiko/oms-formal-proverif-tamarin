@@ -1,5 +1,7 @@
 # OMS formal verification
 
+Author: Takehiko Mieno, Business Development Division, EPSON AVASYS Corporation, Nagano, Japan
+
 This repository collects OMS symbolic models, reproduction helpers and saved experimental evidence. It separates recorded outcomes from new executions; offline checks do not establish a new proof or implementation result. The publication target is https://github.com/mienotakehiko/oms-formal-proverif-tamarin.
 
 The repository accompanies the book chapter "A Formal Analysis of OpenSSF Model Signing for the AI Model Supply Chain". Readers of the chapter start with [`chapter-supplement/README.md`](chapter-supplement/README.md), which holds Supplement S1 to S8 and a claim index.
@@ -8,6 +10,7 @@ The repository accompanies the book chapter "A Formal Analysis of OpenSSF Model 
 
 | Path | Purpose |
 | --- | --- |
+| `LICENSE`, `CITATION.cff` | MIT License for the material of the author, and citation metadata with the affiliation |
 | `chapter-supplement/` | Supplement S1 to S8 for the book chapter, chapter claim index, verdict table and one figure |
 | `direct-proof/` | Hash-pinned linked/succ inputs, seven saved attempts and proof audits |
 | `sources/` | Read-only, version-fixed source/evidence snapshots, including baseline models and run records |
@@ -73,14 +76,16 @@ For a single formal invocation, add reviewed tool locations, a new `--out` path 
 
 ## Implementation scope and research limits
 
-Implementation replay needs separate environments and isolated copies, not in-place execution under `sources/` or `evidence/`. The filesystem adapter changes deployment bindings; `provenance/filesystem-adapter.diff` records the deployment transformation. [Publication notes](provenance/PUBLICATION-NOTES.md) retain the environment bindings and implementation entry commands. This tree does not provide a one-command replay of every implementation experiment. S1–S6 need withheld owner-authorized bundles, model inputs and genuine identity/issuer policies; redaction placeholders cannot replace them. Their saved status remains archived/redacted, not newly reexecuted, and the trust-root warning remains unresolved.
+Implementation replay needs separate environments and isolated copies, not in-place execution under `sources/` or `evidence/`. The filesystem adapter changes deployment bindings; `provenance/filesystem-adapter.diff` records the deployment transformation. [Publication notes](provenance/PUBLICATION-NOTES.md) retain the environment bindings and implementation entry commands. This tree does not provide a one-command replay of every implementation experiment. The six archived Sigstore cases, which the records label S1 to S6 (not the supplement sections), need withheld owner-authorized bundles, model inputs and genuine identity/issuer policies; redaction placeholders cannot replace them. Their saved status remains archived/redacted, not newly reexecuted, and the trust-root warning remains unresolved.
 
 The final linked/succ records each report 20 universal lemmas and one existence lemma. Earlier FullPrefix, PrefixClosure, failed and incomplete attempts remain separate. Neither symbolic results nor deterministic loader fixtures establish implementation refinement, general TOCTOU/crash/fork resistance or key-compromise refinement. Honest prior-log abstractions do not establish Merkle-proof verification, monitoring, accountability, stolen-key detection or rollback prevention. High-water policies allow skipped intermediate versions and differ from exact predecessor installation. The finite-prefix characterization combines machine-checked components with external mathematics; it does not constitute a machine proof of the entire characterization. Single-key/Init, non-forking publication and linear consumer-state assumptions exclude crashes, resets and cloning, and do not guarantee latest-version delivery or availability.
 
 For OMS-only input coverage, a loader must not consume excluded paths. Publisher policy should check the SAN of the same leaf certificate whose public key verified the artifact signature. CLI acceptance of an old artifact does not itself observe installation. E4 source-hash matches identify saved bytes, not authenticated historical imports or late-run executable attribution. Consult `chapter-supplement/claim-evidence.csv` for the claims of the chapter, `claim-model-query-log-observation-limits.csv` for claim-specific boundaries and [publication notes](provenance/PUBLICATION-NOTES.md) for adjacent-work references.
 
-## Rights and provenance
+## License and provenance
 
-This repository grants no repository-wide license. The original `sources/OMS-Reproduction-20261104/baseline/LICENSE`, citation metadata and third-party notices retain their original scope; they do not license unrelated directories. The E4 third-party source snapshot includes its own notice and origin records. Earlier exclusion decisions, including an excerpt without an established redistribution basis, remain documented rather than silently reversed.
+The MIT License in [`LICENSE`](LICENSE) applies to the material in this repository whose copyright the author holds. Third-party material keeps its own terms, and where a file or directory carries its own notice, that notice governs. In particular, the 23 source files of model-signing 1.1.1 under `evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/` remain under the Apache License 2.0 of their upstream project, as the `LICENSE` file and `THIRD-PARTY-ORIGIN.md` in that directory state. [`CITATION.cff`](CITATION.cff) gives the author, the affiliation and the citation metadata of this repository.
 
-Author/employer/contributor permissions, third-party redistribution rights, metadata consent, redactions and final author/disclosure approval still require owner review. Neither these materials nor a clean scan guarantee absence of plagiarism, grammatical errors, personal data or undisclosed rights restrictions. Archived README files and private handoff utilities remain historical evidence, not public instructions; do not execute historical assembly scripts against this tree.
+The earlier notice `sources/OMS-Reproduction-20261104/baseline/LICENSE` and the historical `CITATION.cff` beside it remain unchanged as frozen evidence. That earlier notice names the same license and the same copyright holder but omits the limitation of liability, so the root `LICENSE` holds the complete text. Earlier exclusion decisions, including an excerpt without an established redistribution basis and the withheld upstream Sigstore bundle, remain documented rather than silently reversed.
+
+Neither these materials nor a clean scan guarantee absence of plagiarism, grammatical errors, personal data or undisclosed rights restrictions. Archived README files and private handoff utilities remain historical evidence, not public instructions; do not execute historical assembly scripts against this tree.

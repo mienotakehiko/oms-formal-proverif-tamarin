@@ -1,0 +1,11 @@
+{
+  "platform": "Linux-6.18.15-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "logical_cpus": 2,
+  "tamarin_rts": [
+    "-N1",
+    "-M900m"
+  ],
+  "measurement": "GNU time -v per invocation; wall includes launch and prover startup",
+  "warning": "Not the original measurement environment; no equivalence of runtime values asserted"
+}

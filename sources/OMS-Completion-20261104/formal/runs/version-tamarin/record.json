@@ -1,0 +1,24 @@
+{
+  "label": "version-tamarin",
+  "started_utc": "2026-11-04T05:53:16.432459+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--version"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/user/workspace/OMS-Completion-20261104/formal/runs/version-tamarin/resources.txt",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--version"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/formal",
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 0.06511922999925446,
+  "process_group": 10936,
+  "status": "tool_info",
+  "results": []
+}

@@ -1,0 +1,201 @@
+theory P3_Policy_Disabled
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, pk/1, sign/2, snd/1, succ/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+/* looping facts with injective instances: Pub/2 */
+
+rule (modulo E) Init:
+   [ Fr( ~sk ) ]
+  --[ Init( ) ]->
+   [ Pub( ~sk, 'zero' ), !Verifier( pk(~sk) ), Out( pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Publish:
+   [ Pub( sk, v ), In( c ) ]
+  --[ Issued( pk(sk), v, succ(v), c ) ]->
+   [ Pub( sk, succ(v) ), Out( <v, succ(v), c, sign(<v, succ(v), c>, sk)> ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Install:
+   [ !Verifier( p ), In( <v, succ(v), c, s> ) ]
+  --[
+  Eq( verify(s, <v, succ(v), c>, p), true ), Installed( p, v, succ(v), c )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Install:
+     [ !Verifier( p ), In( <v, succ(v), c, s> ) ]
+    --[ Eq( z, true ), Installed( p, v, succ(v), c ) ]->
+     [ ]
+    variants (modulo AC)
+    1. c     = c.6
+       p     = p.6
+       s     = s.6
+       v     = v.6
+       z     = verify(s.6, <v.6, succ(v.6), c.6>, p.6)
+    
+    2. c     = x.6
+       p     = pk(x.7)
+       s     = sign(<x.8, succ(x.8), x.6>, x.7)
+       v     = x.8
+       z     = true
+  */
+
+restriction Eq:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Once:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma honest_two:
+  exists-trace
+  "∃ p #i #j.
+    ((Installed( p, 'zero', succ('zero'), 'content' ) @ #i) ∧
+     (Installed( p, succ('zero'), succ(succ('zero')), 'content' ) @ #j)) ∧
+    (#i < #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ p #i #j.
+  (Installed( p, 'zero', succ('zero'), 'content' ) @ #i) ∧
+  (Installed( p, succ('zero'), succ(succ('zero')), 'content' ) @ #j)
+ ∧
+  #i < #j"
+*/
+simplify
+solve( !Verifier( pk(x) ) ▶₀ #i )
+  case Init
+  solve( !Verifier( pk(~sk) ) ▶₀ #j )
+    case Init
+    solve( !KU( sign(<'zero', succ('zero'), 'content'>, ~sk) ) @ #vk.9 )
+      case Publish_case_2
+      solve( !KU( sign(<succ('zero'), succ(succ('zero')), 'content'>, ~sk)
+             ) @ #vk.11 )
+        case Publish_case_2
+        solve( Pub( ~sk, 'zero' ) ▶₀ #vr.1 )
+          case Init
+          solve( Pub( ~sk, succ('zero') ) ▶₀ #vr.5 )
+            case Publish
+            solve( !KU( succ('zero') ) @ #vk.9 )
+              case c_succ
+              solve( !KU( succ(succ('zero')) ) @ #vk.11 )
+                case c_succ
+                SOLVED // trace found
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma no_reinstall:
+  all-traces
+  "∀ p v w c u d #i #j.
+    ((Installed( p, v, w, c ) @ #i) ∧ (Installed( p, u, w, d ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p v w c u d #i #j.
+  (Installed( p, v, w, c ) @ #i) ∧ (Installed( p, u, w, d ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( !Verifier( pk(x) ) ▶₀ #i )
+    case Init
+    solve( !Verifier( pk(~sk) ) ▶₀ #j )
+      case Init
+      solve( !KU( sign(<v, succ(v), c>, ~sk) ) @ #vk.8 )
+        case Publish_case_2
+        solve( !KU( sign(<v, succ(v), d>, ~sk) ) @ #vk.11 )
+          case Publish_case_2
+          solve( Pub( ~sk, v ) ▶₀ #vr.1 )
+            case Init
+            solve( !KU( succ('zero') ) @ #vk.5 )
+              case c_succ
+              SOLVED // trace found
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma no_revisit:
+  all-traces
+  "∀ p v w c u d #i #j.
+    ((Installed( p, v, w, c ) @ #i) ∧ (Installed( p, u, v, d ) @ #j)) ⇒
+    (#j < #i)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p v w c u d #i #j.
+  (Installed( p, v, w, c ) @ #i) ∧ (Installed( p, u, v, d ) @ #j)
+ ∧
+  ¬(#j < #i)"
+*/
+simplify
+solve( !Verifier( pk(x) ) ▶₀ #i )
+  case Init
+  solve( !Verifier( pk(~sk) ) ▶₀ #j )
+    case Init
+    solve( !KU( sign(<succ(u), succ(succ(u)), c>, ~sk) ) @ #vk.8 )
+      case Publish_case_2
+      solve( !KU( sign(<u, succ(u), d>, ~sk) ) @ #vk.12 )
+        case Publish_case_2
+        solve( Pub( ~sk, succ(u) ) ▶₀ #vr.1 )
+          case Publish
+          solve( Pub( ~sk, u ) ▶₀ #vr.5 )
+            case Init
+            solve( !KU( succ(succ('zero')) ) @ #vk.9 )
+              case c_succ
+              solve( !KU( succ('zero') ) @ #vk.9 )
+                case c_succ
+                SOLVED // trace found
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end

@@ -1,0 +1,12 @@
+STAGE=bundle_parser; EXCEPTION=sigstore.models.InvalidBundle
+Traceback (most recent call last):
+  File "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py", line 75, in verify_child
+    Bundle.from_json(Path(info['bundle']).read_bytes())
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/sigstore/models.py", line 524, in from_json
+    return cls(inner)
+           ^^^^^^^^^^
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/sigstore/models.py", line 355, in __init__
+    self._verify()
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/sigstore/models.py", line 426, in _verify
+    raise InvalidBundle("expected exactly one log entry in bundle")
+sigstore.models.InvalidBundle: expected exactly one log entry in bundle

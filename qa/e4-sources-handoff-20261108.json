@@ -1,0 +1,284 @@
+{
+  "scope": "received saved-evidence audit, no prover or implementation experiment; no remote GitHub operation",
+  "pdfs": [
+    {
+      "file": "Spinger-2026-kevin-teacher-book-rev010.pdf",
+      "pages": 48,
+      "characters": 150218,
+      "blank_pages": [],
+      "page_size": [
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ],
+        [
+          612.0,
+          792.0
+        ]
+      ],
+      "detail_pages": [
+        1,
+        30,
+        35,
+        36,
+        45
+      ],
+      "font_names": [
+        "BASQTW+NotoSansCJKjp-Bold",
+        "BDBCNB+NotoSansCJKjp-Bold",
+        "BPZQQK+NotoSansCJKjp-Regular",
+        "CEFJUR+DejaVuSans-Bold",
+        "CYWZOF+DejaVuSans-Bold",
+        "ECSWBS+DejaVuSans-Bold",
+        "EGVDFH+DejaVuSans",
+        "EJRYHH+DejaVuSans",
+        "EVBEFI+DejaVuSans",
+        "FMMAVC+DejaVuSans",
+        "FVHASB+DejaVuSans",
+        "GACVBV+NewTXMI",
+        "GGGFFG+DejaVuSerif",
+        "GSXACY+NotoSansCJKjp-Regular",
+        "HCWDDO+DejaVuSans",
+        "IIKVKR+DejaVuSerif",
+        "JZWPSD+NewTXMI7",
+        "ODTHXZ+TeXGyreTermesX-Bold",
+        "ORXHFB+TeXGyreTermesX-Italic",
+        "PBAKFF+TeXGyreTermesX-Regular",
+        "PFQPHP+TeXGyreTermes-Regular",
+        "QNABCY+t1xbtt",
+        "RGDKHP+txsys",
+        "UYWULP+t1xtt",
+        "WNKDKQ+txmiaX",
+        "WOXHKQ+DejaVuSans-Bold",
+        "YBLMOJ+tcxtt",
+        "YCQRWY+Dingbats"
+      ],
+      "nonembedded_fonts": []
+    },
+    {
+      "file": "Mieno-Extended-Abstract-rev012.pdf",
+      "pages": 1,
+      "characters": 3345,
+      "blank_pages": [],
+      "page_size": [
+        [
+          612.0,
+          792.0
+        ]
+      ],
+      "detail_pages": [
+        1
+      ],
+      "font_names": [
+        "DZHXGO+TeXGyreTermesX-Regular",
+        "OZWCMY+t1xtt",
+        "VXOTEI+TeXGyreTermesX-Bold"
+      ],
+      "nonembedded_fonts": [],
+      "body_words_regex": 373
+    }
+  ],
+  "public_scan": {
+    "method": "offline filename, magic, PEM/JWT/provider-secret/auth-assignment, email, JSON base64 inspection and Python AST; no credential use or network",
+    "files_scanned": 5618,
+    "findings": [],
+    "manual_review": [],
+    "counts": {
+      "synthetic_email_occurrences": 19
+    },
+    "python_ast_errors": [],
+    "limitations": "Heuristic scan cannot prove absence of arbitrary encodings/secrets or confer redistribution rights. Paths/field names mentioning private keys in historical commands are not key bytes."
+  },
+  "helper_tests": 5,
+  "relocated_read_only_checks": "passed",
+  "rights": "owner review pending",
+  "final_author_information_and_AI_disclosure": "deferred per author request, not approved",
+  "B1_environment_history": "not included in manuscript or abstract",
+  "figures": "all byte-identical to previous version",
+  "previous_manuscript_and_received_evidence_preserved": true,
+  "visual": "contact sheets and changed pages checked; contact sheets not fine-text proofreading"
+}

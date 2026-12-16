@@ -1,0 +1,13 @@
+{
+  "media_type": "application/vnd.dev.sigstore.bundle.v0.3+json",
+  "tlog_entry_count": 1,
+  "entries": [
+    {
+      "log_index": "3687665728",
+      "integrated_time": "1793784328",
+      "has_inclusion_proof": true,
+      "has_inclusion_promise": true
+    }
+  ],
+  "note": "Structural observation only. Positive verification above is separate. No monitoring or compromise detection claim."
+}

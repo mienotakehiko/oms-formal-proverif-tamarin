@@ -1,0 +1,28 @@
+(* auto-generated: OMS P1, 5 files, mode=strict *)
+free c: channel.
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+fun h(bitstring): bitstring.
+free n1, n2, n3, n4, n5: bitstring.
+event Signed(bitstring, bitstring).
+event Load(bitstring, bitstring).
+event Accept.
+query n: bitstring, x: bitstring; event(Load(n, x)) ==> event(Signed(n, x)).
+query event(Accept).
+
+let Publisher(sk: skey) =
+  new w1: bitstring; new w2: bitstring; new w3: bitstring; new w4: bitstring; new w5: bitstring;
+  event Signed(n1, w1); event Signed(n2, w2); event Signed(n3, w3); event Signed(n4, w4); event Signed(n5, w5);
+  let manifest = ((n1, h(w1)), (n2, h(w2)), (n3, h(w3)), (n4, h(w4)), (n5, h(w5))) in
+  out(c, (sign(manifest, sk), w1, w2, w3, w4, w5)).
+
+let Verifier(pkP: pkey) =
+  in(c, (s: bitstring, c1: bitstring, c2: bitstring, c3: bitstring, c4: bitstring, c5: bitstring));
+  let ((m1: bitstring, d1: bitstring), (m2: bitstring, d2: bitstring), (m3: bitstring, d3: bitstring), (m4: bitstring, d4: bitstring), (m5: bitstring, d5: bitstring)) = checksign(s, pkP) in
+  if m1 = n1 && h(c1) = d1 && m2 = n2 && h(c2) = d2 && m3 = n3 && h(c3) = d3 && m4 = n4 && h(c4) = d4 && m5 = n5 && h(c5) = d5 then
+  event Load(n1, c1); event Load(n2, c2); event Load(n3, c3); event Load(n4, c4); event Load(n5, c5); event Accept.
+
+process new sk: skey; out(c, pk(sk)); ((!Publisher(sk)) | (!Verifier(pk(sk))))

@@ -1,0 +1,122 @@
+{
+  "start": {
+    "UTC": "2026-11-06T03:47:01.029813+00:00",
+    "JST": "2026-11-06T12:47:01.029813+09:00"
+  },
+  "model_sha256": "29699b9c2239a0d729b66694d488b0095adc50ce45ab981e1c90e8c2fd3adf37",
+  "expected_queries": [
+    "key_secret",
+    "signature_origin",
+    "hwm_key_origin",
+    "issued_unique",
+    "issued_nonzero",
+    "issued_outgoing_unique",
+    "issued_edge_order",
+    "authenticated_predecessor",
+    "installed_nonzero",
+    "no_reinstall",
+    "installed_predecessor",
+    "no_revisit",
+    "honest_three",
+    "issued_predecessor",
+    "prefix_predecessor",
+    "one_issued_per_time",
+    "one_installed_per_time"
+  ],
+  "timeout": false,
+  "exit": 0,
+  "elapsed_seconds": 1.8718282320041908,
+  "end": {
+    "UTC": "2026-11-06T03:47:02.901735+00:00",
+    "JST": "2026-11-06T12:47:02.901735+09:00"
+  },
+  "statuses": [
+    [
+      "key_secret",
+      "all-traces",
+      "verified (14 steps)"
+    ],
+    [
+      "signature_origin",
+      "all-traces",
+      "verified (11 steps)"
+    ],
+    [
+      "hwm_key_origin",
+      "all-traces",
+      "verified (7 steps)"
+    ],
+    [
+      "issued_unique",
+      "all-traces",
+      "verified (13 steps)"
+    ],
+    [
+      "issued_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "issued_outgoing_unique",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_edge_order",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "authenticated_predecessor",
+      "all-traces",
+      "verified (41 steps)"
+    ],
+    [
+      "installed_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "no_reinstall",
+      "all-traces",
+      "verified (15 steps)"
+    ],
+    [
+      "installed_predecessor",
+      "all-traces",
+      "verified (5 steps)"
+    ],
+    [
+      "no_revisit",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "honest_three",
+      "exists-trace",
+      "verified (15 steps)"
+    ],
+    [
+      "issued_predecessor",
+      "all-traces",
+      "verified (8 steps)"
+    ],
+    [
+      "prefix_predecessor",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "one_issued_per_time",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "one_installed_per_time",
+      "all-traces",
+      "verified (2 steps)"
+    ]
+  ],
+  "closed": true,
+  "proof_sha256": "1f3fe28a186a3300d773863662b93cfbf88a57ba48f1ae058241da420db70d52"
+}

@@ -1,0 +1,6 @@
+{
+  "archive_sha256": "201be06f469e47cff554df6ca93db8366fc2c69d70c61fcbd1370a1074b469c6",
+  "matches_retained_download_manifest": true,
+  "binary_matches_archive_member": true,
+  "note": "Version dirty marker is present in archive-distributed binary too; no claim of source-level pristine build audit."
+}

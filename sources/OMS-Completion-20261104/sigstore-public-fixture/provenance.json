@@ -1,0 +1,61 @@
+{
+  "python": "/home/user/workspace/audit-env/bin/python",
+  "versions": {
+    "model-signing": "1.1.1",
+    "sigstore": "4.0.0"
+  },
+  "identity": "[IDENTITY-WITHHELD]",
+  "issuer": "https://sigstore.verify.ibm.com/oauth2",
+  "expectations_source": "/home/user/workspace/oms-impl-audit/scripts/tests/test-verify-v1.1.0-sigstore.sh",
+  "expectations_lines": [
+    6,
+    7,
+    21,
+    22
+  ],
+  "bundle_source": "/home/user/workspace/oms-impl-audit/scripts/tests/v1.1.0-sigstore/model.sig",
+  "listed_files": [
+    "signme-1",
+    "signme-2"
+  ],
+  "unverified_payload_for_mutation_selection_only": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+      {
+        "name": "v1.1.0-sigstore",
+        "digest": {
+          "sha256": "61d4849d9d90076d6215f4d525f13d6574af8e3f67aef3e6f36fc40a14fdd226"
+        }
+      }
+    ],
+    "predicateType": "https://model_signing/signature/v1.0",
+    "predicate": {
+      "resources": [
+        {
+          "digest": "f6310066c7320497ea554260c32c43660bff648cb2a61194832cc086077085e1",
+          "name": "signme-1",
+          "algorithm": "sha256"
+        },
+        {
+          "digest": "32dcb1f8e1ae52d5963e56a6ba06ab58b424c15ed2a6b70d2feca1d089370028",
+          "name": "signme-2",
+          "algorithm": "sha256"
+        }
+      ],
+      "serialization": {
+        "allow_symlinks": false,
+        "method": "files",
+        "hash_type": "sha256",
+        "ignore_paths": [
+          ".gitignore",
+          ".gitattributes",
+          ".git",
+          ".github",
+          "ignore-me",
+          "model.sig"
+        ]
+      }
+    }
+  },
+  "limitations": "Historical public bundle verified now; no new signing, no OIDC experiment, no service availability or monitoring guarantee."
+}

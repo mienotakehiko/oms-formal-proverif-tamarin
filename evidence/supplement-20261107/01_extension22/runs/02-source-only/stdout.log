@@ -1,0 +1,20 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/author/oms-cold-check/repo-B/sources/OMS-Followup-20261104/p3/models/linked_sources.spthy
+
+  output:          /home/author/oms-extension-check/batch22/runs/02-source-only/proof.spthy
+  processing time: 0.18s
+  
+  signature_origin (all-traces): verified (11 steps)
+  issued_unique (all-traces): analysis incomplete (1 steps)
+  authenticated_predecessor (all-traces): analysis incomplete (1 steps)
+  hwm_origin (all-traces): analysis incomplete (1 steps)
+  born_unique (all-traces): analysis incomplete (1 steps)
+  unique_consumption (all-traces): analysis incomplete (1 steps)
+  no_reinstall (all-traces): analysis incomplete (1 steps)
+  no_revisit (all-traces): analysis incomplete (1 steps)
+  honest_three (exists-trace): analysis incomplete (1 steps)
+
+==============================================================================

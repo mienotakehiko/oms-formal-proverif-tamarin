@@ -1,0 +1,45 @@
+theory OMS_P2_CertificateIdentity
+begin
+/* New abstract certificate-policy comparison. This is not X.509 parsing,
+   expiry/revocation or a proof of Fulcio/OIDC. The CA certifies honest Alice
+   and any attacker-supplied key for Mallory, never Alice's identity to Mallory. */
+builtins: signing, hashing
+
+rule Setup:
+ [ Fr(~ca), Fr(~alice) ]
+ --[ Once('setup') ]->
+ [ !CA(~ca), !Root(pk(~ca)), !Alice(~alice),
+   Out(pk(~ca)), Out(pk(~alice)) ]
+
+rule Publish_Alice:
+ [ !CA(ca), !Alice(sk), Fr(~w) ]
+ --[ Signed('alice',h(~w)) ]->
+ [ Out(<~w,sign(h(~w),sk),pk(sk),sign(<'alice',pk(sk)>,ca)>) ]
+
+rule Issue_Mallory:
+ [ !CA(ca), In(k) ]
+ --[ Issued('mallory',k) ]->
+ [ Out(sign(<'mallory',k>,ca)) ]
+
+rule Verify_Pinned:
+ [ !Root(root), In(<w,s,k,cert>) ]
+ --[ Eq(verify(cert,<'alice',k>,root),true),
+     Eq(verify(s,h(w),k),true), AcceptPinned('alice',h(w)) ]-> [ ]
+
+rule Verify_ChainOnly:
+ [ !Root(root), In(<w,s,k,cert,id>) ]
+ --[ Eq(verify(cert,<id,k>,root),true),
+     Eq(verify(s,h(w),k),true), AcceptUnpinned('alice',h(w)) ]-> [ ]
+
+restriction Eq: "All x y #i. Eq(x,y)@i ==> x = y"
+restriction Once: "All x #i #j. Once(x)@i & Once(x)@j ==> #i = #j"
+
+lemma exec_pinned: exists-trace
+ "Ex d #i. AcceptPinned('alice',d)@i"
+lemma exec_unpinned: exists-trace
+ "Ex d #i. AcceptUnpinned('alice',d)@i"
+lemma pinned_identity:
+ "All d #i. AcceptPinned('alice',d)@i ==> Ex #j. Signed('alice',d)@j & #j < #i"
+lemma chain_only_identity:
+ "All d #i. AcceptUnpinned('alice',d)@i ==> Ex #j. Signed('alice',d)@j & #j < #i"
+end

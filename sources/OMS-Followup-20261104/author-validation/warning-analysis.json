@@ -1,0 +1,460 @@
+{
+  "started_utc": "2026-11-04T09:44:53.440947+00:00",
+  "network_used": false,
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.18.15-x86_64-with-glibc2.39",
+  "packages": {
+    "tuf": "6.0.0",
+    "securesystemslib": "1.6.0",
+    "sigstore": "4.0.0",
+    "model-signing": "1.1.1"
+  },
+  "warning_key_id": "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+  "roots": [
+    {
+      "path": "home/.local/share/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root_history/13.root.json",
+      "sha256": "39277f1fbd482f84d924b6cb77748f62ab0f031b3b5b9b29e681dae056c32250",
+      "version": 13,
+      "expires": "2026-01-22T13:05:59+00:00",
+      "root_threshold": 3,
+      "authorized_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "signature_keyids": [
+        "6f260089d5923daf20166ca657c543af618346ab971884a99962b01988bbe0c3",
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "valid_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "unsigned_keyids": [],
+      "threshold_met": true,
+      "per_key": [
+        {
+          "keyid": "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+          "result": "valid"
+        },
+        {
+          "keyid": "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+          "result": "valid"
+        },
+        {
+          "keyid": "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+          "result": "valid"
+        },
+        {
+          "keyid": "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+          "result": "valid"
+        },
+        {
+          "keyid": "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632",
+          "result": "valid"
+        }
+      ],
+      "warning_key_present": true,
+      "warning_key_scheme": "ecdsa-sha2-nistp256",
+      "captured_messages": ""
+    },
+    {
+      "path": "home/.local/share/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root_history/14.root.json",
+      "sha256": "c8c41ec13f06ccabf5b48541ee2550098b4c7b5349e1d180390c29a7d5c2642c",
+      "version": 14,
+      "expires": "2026-06-22T13:27:01+00:00",
+      "root_threshold": 3,
+      "authorized_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "signature_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "valid_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "unsigned_keyids": [
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06"
+      ],
+      "threshold_met": true,
+      "per_key": [
+        {
+          "keyid": "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+          "result": "valid"
+        },
+        {
+          "keyid": "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+          "result": "invalid",
+          "exception_chain": [
+            "UnverifiedSignatureError",
+            "UnverifiedSignatureError",
+            "InvalidSignature"
+          ]
+        },
+        {
+          "keyid": "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+          "result": "valid"
+        },
+        {
+          "keyid": "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+          "result": "valid"
+        },
+        {
+          "keyid": "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632",
+          "result": "valid"
+        }
+      ],
+      "warning_key_present": true,
+      "warning_key_scheme": "ecdsa-sha2-nistp256",
+      "captured_messages": "tuf.api._payload INFO Key 22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06 failed to verify root\n"
+    },
+    {
+      "path": "home/.local/share/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root_history/15.root.json",
+      "sha256": "73747011d0857ada15479a16c4cae0f3ed03aac698b523b97e1de314ac9d9ca8",
+      "version": 15,
+      "expires": "2026-11-20T13:58:18+00:00",
+      "root_threshold": 3,
+      "authorized_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "signature_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "valid_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "unsigned_keyids": [],
+      "threshold_met": true,
+      "per_key": [
+        {
+          "keyid": "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+          "result": "valid"
+        },
+        {
+          "keyid": "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+          "result": "valid"
+        },
+        {
+          "keyid": "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+          "result": "valid"
+        },
+        {
+          "keyid": "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+          "result": "valid"
+        },
+        {
+          "keyid": "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632",
+          "result": "valid"
+        }
+      ],
+      "warning_key_present": true,
+      "warning_key_scheme": "ecdsa-sha2-nistp256",
+      "captured_messages": ""
+    },
+    {
+      "path": "home/.local/share/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root_history/16.root.json",
+      "sha256": "27aea7e372aa7864065174f0661784fcf8b0e28b1dbfebeada31a0f1fb19167f",
+      "version": 16,
+      "expires": "2027-04-22T19:27:31+00:00",
+      "root_threshold": 3,
+      "authorized_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "signature_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "valid_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "unsigned_keyids": [],
+      "threshold_met": true,
+      "per_key": [
+        {
+          "keyid": "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+          "result": "valid"
+        },
+        {
+          "keyid": "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+          "result": "valid"
+        },
+        {
+          "keyid": "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+          "result": "valid"
+        },
+        {
+          "keyid": "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+          "result": "valid"
+        },
+        {
+          "keyid": "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632",
+          "result": "valid"
+        }
+      ],
+      "warning_key_present": true,
+      "warning_key_scheme": "ecdsa-sha2-nistp256",
+      "captured_messages": ""
+    }
+  ],
+  "rotation": [
+    {
+      "from": 13,
+      "to": 14,
+      "old_threshold": 3,
+      "old_valid_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "old_threshold_met": true,
+      "new_self_threshold_met": true,
+      "trusted_metadata_set_update_accepted": true,
+      "error": null,
+      "authorized_keyids_added": [],
+      "authorized_keyids_removed": [],
+      "messages": "tuf.api._payload INFO Key 22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06 failed to verify root\ntuf.api._payload INFO Key 22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06 failed to verify root\ntuf.api._payload INFO Key 22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06 failed to verify root\n"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "old_threshold": 3,
+      "old_valid_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "old_threshold_met": true,
+      "new_self_threshold_met": true,
+      "trusted_metadata_set_update_accepted": true,
+      "error": null,
+      "authorized_keyids_added": [],
+      "authorized_keyids_removed": [],
+      "messages": "tuf.api._payload INFO Key 22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06 failed to verify root\n"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "old_threshold": 3,
+      "old_valid_keyids": [
+        "e71a54d543835ba86adad9460379c7641fb8726d164ea766801a1c522aba7ea2",
+        "22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06",
+        "61643838125b440b40db6942f5cb5a31c0dc04368316eb2aaa58b95904a58222",
+        "a687e5bf4fab82b0ee58d46e05c9535145a2c9afb458f43d42b45ca0fdce2a70",
+        "183e64f37670dc13ca0d28995a3053f3740954ddce44321a41e46534cf44e632"
+      ],
+      "old_threshold_met": true,
+      "new_self_threshold_met": true,
+      "trusted_metadata_set_update_accepted": true,
+      "error": null,
+      "authorized_keyids_added": [],
+      "authorized_keyids_removed": [],
+      "messages": ""
+    }
+  ],
+  "current_root_initialization": {
+    "root_sha256": "27aea7e372aa7864065174f0661784fcf8b0e28b1dbfebeada31a0f1fb19167f",
+    "messages": "",
+    "matching_warning_count": 0
+  },
+  "bootstrap_replay": {
+    "embedded_root_sha256": "39277f1fbd482f84d924b6cb77748f62ab0f031b3b5b9b29e681dae056c32250",
+    "embedded_version": 13,
+    "final_version": 16,
+    "messages": "tuf.api._payload INFO Key 22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06 failed to verify root\ntuf.api._payload INFO Key 22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06 failed to verify root\n",
+    "matching_warning_count": 2,
+    "accepted": true
+  },
+  "index_fields": {
+    "entry_log_index": "3687665728",
+    "proof_log_index": "3565761466",
+    "tree_size": "3565761499",
+    "entry_index_bound_by_SET": "sigstore/models.py:170-192",
+    "proof_index_used_by_merkle": "sigstore/_internal/merkle.py:94-125",
+    "response_source_mapping": "sigstore/models.py:115-165",
+    "scope": "API response capture absent; source mapping proves field origin, not service-wide global/shard semantics"
+  },
+  "source_files": {
+    "tuf/api/_payload.py": {
+      "sha256": "a7cbf883c64b8aed92412902f43c0114fb6a6d5746f125d8307c0882d4daf907",
+      "ranges": [
+        [
+          301,
+          307
+        ],
+        [
+          407,
+          427
+        ],
+        [
+          451,
+          458
+        ]
+      ]
+    },
+    "tuf/ngclient/_internal/trusted_metadata_set.py": {
+      "sha256": "2acc53ed7c16ea3e4b1551c27caf738d63a141e72701e13995249df21f563418",
+      "ranges": [
+        [
+          187,
+          201
+        ],
+        [
+          442,
+          454
+        ],
+        [
+          468,
+          481
+        ]
+      ]
+    },
+    "tuf/ngclient/updater.py": {
+      "sha256": "9e8a1f7dc0df08cb3670c0e3135f8a23eb3eda01c679a44dbde351880059bd53",
+      "ranges": [
+        [
+          134,
+          143
+        ],
+        [
+          369,
+          413
+        ]
+      ]
+    },
+    "securesystemslib/signer/_key.py": {
+      "sha256": "dedeca5e78f369bf91f3ec9a115501003407aa5efa842e6dd48fb799030a6c59",
+      "ranges": [
+        [
+          541,
+          568
+        ]
+      ]
+    },
+    "sigstore/_internal/tuf.py": {
+      "sha256": "c0d25fa1573e3cfc6f62657ad32952e66e860a2ab972f0a02e7a0905136ad3f2",
+      "ranges": [
+        [
+          103,
+          124
+        ]
+      ]
+    },
+    "sigstore/models.py": {
+      "sha256": "1f8515a79ff439057ab945c9a553f7bd5f507b55551dbcf6eb01d2611526569c",
+      "ranges": [
+        [
+          139,
+          164
+        ],
+        [
+          185,
+          192
+        ],
+        [
+          216,
+          239
+        ],
+        [
+          904,
+          913
+        ],
+        [
+          928,
+          945
+        ]
+      ]
+    },
+    "sigstore/_internal/merkle.py": {
+      "sha256": "8ac93c9330f3308b9364e97a1c1e89a2e73a678ca30ffd318a4d1744ca923b79",
+      "ranges": [
+        [
+          94,
+          125
+        ]
+      ]
+    },
+    "sigstore_models/rekor/v1/__init__.py": {
+      "sha256": "40e269c0c36d6e9d83b3d1c441f40712c9b6f595313c33d5a9b080760bdcb371",
+      "ranges": [
+        [
+          19,
+          32
+        ],
+        [
+          39,
+          50
+        ]
+      ]
+    }
+  },
+  "ended_utc": "2026-11-04T09:44:53.476477+00:00",
+  "existing_trust_material_unchanged": true,
+  "execution": {
+    "command": [
+      "/home/user/workspace/audit-env/bin/python",
+      "-B",
+      "/home/user/workspace/OMS-Followup-20261104/author-validation/warning-analysis.py"
+    ],
+    "rc": 0,
+    "stdout": "Root signature and rotation results are recorded in warning-analysis.json.",
+    "stderr": "",
+    "prior_failed_attempt": {
+      "rc": 1,
+      "error": "TypeError: TrustedMetadataSet.__init__() missing 1 required positional argument: 'envelope_type'",
+      "remedy": "Passed EnvelopeType.METADATA after reading installed constructor."
+    }
+  },
+  "safe_minimum_files": [
+    "warning-analysis.md",
+    "warning-analysis.json",
+    "warning-analysis.logs.txt",
+    "warning-analysis.source.txt",
+    "warning-analysis.py"
+  ]
+}

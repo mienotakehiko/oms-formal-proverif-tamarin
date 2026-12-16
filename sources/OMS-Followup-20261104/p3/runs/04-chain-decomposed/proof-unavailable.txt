@@ -1,0 +1,1 @@
+No completed proof emitted; timeout/error is not safety. No proof reconstructed.

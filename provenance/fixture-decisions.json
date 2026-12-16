@@ -1,0 +1,97 @@
+[
+  {
+    "source": "OMS-Reproduction-20261104/private-cli-work/pub.pem",
+    "sha256": "83583cfecbeaeb9d2c8406f5530c8f97022c52d180c01767eca63a3a75000cd4",
+    "type": "public-key",
+    "decision": "include synthetic public test material; not signing material",
+    "inspect_exit": 0,
+    "inspection": "Public-Key: (256 bit)\npub:\n    04:ba:25:df:d4:6a:cf:d0:42:ac:ff:f2:5f:54:16:\n    ae:d7:06:27:c8:fc:1f:32:9f:b2:6b:fe:be:57:5a:\n    7e:c1:d7:95:b9:84:75:7b:e4:9f:4d:b9:6f:65:6c:\n    05:b9:dc:af:43:df:93:95:a5:b4:5a:d6:61:e1:5f:\n    d4:96:d5:a4:61\nASN1 OID: prime256v1\nNIST CURVE: P-256\n",
+    "synthetic_identity_only": true
+  },
+  {
+    "source": "OMS-Reproduction-20261104/private-cli-work/p2.pem",
+    "sha256": "41ed920fe7f47890f2fee987e8fef3e8663cf620742f244f5d9031604f584ae6",
+    "type": "public-key",
+    "decision": "include synthetic public test material; not signing material",
+    "inspect_exit": 0,
+    "inspection": "Public-Key: (256 bit)\npub:\n    04:9d:c4:69:36:59:fc:f1:16:6e:e7:c2:4e:cb:12:\n    f1:14:83:75:74:8e:e0:8d:37:c6:0e:4d:ad:4c:2f:\n    2f:e2:d9:7a:21:c8:33:2c:de:ad:42:e9:51:39:d5:\n    d0:02:3d:7e:62:53:f7:d7:07:08:fa:97:5e:40:4f:\n    65:2b:f0:af:b8\nASN1 OID: prime256v1\nNIST CURVE: P-256\n",
+    "synthetic_identity_only": true
+  },
+  {
+    "source": "OMS-Reproduction-20261104/private-cli-work/ca.crt",
+    "sha256": "f032b0324da6ef201d63825fe5d3fe869d5fafe6410cc4a727c5e13fb7325d18",
+    "type": "certificate",
+    "decision": "include synthetic public test material; not signing material",
+    "inspect_exit": 0,
+    "inspection": "subject=CN = OrgRootCA\nissuer=CN = OrgRootCA\nnotBefore=Nov  4 03:26:51 2026 GMT\nnotAfter=Dec  4 03:26:51 2026 GMT\nNo extensions in certificate\n",
+    "synthetic_identity_only": true
+  },
+  {
+    "source": "OMS-Reproduction-20261104/private-cli-work/alice.crt",
+    "sha256": "1ee2a815d097bbe4b519973121d77e5cd55aac2225e56c5ca036f72cdf717bf9",
+    "type": "certificate",
+    "decision": "include synthetic public test material; not signing material",
+    "inspect_exit": 0,
+    "inspection": "subject=CN = alice@example.org\nissuer=CN = OrgRootCA\nnotBefore=Nov  4 03:26:51 2026 GMT\nnotAfter=Nov 14 03:26:51 2026 GMT\nX509v3 Subject Alternative Name: \n    URI:spiffe://org.example/alice\n",
+    "synthetic_identity_only": true
+  },
+  {
+    "source": "OMS-Reproduction-20261104/private-cli-work/mallory.crt",
+    "sha256": "157a11016a03489b0726adb9895893d61e11f3f9721267c7b5c9316f7de68a4e",
+    "type": "certificate",
+    "decision": "include synthetic public test material; not signing material",
+    "inspect_exit": 0,
+    "inspection": "subject=CN = mallory@example.org\nissuer=CN = OrgRootCA\nnotBefore=Nov  4 03:26:51 2026 GMT\nnotAfter=Nov 14 03:26:51 2026 GMT\nX509v3 Subject Alternative Name: \n    URI:spiffe://org.example/mallory\n",
+    "synthetic_identity_only": true
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-001/public.pem",
+    "sha256": "39a3f1f8ff8d1c3a208ec404e5a54fbed8ba895c59046e22265b93ab51155f8f",
+    "type": "public-key",
+    "inspect_exit": 0,
+    "decision": "included",
+    "inspection": ""
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-002/public.pem",
+    "sha256": "f96b115a5b2539c877d02bb97ff24931df19696944375f108b0e323c23b6d94f",
+    "type": "public-key",
+    "inspect_exit": 0,
+    "decision": "included",
+    "inspection": ""
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-003/public.pem",
+    "sha256": "acf587d2de0b1b87d32eefa76114eb723a6bc290c1f42696f889f29279fa4858",
+    "type": "public-key",
+    "inspect_exit": 0,
+    "decision": "included",
+    "inspection": ""
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-004/public.pem",
+    "sha256": "9629828a349c87ae10deb5a31dc67a6e125cbc046f6cb4e26b57a151cdd501dc",
+    "type": "public-key",
+    "inspect_exit": 0,
+    "decision": "included",
+    "inspection": ""
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-005/public.pem",
+    "sha256": "c4cab905061e17357a82407b1cd82ef490f96204e85a0abc4ef461cb4dc1b693",
+    "type": "public-key",
+    "inspect_exit": 0,
+    "decision": "included",
+    "inspection": ""
+  },
+  {
+    "source": "OMS-Followup-20261104/author-validation/extracted/** and controls/*.sig",
+    "type": "author OIDC certificate/bundle/policy",
+    "decision": "withheld in full; private email-bearing authentication evidence; permission not established"
+  },
+  {
+    "source": "OMS-Completion-20261104/sigstore-public-fixture/data and cases",
+    "type": "upstream email-bearing public bundle",
+    "decision": "withheld conservatively; upstream public origin is not blanket permission for this distribution"
+  }
+]

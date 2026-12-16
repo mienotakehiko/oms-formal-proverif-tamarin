@@ -1,0 +1,23 @@
+	Command being timed: "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover /home/author/oms-cold-check/repo-B/sources/OMS-P3-FullPrefix-20261106/proof/models/succ-closed17.spthy --prove --with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude --heuristic=s --bound=18 --output=/home/author/oms-extension-check/batch22/runs/10-succ-clean/proof.spthy --output-json=/home/author/oms-extension-check/batch22/runs/10-succ-clean/traces.json +RTS -N1 -M650m -RTS"
+	User time (seconds): 1.04
+	System time (seconds): 0.03
+	Percent of CPU this job got: 88%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.21
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 81460
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 15990
+	Voluntary context switches: 264
+	Involuntary context switches: 10
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

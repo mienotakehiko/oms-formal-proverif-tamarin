@@ -1,0 +1,19 @@
+theory TOCTOU_Reopen
+begin
+/* A path is a mutable abstract cell; no real filesystem or signing stack. */
+rule Start:
+ [ Fr(~s), In(good) ] --[ Checked(~s,'path',good) ]->
+ [ Pending(~s,good), Cell(~s,good) ]
+rule Replace:
+ [ Cell(s,x), In(y) ] --[ Replaced(s,x,y) ]-> [ Cell(s,y) ]
+rule Reopen:
+ [ Pending(s,checked), Cell(s,now) ]
+ --[ Consumed(s,'path',now) ]-> []
+lemma honest_reachable: exists-trace
+ "Ex s x #i #j. Checked(s,'path',x)@i & Consumed(s,'path',x)@j & #i<#j"
+lemma checked_equals_consumed:
+ "All s x #i. Consumed(s,'path',x)@i ==> Ex #j. Checked(s,'path',x)@j & #j<#i"
+lemma substitution_reachable: exists-trace
+ "Ex s x y #i #j #k. Checked(s,'path',x)@i & Replaced(s,x,y)@j &
+ Consumed(s,'path',y)@k & not(x=y) & #i<#j & #j<#k"
+end

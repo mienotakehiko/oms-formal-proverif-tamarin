@@ -1,0 +1,39 @@
+{
+  "label": "extension-p2-certificate",
+  "started_utc": "2026-11-04T03:44:18.915588+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove",
+    "/home/user/workspace/OMS-Reproduction-20261104/extensions/oms_p2_certificate_identity.spthy",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 0.7187904860002163,
+  "results": [
+    {
+      "query": "exec_pinned",
+      "quantifier": "exists-trace",
+      "verdict": "verified (7 steps)"
+    },
+    {
+      "query": "exec_unpinned",
+      "quantifier": "exists-trace",
+      "verdict": "verified (7 steps)"
+    },
+    {
+      "query": "pinned_identity",
+      "quantifier": "all-traces",
+      "verdict": "verified (7 steps)"
+    },
+    {
+      "query": "chain_only_identity",
+      "quantifier": "all-traces",
+      "verdict": "falsified - found trace (7 steps)"
+    }
+  ]
+}

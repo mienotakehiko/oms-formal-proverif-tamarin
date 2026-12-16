@@ -1,0 +1,29 @@
+{
+  "name": "S3-wrong-issuer",
+  "command": [
+    "/home/user/workspace/audit-env/bin/python",
+    "-m",
+    "model_signing",
+    "verify",
+    "sigstore",
+    "/home/user/workspace/OMS-Followup-20261104/author-validation/extracted/author-sigstore-run/model",
+    "--signature",
+    "/home/user/workspace/OMS-Followup-20261104/author-validation/extracted/author-sigstore-run/model.sig",
+    "--identity",
+    "[PUBLIC-IDENTITY-REDACTED]",
+    "--identity_provider",
+    "https://invalid.example"
+  ],
+  "started": {
+    "utc": "2026-11-04T09:40:20.973738+00:00",
+    "jst": "2026-11-04T18:40:20.973738+09:00"
+  },
+  "ended": {
+    "utc": "2026-11-04T09:40:21.656269+00:00",
+    "jst": "2026-11-04T18:40:21.656269+09:00"
+  },
+  "wall_s": 0.683,
+  "rc": 1,
+  "timeout": false,
+  "withheld_streams": []
+}

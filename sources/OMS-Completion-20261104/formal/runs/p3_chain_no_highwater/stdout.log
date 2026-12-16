@@ -1,0 +1,14 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/user/workspace/OMS-Completion-20261104/formal/models/p3_chain_no_highwater.spthy
+
+  output:          /home/user/workspace/OMS-Completion-20261104/formal/runs/p3_chain_no_highwater/proof.spthy
+  processing time: 1.08s
+  
+  honest_two (exists-trace): verified (10 steps)
+  authenticated_predecessor (all-traces): verified (11 steps)
+  no_revisit (all-traces): falsified - found trace (10 steps)
+
+==============================================================================

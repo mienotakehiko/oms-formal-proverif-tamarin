@@ -1,0 +1,767 @@
+[
+  {
+    "label": "01-succ-full",
+    "start": {
+      "UTC": "2026-11-06T03:40:56.017724+00:00",
+      "JST": "2026-11-06T12:40:56.017724+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T03:41:41.058037+00:00",
+      "JST": "2026-11-06T12:41:41.058037+09:00"
+    },
+    "elapsed_seconds": 45.03962597800273,
+    "returncode": -15,
+    "timeout": true,
+    "model": "models/succ-full.spthy",
+    "sha256": "e5fa3d2a2a2ce9dc673376a2e722abdead2d307c847044105f038abf6624fa54",
+    "queries": "ALL",
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [],
+    "proof_exists": false
+  },
+  {
+    "label": "02-linked-issuer",
+    "start": {
+      "UTC": "2026-11-06T03:41:41.119846+00:00",
+      "JST": "2026-11-06T12:41:41.119846+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T03:41:41.535672+00:00",
+      "JST": "2026-11-06T12:41:41.535672+09:00"
+    },
+    "elapsed_seconds": 0.41544185599923367,
+    "returncode": 0,
+    "timeout": false,
+    "model": "models/linked-issuer.spthy",
+    "sha256": "350078fbf453e48663e8a947639b72e951a7b13ba5ffd71ae5adda1a14048d50",
+    "queries": "ALL",
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [
+      [
+        "issued_unique",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "issued_outgoing_unique",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "issued_edge_order",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "issued_predecessor",
+        "all-traces",
+        "verified (8 steps)"
+      ]
+    ],
+    "proof_exists": true,
+    "proof_sha256": "36c78ae8b50851b14981f3c1275649ba97284fc5890ed1b75e5b29dddb08c031"
+  },
+  {
+    "label": "03-linked-full",
+    "start": {
+      "UTC": "2026-11-06T03:41:46.769920+00:00",
+      "JST": "2026-11-06T12:41:46.769920+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T03:42:31.804203+00:00",
+      "JST": "2026-11-06T12:42:31.804203+09:00"
+    },
+    "elapsed_seconds": 45.03387849099818,
+    "returncode": -15,
+    "timeout": true,
+    "model": "models/linked-full.spthy",
+    "sha256": "f2da7d9689171908bf98e2eb84e8ea206cd952dee028b62b2ce4983a1da8f25f",
+    "queries": "ALL",
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [],
+    "proof_exists": false
+  },
+  {
+    "label": "04-succ-issuer",
+    "start": {
+      "UTC": "2026-11-06T03:42:31.843286+00:00",
+      "JST": "2026-11-06T12:42:31.843286+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T03:42:32.208865+00:00",
+      "JST": "2026-11-06T12:42:32.208865+09:00"
+    },
+    "elapsed_seconds": 0.36503335700399475,
+    "returncode": 0,
+    "timeout": false,
+    "model": "models/succ-issuer.spthy",
+    "sha256": "af9483917b1dd554c52e6b8ef58f45ff818f1bab4569b1631b9e84bcd72b8beb",
+    "queries": "ALL",
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [
+      [
+        "issued_unique",
+        "all-traces",
+        "verified (13 steps)"
+      ],
+      [
+        "issued_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "issued_outgoing_unique",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_edge_order",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_predecessor",
+        "all-traces",
+        "verified (8 steps)"
+      ]
+    ],
+    "proof_exists": true,
+    "proof_sha256": "f1e2bbbe7e9f42b79320113157c74f5eec309d231320998692a72c334e683a45"
+  },
+  {
+    "label": "05-linked-fo",
+    "start": {
+      "UTC": "2026-11-06T03:42:54.885098+00:00",
+      "JST": "2026-11-06T12:42:54.885098+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T03:42:58.721697+00:00",
+      "JST": "2026-11-06T12:42:58.721697+09:00"
+    },
+    "elapsed_seconds": 3.8358963209975627,
+    "returncode": 0,
+    "timeout": false,
+    "model": "models/linked-full.spthy",
+    "sha256": "f2da7d9689171908bf98e2eb84e8ea206cd952dee028b62b2ce4983a1da8f25f",
+    "queries": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time"
+    ],
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [
+      [
+        "key_secret",
+        "all-traces",
+        "verified (14 steps)"
+      ],
+      [
+        "signature_origin",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "hwm_key_origin",
+        "all-traces",
+        "verified (7 steps)"
+      ],
+      [
+        "issued_unique",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "issued_outgoing_unique",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "issued_edge_order",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "authenticated_predecessor",
+        "all-traces",
+        "verified (41 steps)"
+      ],
+      [
+        "installed_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "no_reinstall",
+        "all-traces",
+        "verified (15 steps)"
+      ],
+      [
+        "installed_predecessor",
+        "all-traces",
+        "verified (5 steps)"
+      ],
+      [
+        "no_revisit",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "honest_three",
+        "exists-trace",
+        "verified (15 steps)"
+      ],
+      [
+        "issued_predecessor",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "prefix_predecessor",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_issued_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_installed_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "prefix_all_earlier",
+        "all-traces",
+        "analysis incomplete (1 steps)"
+      ],
+      [
+        "prefix_order_exact",
+        "all-traces",
+        "analysis incomplete (1 steps)"
+      ]
+    ],
+    "proof_exists": true,
+    "proof_sha256": "61d3715aef0ec00c6733eeadb0d1378330654aa1cabd8f06057116dcc25849d7"
+  },
+  {
+    "label": "06-succ-fo",
+    "start": {
+      "UTC": "2026-11-06T03:42:58.764745+00:00",
+      "JST": "2026-11-06T12:42:58.764745+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T03:43:00.688317+00:00",
+      "JST": "2026-11-06T12:43:00.688317+09:00"
+    },
+    "elapsed_seconds": 1.9231367430038517,
+    "returncode": 0,
+    "timeout": false,
+    "model": "models/succ-full.spthy",
+    "sha256": "e5fa3d2a2a2ce9dc673376a2e722abdead2d307c847044105f038abf6624fa54",
+    "queries": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time"
+    ],
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [
+      [
+        "key_secret",
+        "all-traces",
+        "verified (14 steps)"
+      ],
+      [
+        "signature_origin",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "hwm_key_origin",
+        "all-traces",
+        "verified (7 steps)"
+      ],
+      [
+        "issued_unique",
+        "all-traces",
+        "verified (13 steps)"
+      ],
+      [
+        "issued_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "issued_outgoing_unique",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_edge_order",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "authenticated_predecessor",
+        "all-traces",
+        "verified (41 steps)"
+      ],
+      [
+        "installed_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "no_reinstall",
+        "all-traces",
+        "verified (15 steps)"
+      ],
+      [
+        "installed_predecessor",
+        "all-traces",
+        "verified (5 steps)"
+      ],
+      [
+        "no_revisit",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "honest_three",
+        "exists-trace",
+        "verified (15 steps)"
+      ],
+      [
+        "issued_predecessor",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "prefix_predecessor",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_issued_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_installed_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "prefix_all_earlier",
+        "all-traces",
+        "analysis incomplete (1 steps)"
+      ],
+      [
+        "prefix_order_exact",
+        "all-traces",
+        "analysis incomplete (1 steps)"
+      ]
+    ],
+    "proof_exists": true,
+    "proof_sha256": "e33f539ae28543ec897fa06a0ab03f7418c2a542bd09d06132936e3f2a8b4ba1"
+  },
+  {
+    "label": "07-succ-induction-I",
+    "start": {
+      "UTC": "2026-11-06T03:43:12.858394+00:00",
+      "JST": "2026-11-06T12:43:12.858394+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T03:43:57.890724+00:00",
+      "JST": "2026-11-06T12:43:57.890724+09:00"
+    },
+    "elapsed_seconds": 45.03197051300231,
+    "returncode": -15,
+    "timeout": true,
+    "model": "models/succ-full.spthy",
+    "sha256": "e5fa3d2a2a2ce9dc673376a2e722abdead2d307c847044105f038abf6624fa54",
+    "queries": "ALL",
+    "heuristic": "I",
+    "bound": 12,
+    "statuses": [],
+    "proof_exists": false
+  },
+  {
+    "label": "08-linked-induction-I",
+    "start": {
+      "UTC": "2026-11-06T03:43:57.929096+00:00",
+      "JST": "2026-11-06T12:43:57.929096+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T03:44:31.916135+00:00",
+      "JST": "2026-11-06T12:44:31.916135+09:00"
+    },
+    "elapsed_seconds": 33.98644964599953,
+    "returncode": 0,
+    "timeout": false,
+    "model": "models/linked-full.spthy",
+    "sha256": "f2da7d9689171908bf98e2eb84e8ea206cd952dee028b62b2ce4983a1da8f25f",
+    "queries": "ALL",
+    "heuristic": "I",
+    "bound": 12,
+    "statuses": [
+      [
+        "key_secret",
+        "all-traces",
+        "verified (7 steps)"
+      ],
+      [
+        "signature_origin",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "hwm_key_origin",
+        "all-traces",
+        "verified (7 steps)"
+      ],
+      [
+        "issued_unique",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "issued_outgoing_unique",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "issued_edge_order",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "authenticated_predecessor",
+        "all-traces",
+        "verified (77 steps)"
+      ],
+      [
+        "installed_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "no_reinstall",
+        "all-traces",
+        "verified (15 steps)"
+      ],
+      [
+        "installed_predecessor",
+        "all-traces",
+        "verified (5 steps)"
+      ],
+      [
+        "no_revisit",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "honest_three",
+        "exists-trace",
+        "analysis incomplete (29 steps)"
+      ],
+      [
+        "issued_predecessor",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "prefix_predecessor",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_issued_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_installed_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "prefix_all_earlier",
+        "all-traces",
+        "analysis incomplete (112 steps)"
+      ],
+      [
+        "prefix_order_exact",
+        "all-traces",
+        "analysis incomplete (203 steps)"
+      ]
+    ],
+    "proof_exists": true,
+    "proof_sha256": "f62d58cc7bde8c914ea95d42ffaef5c4970320cf46ee917c98b97d69862d5780"
+  },
+  {
+    "label": "09-linked-clean",
+    "start": {
+      "UTC": "2026-11-06T03:45:03.338084+00:00",
+      "JST": "2026-11-06T12:45:03.338084+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T03:45:07.274412+00:00",
+      "JST": "2026-11-06T12:45:07.274412+09:00"
+    },
+    "elapsed_seconds": 3.9357108309995965,
+    "returncode": 0,
+    "timeout": false,
+    "model": "models/linked-closed17.spthy",
+    "sha256": "67dd25a674b55727a77802442e50fce8b87513e3a79b4437d905b843df525953",
+    "queries": "ALL",
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [
+      [
+        "key_secret",
+        "all-traces",
+        "verified (14 steps)"
+      ],
+      [
+        "signature_origin",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "hwm_key_origin",
+        "all-traces",
+        "verified (7 steps)"
+      ],
+      [
+        "issued_unique",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "issued_outgoing_unique",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "issued_edge_order",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "authenticated_predecessor",
+        "all-traces",
+        "verified (41 steps)"
+      ],
+      [
+        "installed_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "no_reinstall",
+        "all-traces",
+        "verified (15 steps)"
+      ],
+      [
+        "installed_predecessor",
+        "all-traces",
+        "verified (5 steps)"
+      ],
+      [
+        "no_revisit",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "honest_three",
+        "exists-trace",
+        "verified (15 steps)"
+      ],
+      [
+        "issued_predecessor",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "prefix_predecessor",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_issued_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_installed_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ]
+    ],
+    "proof_exists": true,
+    "proof_sha256": "50a18e319b7d41e27cf2ae9073f1072099c89aa55fb302e72c02fd9e4c7fbcfd"
+  },
+  {
+    "label": "10-succ-clean",
+    "start": {
+      "UTC": "2026-11-06T03:45:07.327465+00:00",
+      "JST": "2026-11-06T12:45:07.327465+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T03:45:09.350007+00:00",
+      "JST": "2026-11-06T12:45:09.350007+09:00"
+    },
+    "elapsed_seconds": 2.021549851997406,
+    "returncode": 0,
+    "timeout": false,
+    "model": "models/succ-closed17.spthy",
+    "sha256": "29699b9c2239a0d729b66694d488b0095adc50ce45ab981e1c90e8c2fd3adf37",
+    "queries": "ALL",
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [
+      [
+        "key_secret",
+        "all-traces",
+        "verified (14 steps)"
+      ],
+      [
+        "signature_origin",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "hwm_key_origin",
+        "all-traces",
+        "verified (7 steps)"
+      ],
+      [
+        "issued_unique",
+        "all-traces",
+        "verified (13 steps)"
+      ],
+      [
+        "issued_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "issued_outgoing_unique",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_edge_order",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "authenticated_predecessor",
+        "all-traces",
+        "verified (41 steps)"
+      ],
+      [
+        "installed_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "no_reinstall",
+        "all-traces",
+        "verified (15 steps)"
+      ],
+      [
+        "installed_predecessor",
+        "all-traces",
+        "verified (5 steps)"
+      ],
+      [
+        "no_revisit",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "honest_three",
+        "exists-trace",
+        "verified (15 steps)"
+      ],
+      [
+        "issued_predecessor",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "prefix_predecessor",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_issued_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_installed_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ]
+    ],
+    "proof_exists": true,
+    "proof_sha256": "1f3fe28a186a3300d773863662b93cfbf88a57ba48f1ae058241da420db70d52"
+  }
+]

@@ -1,0 +1,102 @@
+theory TOCTOU_Snapshot
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+/* looping facts with injective instances: Cell/2 */
+
+rule (modulo E) Start:
+   [ Fr( ~s ), In( good ) ]
+  --[ Checked( ~s, 'path', good ) ]->
+   [ Snapshot( ~s, good ), Cell( ~s, good ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Replace:
+   [ Cell( s, x ), In( y ) ] --[ Replaced( s, x, y ) ]-> [ Cell( s, y ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Consume:
+   [ Snapshot( s, checked ) ] --[ Consumed( s, 'path', checked ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma honest_reachable:
+  exists-trace
+  "∃ s x #i #j.
+    ((Checked( s, 'path', x ) @ #i) ∧ (Consumed( s, 'path', x ) @ #j)) ∧
+    (#i < #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ s x #i #j.
+  (Checked( s, 'path', x ) @ #i) ∧ (Consumed( s, 'path', x ) @ #j)
+ ∧
+  #i < #j"
+*/
+simplify
+solve( Snapshot( ~s, x ) ▶₀ #j )
+  case Start
+  SOLVED // trace found
+qed
+
+lemma checked_equals_consumed:
+  all-traces
+  "∀ s x #i.
+    (Consumed( s, 'path', x ) @ #i) ⇒
+    (∃ #j. (Checked( s, 'path', x ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ s x #i.
+  (Consumed( s, 'path', x ) @ #i)
+ ∧
+  ∀ #j. (Checked( s, 'path', x ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( Snapshot( s, x ) ▶₀ #i )
+  case Start
+  by contradiction /* from formulas */
+qed
+
+lemma replacement_then_safe_consume:
+  exists-trace
+  "∃ s x y #i #j #k.
+    (((((Checked( s, 'path', x ) @ #i) ∧ (Replaced( s, x, y ) @ #j)) ∧
+       (Consumed( s, 'path', x ) @ #k)) ∧
+      (¬(x = y))) ∧
+     (#i < #j)) ∧
+    (#j < #k)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ s x y #i #j #k.
+  (Checked( s, 'path', x ) @ #i) ∧
+  (Replaced( s, x, y ) @ #j) ∧
+  (Consumed( s, 'path', x ) @ #k)
+ ∧
+  (¬(x = y)) ∧ (#i < #j) ∧ (#j < #k)"
+*/
+simplify
+solve( Snapshot( ~s, x ) ▶₀ #k )
+  case Start
+  solve( Cell( ~s, x ) ▶₀ #j )
+    case Start
+    SOLVED // trace found
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end

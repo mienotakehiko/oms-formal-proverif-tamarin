@@ -1,0 +1,95 @@
+tool,model,query,verdict,reps,median_s,q1_s,q3_s,peak_rss_kb
+proverif,oms_p1_ignore_paths.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.0072,0.0071,0.0081,14860
+proverif,oms_p1_ignore_paths.pv,"event(LoadSet(x,y)) ==> event(Release(x,y))",true,10,0.0072,0.0071,0.0081,14860
+proverif,oms_p1_ignore_paths.pv,"not event(LoadSet(x,y))",false,10,0.0072,0.0071,0.0081,14860
+proverif,oms_p1_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.0075,0.0071,0.0082,14988
+proverif,oms_p1_ignore_unsigned.pv,"event(LoadSet(x,y)) ==> event(Release(x,y))",true,10,0.0075,0.0071,0.0082,14988
+proverif,oms_p1_ignore_unsigned.pv,"not event(LoadSet(x,y))",false,10,0.0075,0.0071,0.0082,14988
+proverif,oms_p1_ignore_unsigned_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0071,0.0066,0.0074,15116
+proverif,oms_p1_ignore_unsigned_fixed.pv,"event(LoadSet(x,y)) ==> event(Release(x,y))",true,10,0.0071,0.0066,0.0074,15116
+proverif,oms_p1_ignore_unsigned_fixed.pv,"not event(LoadSet(x,y))",false,10,0.0071,0.0066,0.0074,15116
+proverif,oms_p1_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0068,0.0064,0.0070,15116
+proverif,oms_p1_strict.pv,"event(LoadSet(x,y)) ==> event(Release(x,y))",true,10,0.0068,0.0064,0.0070,15116
+proverif,oms_p1_strict.pv,"not event(LoadSet(x,y))",false,10,0.0068,0.0064,0.0070,15116
+proverif,oms_p2_identity.pv,"event(AcceptPinned(alice[],w_3)) ==> event(Signed(alice[],w_3))",true,10,0.0064,0.0062,0.0065,15116
+proverif,oms_p2_identity.pv,"event(AcceptUnpinned(alice[],w_3)) ==> event(Signed(alice[],w_3))",false,10,0.0064,0.0062,0.0065,15116
+proverif,oms_p2_identity.pv,"not event(AcceptPinned(alice[],w_3))",false,10,0.0064,0.0062,0.0065,15116
+proverif,oms_p3_stateless.pv,not event(Install(exp)),false,10,0.0048,0.0047,0.0050,15244
+proverif,oms_p3_stateless.pv,"event(Release(v1[],w1_1))@t1 && event(Release(v2[],w2_1))@t2 && event(Install(w2_1))@t3 && event(Install(w1_1))@t4 ==> t3 > t4",false,10,0.0048,0.0047,0.0050,15244
+proverif,oms_p4_tlog.pv,event(AcceptSigstore(d_1)) ==> event(Logged(d_1)),true,10,0.0054,0.0053,0.0060,15244
+proverif,oms_p4_tlog.pv,event(AcceptKey(d_1)) ==> event(Logged(d_1)),false,10,0.0054,0.0053,0.0060,15244
+proverif,oms_p4_tlog.pv,not event(AcceptSigstore(d_1)),false,10,0.0054,0.0053,0.0060,15244
+tamarin,oms_p1_ignore_unsigned.spthy,exec_strict,verified (7 steps),10,0.6938,0.6761,0.7048,36572
+tamarin,oms_p1_ignore_unsigned.spthy,exec_ignore,verified (7 steps),10,0.6938,0.6761,0.7048,36572
+tamarin,oms_p1_ignore_unsigned.spthy,p1_coverage_strict,verified (10 steps),10,0.6938,0.6761,0.7048,36572
+tamarin,oms_p1_ignore_unsigned.spthy,p1_coverage_ignore_unsigned,falsified - found trace (7 steps),10,0.6938,0.6761,0.7048,36572
+tamarin,oms_p3_ablA.spthy,exec_honest,verified (8 steps),10,0.5700,0.5637,0.5745,36572
+tamarin,oms_p3_ablA.spthy,install_authentic,verified (6 steps),10,0.5700,0.5637,0.5745,36572
+tamarin,oms_p3_ablA.spthy,rollback_resistance,falsified - found trace (13 steps),10,0.5700,0.5637,0.5745,36572
+tamarin,oms_p3_ablB.spthy,exec_honest,verified (9 steps),10,0.8737,0.8560,0.8778,37036
+tamarin,oms_p3_ablB.spthy,install_authentic,verified (17 steps),10,0.8737,0.8560,0.8778,37036
+tamarin,oms_p3_ablB.spthy,rollback_resistance,falsified - found trace (15 steps),10,0.8737,0.8560,0.8778,37036
+tamarin,oms_p3_base_final.spthy,exec_honest,verified (8 steps),10,0.5559,0.5434,0.5678,37036
+tamarin,oms_p3_base_final.spthy,install_authentic,verified (6 steps),10,0.5559,0.5434,0.5678,37036
+tamarin,oms_p3_base_final.spthy,rollback_resistance,falsified - found trace (13 steps),10,0.5559,0.5434,0.5678,37036
+tamarin,oms_p3_fixed_final.spthy,exec_honest,verified (9 steps),10,0.8557,0.8370,0.8741,37036
+tamarin,oms_p3_fixed_final.spthy,install_authentic,verified (14 steps),10,0.8557,0.8370,0.8741,37036
+tamarin,oms_p3_fixed_final.spthy,rollback_resistance,verified (25 steps),10,0.8557,0.8370,0.8741,37036
+tamarin,oms_p4_tlog.spthy,exec_sigstore,verified (7 steps),10,0.4756,0.4708,0.4934,37036
+tamarin,oms_p4_tlog.spthy,p4_detectable_sigstore,verified (4 steps),10,0.4756,0.4708,0.4934,37036
+tamarin,oms_p4_tlog.spthy,p4_detectable_key,falsified - found trace (5 steps),10,0.4756,0.4708,0.4934,37036
+tamarin,oms_p4_tlog.spthy,p2_auth_unless_compromised,verified (6 steps),10,0.4756,0.4708,0.4934,37036
+proverif,p1_k2_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0051,0.0048,0.0055,37036
+proverif,p1_k2_strict.pv,not event(Accept),false,10,0.0051,0.0048,0.0055,37036
+proverif,p1_k2_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.0058,0.0055,0.0059,37036
+proverif,p1_k2_ignore_unsigned.pv,not event(Accept),false,10,0.0058,0.0055,0.0059,37036
+proverif,p1_k2_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0053,0.0053,0.0058,37036
+proverif,p1_k2_fixed.pv,not event(Accept),false,10,0.0053,0.0053,0.0058,37036
+proverif,p1_k3_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0058,0.0057,0.0059,37036
+proverif,p1_k3_strict.pv,not event(Accept),false,10,0.0058,0.0057,0.0059,37036
+proverif,p1_k3_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.0070,0.0069,0.0071,37036
+proverif,p1_k3_ignore_unsigned.pv,not event(Accept),false,10,0.0070,0.0069,0.0071,37036
+proverif,p1_k3_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0067,0.0064,0.0073,37036
+proverif,p1_k3_fixed.pv,not event(Accept),false,10,0.0067,0.0064,0.0073,37036
+proverif,p1_k4_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0066,0.0064,0.0068,37036
+proverif,p1_k4_strict.pv,not event(Accept),false,10,0.0066,0.0064,0.0068,37036
+proverif,p1_k4_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.0080,0.0078,0.0085,37036
+proverif,p1_k4_ignore_unsigned.pv,not event(Accept),false,10,0.0080,0.0078,0.0085,37036
+proverif,p1_k4_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0072,0.0071,0.0073,37036
+proverif,p1_k4_fixed.pv,not event(Accept),false,10,0.0072,0.0071,0.0073,37036
+proverif,p1_k5_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0074,0.0073,0.0076,37036
+proverif,p1_k5_strict.pv,not event(Accept),false,10,0.0074,0.0073,0.0076,37036
+proverif,p1_k5_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.0104,0.0097,0.0112,37036
+proverif,p1_k5_ignore_unsigned.pv,not event(Accept),false,10,0.0104,0.0097,0.0112,37036
+proverif,p1_k5_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0085,0.0083,0.0090,37036
+proverif,p1_k5_fixed.pv,not event(Accept),false,10,0.0085,0.0083,0.0090,37036
+proverif,p1_k6_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0088,0.0083,0.0089,37036
+proverif,p1_k6_strict.pv,not event(Accept),false,10,0.0088,0.0083,0.0089,37036
+proverif,p1_k6_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.0109,0.0107,0.0111,37036
+proverif,p1_k6_ignore_unsigned.pv,not event(Accept),false,10,0.0109,0.0107,0.0111,37036
+proverif,p1_k6_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0096,0.0095,0.0098,37036
+proverif,p1_k6_fixed.pv,not event(Accept),false,10,0.0096,0.0095,0.0098,37036
+proverif,p1_k7_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0105,0.0101,0.0112,37036
+proverif,p1_k7_strict.pv,not event(Accept),false,10,0.0105,0.0101,0.0112,37036
+proverif,p1_k7_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.0139,0.0130,0.0147,37036
+proverif,p1_k7_ignore_unsigned.pv,not event(Accept),false,10,0.0139,0.0130,0.0147,37036
+proverif,p1_k7_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0118,0.0115,0.0121,37036
+proverif,p1_k7_fixed.pv,not event(Accept),false,10,0.0118,0.0115,0.0121,37036
+proverif,p1_k8_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0149,0.0143,0.0168,37036
+proverif,p1_k8_strict.pv,not event(Accept),false,10,0.0149,0.0143,0.0168,37036
+proverif,p1_k8_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.0188,0.0184,0.0192,37036
+proverif,p1_k8_ignore_unsigned.pv,not event(Accept),false,10,0.0188,0.0184,0.0192,37036
+proverif,p1_k8_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0171,0.0166,0.0174,37036
+proverif,p1_k8_fixed.pv,not event(Accept),false,10,0.0171,0.0166,0.0174,37036
+proverif,p1_k9_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0376,0.0372,0.0386,37036
+proverif,p1_k9_strict.pv,not event(Accept),false,10,0.0376,0.0372,0.0386,37036
+proverif,p1_k9_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.0444,0.0437,0.0456,37036
+proverif,p1_k9_ignore_unsigned.pv,not event(Accept),false,10,0.0444,0.0437,0.0456,37036
+proverif,p1_k9_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.0413,0.0407,0.0424,37036
+proverif,p1_k9_fixed.pv,not event(Accept),false,10,0.0413,0.0407,0.0424,37036
+proverif,p1_k10_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.2483,0.2414,0.2497,37036
+proverif,p1_k10_strict.pv,not event(Accept),false,10,0.2483,0.2414,0.2497,37036
+proverif,p1_k10_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false,10,0.2488,0.2443,0.2531,37036
+proverif,p1_k10_ignore_unsigned.pv,not event(Accept),false,10,0.2488,0.2443,0.2531,37036
+proverif,p1_k10_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true,10,0.2479,0.2427,0.2503,37036
+proverif,p1_k10_fixed.pv,not event(Accept),false,10,0.2479,0.2427,0.2503,37036

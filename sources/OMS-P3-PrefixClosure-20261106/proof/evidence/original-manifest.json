@@ -1,0 +1,64 @@
+{
+  "start": {
+    "UTC": "2026-11-06T04:20:27.515254+00:00",
+    "JST": "2026-11-06T13:20:27.515254+09:00"
+  },
+  "files": [
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/models/linked-issuer.spthy",
+      "sha256": "350078fbf453e48663e8a947639b72e951a7b13ba5ffd71ae5adda1a14048d50"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/models/succ-issuer.spthy",
+      "sha256": "af9483917b1dd554c52e6b8ef58f45ff818f1bab4569b1631b9e84bcd72b8beb"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/models/succ-closed17.spthy",
+      "sha256": "29699b9c2239a0d729b66694d488b0095adc50ce45ab981e1c90e8c2fd3adf37"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/models/succ-full.spthy",
+      "sha256": "e5fa3d2a2a2ce9dc673376a2e722abdead2d307c847044105f038abf6624fa54"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/models/linked-full.spthy",
+      "sha256": "f2da7d9689171908bf98e2eb84e8ea206cd952dee028b62b2ce4983a1da8f25f"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/models/linked-closed17.spthy",
+      "sha256": "67dd25a674b55727a77802442e50fce8b87513e3a79b4437d905b843df525953"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/success/succ-closed17.spthy",
+      "sha256": "29699b9c2239a0d729b66694d488b0095adc50ce45ab981e1c90e8c2fd3adf37"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/success/linked-closed17.spthy",
+      "sha256": "67dd25a674b55727a77802442e50fce8b87513e3a79b4437d905b843df525953"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/結果.md",
+      "sha256": "5cf00189eceb4e300a1af582c0ca5512f8da4ed60989d199e76859cf9825ab0e"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/数学prefix定理.md",
+      "sha256": "77a7b9978d7022245a364e5015c82198bddce0d040fa81a475a4f8cdfe688a5e"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-FullPrefix-20261106/proof/runs/08-linked-induction-I/proof.spthy",
+      "sha256": "f62d58cc7bde8c914ea95d42ffaef5c4970320cf46ee917c98b97d69862d5780"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-Bridge-20261106/mapping/厳密証明.md",
+      "sha256": "fdae83b7db23aeab02dc443596e9cae09fedb6c01d5146424256aa85063f0320"
+    },
+    {
+      "path": "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+      "sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9"
+    },
+    {
+      "path": "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude",
+      "sha256": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    }
+  ]
+}

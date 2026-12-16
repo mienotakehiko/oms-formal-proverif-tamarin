@@ -1,0 +1,15 @@
+{
+  "platform": "Linux-6.18.15-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "source": "/home/user/workspace/OMS-Reproduction-20261104",
+  "rts": [
+    "-N1",
+    "-M900m"
+  ],
+  "sequential": true,
+  "tools": {
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif": "b4289eb3b1f07e96483f961cc99ec814afc4399333bc0b86e66005830f794bcb",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+  }
+}

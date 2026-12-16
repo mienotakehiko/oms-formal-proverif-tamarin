@@ -1,0 +1,142 @@
+Process 0 (that is, the initial process):
+{1}new k: skey;
+{2}out(net, pk(k));
+(
+    {3}!
+    {4}let k_1: skey = k in
+    {5}in(net, (n1: bitstring,x: bitstring,n2: bitstring,y: bitstring));
+    {6}new r: bitstring;
+    {7}let m: bitstring = ((n1,h(x)),(n2,h(y))) in
+    {8}event Authorized(r,m);
+    {9}out(net, sign((r,m),k_1))
+) | (
+    {10}!
+    {11}let p: pkey = pk(k) in
+    {12}in(net, (s: bitstring,x_1: bitstring,y_1: bitstring));
+    {13}let (r_1: bitstring,((n1_1: bitstring,d1: bitstring),(n2_1: bitstring,d2: bitstring))) = checksign(s,p) in
+    {14}if (n1_1 ≠ n2_1) then
+    {15}if ((h(x_1) = d1) && (h(y_1) = d2)) then
+    {16}event Accepted(r_1,((n1_1,d1),(n2_1,d2)));
+    {17}event LoadedPair(r_1,n1_1,x_1,n2_1,y_1)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new k: skey;
+{2}out(net, pk(k));
+(
+    {3}!
+    {5}in(net, (n1: bitstring,x: bitstring,n2: bitstring,y: bitstring));
+    {6}new r: bitstring;
+    {7}let m: bitstring = ((n1,h(x)),(n2,h(y))) in
+    {8}event Authorized(r,m);
+    {4}let k_1: skey = k in
+    {9}out(net, sign((r,m),k_1))
+) | (
+    {10}!
+    {12}in(net, (s: bitstring,x_1: bitstring,y_1: bitstring));
+    {11}let p: pkey = pk(k) in
+    {13}let (r_1: bitstring,((n1_1: bitstring,d1: bitstring),(n2_1: bitstring,d2: bitstring))) = checksign(s,p) in
+    {14}if (n1_1 ≠ n2_1) then
+    {15}if ((h(x_1) = d1) && (h(y_1) = d2)) then
+    {16}event Accepted(r_1,((n1_1,d1),(n2_1,d2)));
+    {17}event LoadedPair(r_1,n1_1,x_1,n2_1,y_1)
+)
+
+-- Query event(Accepted(r_2,m_1)) ==> event(Authorized(r_2,m_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Accepted(r_2,m_1)) ==> event(Authorized(r_2,m_1))
+goal reachable: n1_2 ≠ n2_2 && b-event(Authorized(r_2,((n1_2,h(x_2)),(n2_2,h(y_2))))) && attacker(n1_2) && attacker(n2_2) && attacker(x_2) && attacker(y_2) -> event(Accepted(r_2,((n1_2,h(x_2)),(n2_2,h(y_2)))))
+Abbreviations:
+r_2 = r[y = y_2,n2 = n2_2,x = x_2,n1 = n1_2,!1 = @sid]
+RESULT event(Accepted(r_2,m_1)) ==> event(Authorized(r_2,m_1)) is true.
+-- Query event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2 in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2
+RESULT event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2 is true.
+-- Query not event(Accepted(r_2,m_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(Accepted(r_2,m_1))
+goal reachable: n1_2 ≠ n2_2 && attacker(n1_2) && attacker(n2_2) && attacker(x_2) && attacker(y_2) -> event(Accepted(r_2,((n1_2,h(x_2)),(n2_2,h(y_2)))))
+Abbreviations:
+r_2 = r[y = y_2,n2 = n2_2,x = x_2,n1 = n1_2,!1 = @sid]
+
+Derivation:
+Abbreviations:
+r_2 = r[y = y_2,n2 = n2_2,x = x_2,n1 = n1_2,!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(y_2).
+
+2. We assume as hypothesis that
+attacker(x_2).
+
+3. We assume as hypothesis that
+attacker(n2_2).
+
+4. We assume as hypothesis that
+attacker(n1_2).
+
+5. By 4, the attacker may know n1_2.
+By 2, the attacker may know x_2.
+By 3, the attacker may know n2_2.
+By 1, the attacker may know y_2.
+Using the function 4-tuple the attacker may obtain (n1_2,x_2,n2_2,y_2).
+attacker((n1_2,x_2,n2_2,y_2)).
+
+6. The message (n1_2,x_2,n2_2,y_2) that the attacker may have by 5 may be received at input {5}.
+So the message sign((r_2,((n1_2,h(x_2)),(n2_2,h(y_2)))),k[]) may be sent to the attacker at output {9}.
+attacker(sign((r_2,((n1_2,h(x_2)),(n2_2,h(y_2)))),k[])).
+
+7. By 6, the attacker may know sign((r_2,((n1_2,h(x_2)),(n2_2,h(y_2)))),k[]).
+By 2, the attacker may know x_2.
+By 1, the attacker may know y_2.
+Using the function 3-tuple the attacker may obtain (sign((r_2,((n1_2,h(x_2)),(n2_2,h(y_2)))),k[]),x_2,y_2).
+attacker((sign((r_2,((n1_2,h(x_2)),(n2_2,h(y_2)))),k[]),x_2,y_2)).
+
+8. The message (sign((r_2,((n1_2,h(x_2)),(n2_2,h(y_2)))),k[]),x_2,y_2) that the attacker may have by 7 may be received at input {12}.
+We have n1_2 ≠ n2_2.
+So event Accepted(r_2,((n1_2,h(x_2)),(n2_2,h(y_2)))) may be executed at {16}.
+event(Accepted(r_2,((n1_2,h(x_2)),(n2_2,h(y_2))))).
+
+9. By 8, event(Accepted(r_2,((n1_2,h(x_2)),(n2_2,h(y_2))))).
+The goal is reached, represented in the following fact:
+event(Accepted(r_2,((n1_2,h(x_2)),(n2_2,h(y_2))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k: skey creating k_2 at {1}
+
+out(net, ~M) with ~M = pk(k_2) at {2}
+
+in(net, (a,a_1,a_2,a_3)) at {5} in copy a_4
+
+new r: bitstring creating r_3 at {6} in copy a_4
+
+event Authorized(r_3,((a,h(a_1)),(a_2,h(a_3)))) at {8} in copy a_4
+
+out(net, ~M_1) with ~M_1 = sign((r_3,((a,h(a_1)),(a_2,h(a_3)))),k_2) at {9} in copy a_4
+
+in(net, (~M_1,a_1,a_3)) with ~M_1 = sign((r_3,((a,h(a_1)),(a_2,h(a_3)))),k_2) at {12} in copy a_5
+
+event Accepted(r_3,((a,h(a_1)),(a_2,h(a_3)))) at {16} in copy a_5 (goal)
+
+The event Accepted(r_3,((a,h(a_1)),(a_2,h(a_3)))) is executed at {16} in copy a_5.
+A trace has been found.
+RESULT not event(Accepted(r_2,m_1)) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(Accepted(r_2,m_1)) ==> event(Authorized(r_2,m_1)) is true.
+
+Query event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2 is true.
+
+Query not event(Accepted(r_2,m_1)) is false.
+
+--------------------------------------------------------------
+

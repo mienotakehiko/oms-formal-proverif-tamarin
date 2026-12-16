@@ -1,0 +1,107 @@
+theory OMS_P1_Inductive
+begin
+/* P1 (manifest integrity & coverage) for manifests of ARBITRARY length k.
+   A manifest is a right-nested list  <<n1,h(w1)>, <<n2,h(w2)>, ... 'nil'>>.
+   The publisher builds it one entry per rule application (Rel_Add) and signs
+   the whole list; the verifier walks the signed list one entry per rule
+   application (Ver_Step). Induction lemmas make every result hold for all k. */
+builtins: signing, hashing
+
+rule Publisher_Setup:
+    [ Fr(~sk) ] --[ Setup($P), Key($P, ~sk) ]-> [ !Ltk($P, ~sk), !Pk($P, pk(~sk)), Out(pk(~sk)) ]
+
+/* ---------- publisher: inductive construction ---------- */
+rule Rel_Start:
+    [ !Ltk(P, sk), Fr(~r) ] --[ BuildA(P, ~r, 'nil') ]-> [ Build(P, ~r, 'nil') ]
+
+rule Rel_Add:
+    [ Build(P, r, L), Fr(~w) ]
+  --[ InRel(P, r, $n, ~w), BuildA(P, r, <<$n, h(~w)>, L>), Ext(P, r, <<$n, h(~w)>, L>, L) ]->
+    [ Build(P, r, <<$n, h(~w)>, L>), Out(~w) ]
+
+rule Rel_Sign:
+    [ Build(P, r, L), !Ltk(P, sk) ]
+  --[ Signed(P, r, L) ]->
+    [ Out(sign(L, sk)) ]     /* L itself is derivable: names are public, files are output */
+
+/* ---------- verifier: inductive walk ---------- */
+rule Ver_Start:                       /* a model has at least one file */
+    let L = <<n0, d0>, R0> in
+    [ !Pk(P, pkP), In(<L, s>), Fr(~v) ]
+  --[ Eq(verify(s, L, pkP), true), VStart(P, ~v, L), WalkA(P, ~v, L, L) ]->
+    [ Walk(P, ~v, L, L) ]
+
+rule Ver_Step:                        /* check one digest, then load that file */
+    [ Walk(P, v, L0, <<n, h(c)>, rest>), In(c) ]
+  --[ Load(P, v, L0, n, c), WalkA(P, v, L0, rest) ]->
+    [ Walk(P, v, L0, rest) ]
+
+rule Ver_End_Strict:                  /* default (Sec. 8.5): no unlisted file */
+    [ Walk(P, v, L0, 'nil') ] --[ Accept(P, v) ]-> [ ]
+
+rule Ver_End_IgnoreUnsigned:          /* --ignore-unsigned-files + directory loader */
+    [ Walk(P, v, L0, 'nil'), In(<fx, cx>) ]
+  --[ Accept(P, v), LoadX(P, v, fx, cx) ]-> [ ]
+
+restriction Eq:     "All x y #i. Eq(x,y)@i ==> x = y"
+restriction OneKey: "All P #i #j. Setup(P)@i & Setup(P)@j ==> #i = #j"
+
+/* ---------- sanity: a 2-file model is signed, walked and accepted ---------- */
+lemma exec_k2: exists-trace
+  "Ex P v L n1 n2 c1 c2 #a #b #d.
+     Load(P,v,L,n1,c1)@a & Load(P,v,L,n2,c2)@b & Accept(P,v)@d & #a < #b"
+
+/* ---------- structural invariants ---------- */
+lemma key_secret [reuse]:
+  "All P sk #i. Key(P, sk)@i ==> not (Ex #j. K(sk)@j)"
+
+lemma vstart_signed [reuse]:
+  "All P v L0 #i. VStart(P, v, L0)@i ==> Ex r #j. Signed(P, r, L0)@j & #j < #i"
+
+lemma build_entry [reuse]:
+  "All P r n hc rest #i. BuildA(P, r, <<n, hc>, rest>)@i ==>
+     Ex w. InRel(P, r, n, w)@i & hc = h(w) & Ext(P, r, <<n, hc>, rest>, rest)@i"
+
+lemma build_prefix:      /* sanity of the encoding; not reused (would loop) */
+  "All P r F R #i. Ext(P, r, F, R)@i ==> Ex #k. BuildA(P, r, R)@k & #k < #i"
+
+lemma signed_is_built [reuse]:
+  "All P r L #i. Signed(P, r, L)@i ==> Ex #j. BuildA(P, r, L)@j & #j < #i"
+
+
+lemma walk_suffix [reuse, use_induction]:
+  "All P v L0 L #i. WalkA(P, v, L0, L)@i ==>
+     Ex r #k. BuildA(P, r, L)@k & #k < #i"
+
+
+lemma walk_same_release [reuse, use_induction]:
+  "All P v L0 L #i. WalkA(P, v, L0, L)@i ==>
+     Ex r #a #k. Signed(P, r, L0)@a & BuildA(P, r, L)@k"
+
+lemma release_unique [reuse]:
+  "All P r1 r2 n1 n2 w R1 R2 #i #j.
+     BuildA(P, r1, <<n1, h(w)>, R1>)@i & BuildA(P, r2, <<n2, h(w)>, R2>)@j ==> r1 = r2"
+
+/* ---------- P1 for every k ---------- */
+lemma p1_coverage_any_k:
+  "All P v L0 n c #i. Load(P, v, L0, n, c)@i ==>
+     Ex r #j. InRel(P, r, n, c)@j & #j < #i"
+
+lemma fresh_file_unique [reuse]:
+  "All P1 P2 r1 r2 n1 n2 w #i #j. InRel(P1, r1, n1, w)@i & InRel(P2, r2, n2, w)@j ==> #i = #j"
+
+lemma signed_release_unique [reuse]:
+  "All P r1 r2 n d R #i #j. Signed(P, r1, <<n, d>, R>)@i & Signed(P, r2, <<n, d>, R>)@j ==> r1 = r2"
+
+lemma load_from_signed_release [reuse]:
+  "All P v n0 d0 R0 n c #i. Load(P, v, <<n0, d0>, R0>, n, c)@i ==>
+     Ex r #a #b. Signed(P, r, <<n0, d0>, R0>)@a & InRel(P, r, n, c)@b"
+
+lemma p1_no_mix_and_match_any_k:
+  "All P v n0 d0 R0 n1 c1 n2 c2 #i #j.
+     Load(P, v, <<n0, d0>, R0>, n1, c1)@i & Load(P, v, <<n0, d0>, R0>, n2, c2)@j ==>
+     Ex r #a #b. InRel(P, r, n1, c1)@a & InRel(P, r, n2, c2)@b"
+
+lemma p1_coverage_ignore_unsigned_any_k:
+  "All P v n c #i. LoadX(P, v, n, c)@i ==> Ex r #j. InRel(P, r, n, c)@j"
+end

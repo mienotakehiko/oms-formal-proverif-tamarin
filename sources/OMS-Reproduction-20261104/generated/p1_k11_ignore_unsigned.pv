@@ -1,0 +1,29 @@
+(* auto-generated: OMS P1, 11 files, mode=ignore_unsigned *)
+free c: channel.
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+fun h(bitstring): bitstring.
+free n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11: bitstring.
+event Signed(bitstring, bitstring).
+event Load(bitstring, bitstring).
+event Accept.
+query n: bitstring, x: bitstring; event(Load(n, x)) ==> event(Signed(n, x)).
+query event(Accept).
+
+let Publisher(sk: skey) =
+  new w1: bitstring; new w2: bitstring; new w3: bitstring; new w4: bitstring; new w5: bitstring; new w6: bitstring; new w7: bitstring; new w8: bitstring; new w9: bitstring; new w10: bitstring; new w11: bitstring;
+  event Signed(n1, w1); event Signed(n2, w2); event Signed(n3, w3); event Signed(n4, w4); event Signed(n5, w5); event Signed(n6, w6); event Signed(n7, w7); event Signed(n8, w8); event Signed(n9, w9); event Signed(n10, w10); event Signed(n11, w11);
+  let manifest = ((n1, h(w1)), (n2, h(w2)), (n3, h(w3)), (n4, h(w4)), (n5, h(w5)), (n6, h(w6)), (n7, h(w7)), (n8, h(w8)), (n9, h(w9)), (n10, h(w10)), (n11, h(w11))) in
+  out(c, (sign(manifest, sk), w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11)).
+
+let Verifier(pkP: pkey) =
+  in(c, (s: bitstring, c1: bitstring, c2: bitstring, c3: bitstring, c4: bitstring, c5: bitstring, c6: bitstring, c7: bitstring, c8: bitstring, c9: bitstring, c10: bitstring, c11: bitstring, fx: bitstring, cx: bitstring));
+  let ((m1: bitstring, d1: bitstring), (m2: bitstring, d2: bitstring), (m3: bitstring, d3: bitstring), (m4: bitstring, d4: bitstring), (m5: bitstring, d5: bitstring), (m6: bitstring, d6: bitstring), (m7: bitstring, d7: bitstring), (m8: bitstring, d8: bitstring), (m9: bitstring, d9: bitstring), (m10: bitstring, d10: bitstring), (m11: bitstring, d11: bitstring)) = checksign(s, pkP) in
+  if m1 = n1 && h(c1) = d1 && m2 = n2 && h(c2) = d2 && m3 = n3 && h(c3) = d3 && m4 = n4 && h(c4) = d4 && m5 = n5 && h(c5) = d5 && m6 = n6 && h(c6) = d6 && m7 = n7 && h(c7) = d7 && m8 = n8 && h(c8) = d8 && m9 = n9 && h(c9) = d9 && m10 = n10 && h(c10) = d10 && m11 = n11 && h(c11) = d11 then
+  if fx <> n1 && fx <> n2 && fx <> n3 && fx <> n4 && fx <> n5 && fx <> n6 && fx <> n7 && fx <> n8 && fx <> n9 && fx <> n10 && fx <> n11 then
+  event Load(n1, c1); event Load(n2, c2); event Load(n3, c3); event Load(n4, c4); event Load(n5, c5); event Load(n6, c6); event Load(n7, c7); event Load(n8, c8); event Load(n9, c9); event Load(n10, c10); event Load(n11, c11); event Load(fx, cx); event Accept.
+
+process new sk: skey; out(c, pk(sk)); ((!Publisher(sk)) | (!Verifier(pk(sk))))

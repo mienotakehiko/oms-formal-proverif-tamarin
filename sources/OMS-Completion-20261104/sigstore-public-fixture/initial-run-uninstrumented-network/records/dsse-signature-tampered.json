@@ -1,0 +1,21 @@
+{
+  "name": "dsse-signature-tampered",
+  "cmd": [
+    "/home/user/workspace/audit-env/bin/python",
+    "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+    "--verify-child",
+    "dsse-signature-tampered"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+  "started_at": "2026-11-04T06:02:12.182838+00:00",
+  "timeout_seconds": 30,
+  "exit_code": 1,
+  "timed_out": false,
+  "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+  "stderr": "Verification failed with error: DSSE: invalid signature\n",
+  "elapsed_seconds": 0.47694765200139955,
+  "finished_at": "2026-11-04T06:02:12.659788+00:00",
+  "classification": "cryptographic_evidence_rejection",
+  "parser_accepted": true,
+  "success": false
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "saved-output audit, layout and packaging; no prover or implementation execution; no GitHub changes",
+  "public_rights": "owner approval pending",
+  "paper_pages": 47,
+  "extended_abstract_pages": 1,
+  "extended_abstract_body_words": 382,
+  "visual_inspection": "all contact sheets submitted to image analysis; first page, new table and extended abstract inspected at detail; no definite clipping/overlap reported; fine text on contact sheets not inspected",
+  "unchanged_tex": [
+    "Spinger-2026-kevin-teacher-book-rev008.tex",
+    "references.tex",
+    "sections/02_background.tex",
+    "sections/03_related_work.tex",
+    "sections/04_threat_model.tex",
+    "sections/05_formal_models.tex",
+    "sections/08_countermeasures.tex"
+  ],
+  "all_original_figure_files_unchanged": true,
+  "latex_overfull_undefined_or_warnings": 0,
+  "relocated_received_output_audit_and_dry_run": "passed",
+  "public_security_scan": {
+    "files": 5326,
+    "findings": 0,
+    "manual_review": 0,
+    "python_ast_errors": [],
+    "limitation": "heuristic only; no redistribution authorization"
+  },
+  "helper_tests_passed": 5
+}

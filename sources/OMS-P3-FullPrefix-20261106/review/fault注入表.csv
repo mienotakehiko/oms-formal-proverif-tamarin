@@ -1,0 +1,18 @@
+ID,注入位置又は条件,故障系列,許容oracle,検査内容,今回実施
+F00,注入なし正常更新,正常対照,S11,新世代・認証・consumed digest・H<L・ACK順,未実施
+F01,snapshot検証前後,process kill又はVM中断,S00,永続状態未変更・検証前L禁止,未実施
+F02,snapshot完全write途中,short write又はprocess kill又はVM中断,S00,部分snapshotをcurrent参照せず安全停止,未実施
+F03,snapshot fsync前後とdir fsync前後,process kill又はVM中断,S00,H未観測・新snapshot欠落時の拒否,未実施
+F04,Hwm一時レコードwrite途中,short write又はVM中断,S00,旧current維持・破損tempを採用しない,未実施
+F05,Hwm temp fsync前後,process kill又はVM中断,S00,戻り値成功確認・H前の新旧分類,未実施
+F06,rename呼出前及び成功直後,process kill又はVM中断,S00,名前空間原子性と永続性を別判定・未知状態は停止,未実施
+F07,rename syscall内,隔離VM又は明示保存層fault,S00,境界後killと区別・回復bytes保存,未実施
+F08,current親dir fsync呼出中及び成功直後H前,process kill又はVM中断,S00,H未観測でも新状態が残り得る・ACK禁止,未実施
+F09,H観測直後L前,process kill又はVM中断,S10,新世代回復可能・旧世代へ退行しない,未実施
+F10,loader bytes受渡し途中又は応答前,process kill又はtoy loader拒否,S10,L未成功・再検証再試行方針,未実施
+F11,L直後及びACK前後,process kill又はVM中断,S11,外部観測ACKとの整合・再起動後再検証,未実施
+F12,write又はfsync又はrenameのエラー,shimでEIO又はENOSPC等を返す,S00又はH後なら失敗,失敗戻りでcommitを出さない・実保存層faultとは別系列,未実施
+F13,検証後にfixtureパスを別bytesへ交換,専用root内決定的変更,同snapshotのdigest一致又は明示拒否,パス再読込を検出・検証bytesと消費bytesを結合,未実施
+F14,再起動後snapshot欠落又は改変,専用fixtureの負対照,安全停止,負対照を物理crashで観測された状態と混同しない,未実施
+F15,二writer又は複製Hwmで起動,専用root内負対照,拒否又は対象外を明記,one writer仮定の破れを正常適合に数えない,未実施
+F16,各切断後の回復を再度切断,process kill又はVM中断,同じ世代契約で再評価,回復途中の反復中断・暗黙rollback防止,未実施

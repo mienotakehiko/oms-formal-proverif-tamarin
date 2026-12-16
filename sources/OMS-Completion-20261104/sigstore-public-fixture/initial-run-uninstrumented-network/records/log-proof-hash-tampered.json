@@ -1,0 +1,21 @@
+{
+  "name": "log-proof-hash-tampered",
+  "cmd": [
+    "/home/user/workspace/audit-env/bin/python",
+    "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+    "--verify-child",
+    "log-proof-hash-tampered"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+  "started_at": "2026-11-04T06:02:11.273672+00:00",
+  "timeout_seconds": 30,
+  "exit_code": 1,
+  "timed_out": false,
+  "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+  "stderr": "Verification failed with error: invalid log entry: inclusion proof contains invalid root hash: expected log_index=476246824 root_hash=b'WC@\\xd5\\xe9\\x07s\\x8b\\x0c\\xb7#\\xa4\\xf7\\xea\\xd2}\\xbet\\xfa\\xfdd\\x15\\xbf\\xf4Av\\x1b\\xc6\\xb9\\xb8\\xde\\t' tree_size=476246825 hashes=[b'?\\x8d\\xfdk\\\\#Q\\xa2\\x12A\\xb1\\xb6\\x8d\"\\x06OW\\x18\\xc8\\xf5\\xff6\\xb71T\\xd8_u^\\xef\\x0b\\x9e', b'fg\\xf5\\xee\\x8eZ\\xe5\\x0e\\xbd\\x9c\\xf3\\xc5q\\x94\\xc8\\x1dkt\\xdc^\\xe4\\xae\\xf6*.5\\xf9\\xca\\\\\\x1c\\xca<', b',0\\xa96k%\\x03R\\xfbb\\xc9\\x9c\\xa4\\xd8\\t\\x13\\xcaH\\xd1\\x12\\xef+9#\\x819\\xd6\\x98-\\xd1\\xa1\\x05', b'D\\xc2!\\xac\\xb7\\xe9\\xd8\\x12\\xe4\\xeb\\xa8\\x916\\x1e\\x03;B5A\\xd4\\xfe\\xc5U\\xdb\\x95\\xa1*\\xba\\x81vx\\xc0', b'^\\xe3\\xa2IZ\\xed](\\xc8\\x9c\\x10\\xf2c^\\xb1L\\x0bg\\xc9\\xb2\\xc9m\\xb3-\\xd0a\\xeac\\xe9q\\x9d\\x0c', b'\\x8aly\"\\xf8\\xed\\xc7KK\\xdd\\xe5\\xfbpWn\\x83\\xa7Be>U\\xf5\\x88X\\xaf\\xea\\xd8!\\xe1\\xc5\\xde\\\\', b'\\xed\\xf9w\\xa5K\\x99\\x8d\\xcf*[\\x1b:Ib\\x07\\x17\\x19\\xcb\\xec\\n,{\\xc7\\x07~$o{\\xeb\\xe7<}', b'\\x1dB\\x91\\xfa\\xb8\\x81\\xe7\\xf9\\x07o\\xc8\\x03\\xa3=\\xb6\\x12\\x88\\xca\\xa9\\x8c\\xd9\\x90\\xd5)\\xa6\\xedbe\\xb4[\\x82\\x1a', b'\\xacg\\xfa\\xb9NE\\x93Z\\xf1Kz.\\x0e\\xfa\\x9e\\xb1\\xd8\\x1b\\xdeh\\xb6\\xbc\\xac\\xa7\\xb9}\\x80P\\xc7\\xfc\\xf3\\xa0', b'\\x9b\\x18`*v\\xc5\\x89\\xd9\\x1cc\\xd4\\xac\\xa6\\r\\xcf:L\\xccK|\\xcc\\x81\\xe5\\xb2\\xd3}\\xe2\\xf0\\x01\\xd5\\xc9d', b'\\x10f\\x83\\xfd\\xc3Z\\xbf<F`\\xbcu\\x1a].4\\xd5\\x81f\\xfc\\x97\\x95!\\xd2vR\\x1e\\x1f\\xb9\\xbe\\xebp', b'\\xd9k\\xf8\\x1a(\\xad\\x87\\x03n\\x91\\x12\\x95\\xd3\\xa7%z\\xf9\\xd0A\\x80\\xb3^d\\x92\\xff\\xef\\xce&\\xd5\\xe0\\xb1t', b'\\xd6g\\xf2\\xf7\\x82\\xa9p\\x8bj\\xb2\\x11\\xfd\\xfa\\x0c*W\\xa8\\xdcr\\xea\\\\h\\xcaU\\xb0]\\xbc5\\xec<\\xcc6', b'\\xbd.\\xce\\xe2\\x8c\\xc7!\\x06IX\\x18\\xa8\\xbf\\xe9\\xa4\\xa4\\x8d\\xbb\\x18O3\\x02eB\\x12D\\\\?sC\\xc8\\xd1'] checkpoint=Checkpoint(envelope='rekor.sigstore.dev - 1193050959916656506\\n476246825\\nV0NA1ekHc4sMtyOk9+rSfb50+v1kFb/0QXYbxrm43gk=\\n\\n— rekor.sigstore.dev wNI9ajBFAiBtV0gov0pC7kBG6WPaApxiUudh/9C4XyIybO93bBSVwQIhAIbRCl/2O4fJ83ik6SiLnFx3ipedmkvKoQ9ykKvQYdS4\\n'), calculated 1437230425c34470da11afd23d5e0783b2d3ddf3b70a69e004a84dabfe47b119\n",
+  "elapsed_seconds": 0.4454331050001201,
+  "finished_at": "2026-11-04T06:02:11.719104+00:00",
+  "classification": "cryptographic_evidence_rejection",
+  "parser_accepted": true,
+  "success": false
+}

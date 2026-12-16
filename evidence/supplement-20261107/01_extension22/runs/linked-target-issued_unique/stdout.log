@@ -1,0 +1,17 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_linked_tokens.spthy
+
+  output:          /home/author/oms-extension-check/batch22/runs/linked-target-issued_unique/proof.spthy
+  processing time: 0.13s
+  
+  issued_unique (all-traces): verified (2 steps)
+  authenticated_predecessor (all-traces): analysis incomplete (1 steps)
+  issued_edge_once (all-traces): analysis incomplete (1 steps)
+  no_reinstall (all-traces): analysis incomplete (1 steps)
+  no_revisit (all-traces): analysis incomplete (1 steps)
+  honest_three (exists-trace): analysis incomplete (1 steps)
+
+==============================================================================

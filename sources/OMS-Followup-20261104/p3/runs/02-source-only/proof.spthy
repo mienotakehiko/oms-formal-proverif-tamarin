@@ -1,0 +1,239 @@
+theory P3_Linked_Sources
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, pk/1, sign/2, snd/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+/* looping facts with injective instances: Pub/2 */
+
+rule (modulo E) Init:
+   [ Fr( ~sk ) ]
+  --[ Init( ), Born( pk(~sk), 'zero' ) ]->
+   [ Pub( ~sk, 'zero' ), Hwm( pk(~sk), 'zero' ), Out( pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Publish:
+   [ Pub( sk, prev ), Fr( ~next ), In( c ) ]
+  --[ Issued( pk(sk), prev, ~next, c ), Signed( sk, <prev, ~next, c> ) ]->
+   [ Pub( sk, ~next ), Out( <prev, ~next, c, sign(<prev, ~next, c>, sk)> ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Install:
+   [ Hwm( p, prev ), In( <prev, next, c, s> ) ]
+  --[
+  Eq( verify(s, <prev, next, c>, p), true ), Installed( p, prev, next, c ),
+  Born( p, next ), Used( p, prev )
+  ]->
+   [ Hwm( p, next ) ]
+
+  // loop breaker: [0]
+  /*
+  rule (modulo AC) Install:
+     [ Hwm( p, prev ), In( <prev, next, c, s> ) ]
+    --[
+    Eq( z, true ), Installed( p, prev, next, c ), Born( p, next ),
+    Used( p, prev )
+    ]->
+     [ Hwm( p, next ) ]
+    variants (modulo AC)
+    1. c     = c.7
+       next  = next.7
+       p     = p.7
+       prev  = prev.7
+       s     = s.7
+       z     = verify(s.7, <prev.7, next.7, c.7>, p.7)
+    
+    2. c     = x.7
+       next  = x.8
+       p     = pk(x.9)
+       prev  = x.10
+       s     = sign(<x.10, x.8, x.7>, x.9)
+       z     = true
+    // loop breaker: [0]
+  */
+
+restriction Eq:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Once:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma signature_origin [sources]:
+  all-traces
+  "∀ m sk #i.
+    (!KU( sign(m, sk) ) @ #i) ⇒
+    ((∃ #j. (Signed( sk, m ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #j. (!KU( sk ) @ #j) ∧ (#j < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m sk #i.
+  (!KU( sign(m, sk) ) @ #i)
+ ∧
+  (∀ #j. (Signed( sk, m ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #j. (!KU( sk ) @ #j) ⇒ ¬(#j < #i))"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#i))  ∥
+         (∃ #j. (Signed( sk, m ) @ #j) ∧ (¬(last(#j))) ∧ (#j < #i))  ∥
+         (∃ #j. (!KU( sk ) @ #j) ∧ (¬(last(#j))) ∧ (#j < #i)) )
+    case case_1
+    solve( !KU( sign(m, sk) ) @ #i )
+      case Publish_case_1
+      solve( Pub( sk.1, prev ) ▶₀ #vr )
+        case Init
+        by contradiction /* forbidden KD-fact */
+      next
+        case Publish
+        by contradiction /* impossible chain */
+      qed
+    next
+      case Publish_case_2
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      by contradiction /* from formulas */
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  next
+    case case_3
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma issued_unique [reuse]:
+  all-traces
+  "∀ p a b c q d e #i #j.
+    ((Issued( p, a, b, c ) @ #i) ∧ (Issued( q, d, b, e ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c q d e #i #j.
+  (Issued( p, a, b, c ) @ #i) ∧ (Issued( q, d, b, e ) @ #j) ∧ ¬(#i = #j)"
+*/
+by sorry
+
+lemma authenticated_predecessor [reuse, use_induction]:
+  all-traces
+  "∀ p a b c #i.
+    (Installed( p, a, b, c ) @ #i) ⇒
+    (∃ #j. (Issued( p, a, b, c ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c #i.
+  (Installed( p, a, b, c ) @ #i)
+ ∧
+  ∀ #j. (Issued( p, a, b, c ) @ #j) ⇒ ¬(#j < #i)"
+*/
+by sorry
+
+lemma hwm_origin [reuse, use_induction]:
+  all-traces
+  "∀ p a #i. (Used( p, a ) @ #i) ⇒ (∃ #j. (Born( p, a ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a #i. (Used( p, a ) @ #i) ∧ ∀ #j. (Born( p, a ) @ #j) ⇒ ¬(#j < #i)"
+*/
+by sorry
+
+lemma born_unique [reuse, use_induction]:
+  all-traces
+  "∀ p a #i #j. ((Born( p, a ) @ #i) ∧ (Born( p, a ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a #i #j. (Born( p, a ) @ #i) ∧ (Born( p, a ) @ #j) ∧ ¬(#i = #j)"
+*/
+by sorry
+
+lemma unique_consumption [reuse, use_induction]:
+  all-traces
+  "∀ p a #i #j. ((Used( p, a ) @ #i) ∧ (Used( p, a ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a #i #j. (Used( p, a ) @ #i) ∧ (Used( p, a ) @ #j) ∧ ¬(#i = #j)"
+*/
+by sorry
+
+lemma no_reinstall [reuse, use_induction]:
+  all-traces
+  "∀ p a b c d e #i #j.
+    ((Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, b, e ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e #i #j.
+  (Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, b, e ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+by sorry
+
+lemma no_revisit [use_induction]:
+  all-traces
+  "∀ p a b c d e #i #j.
+    ((Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, a, e ) @ #j)) ⇒
+    (#j < #i)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e #i #j.
+  (Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, a, e ) @ #j)
+ ∧
+  ¬(#j < #i)"
+*/
+by sorry
+
+lemma honest_three:
+  exists-trace
+  "∃ p a b c #i #j #k.
+    ((((Installed( p, 'zero', a, 'shared' ) @ #i) ∧
+       (Installed( p, a, b, 'shared' ) @ #j)) ∧
+      (Installed( p, b, c, 'shared' ) @ #k)) ∧
+     (#i < #j)) ∧
+    (#j < #k)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ p a b c #i #j #k.
+  (Installed( p, 'zero', a, 'shared' ) @ #i) ∧
+  (Installed( p, a, b, 'shared' ) @ #j) ∧
+  (Installed( p, b, c, 'shared' ) @ #k)
+ ∧
+  (#i < #j) ∧ (#j < #k)"
+*/
+by sorry
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end

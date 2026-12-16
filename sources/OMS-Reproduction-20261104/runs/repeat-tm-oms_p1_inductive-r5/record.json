@@ -1,0 +1,94 @@
+{
+  "label": "repeat-tm-oms_p1_inductive-r5",
+  "started_utc": "2026-11-04T03:43:20.707177+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove",
+    "/home/user/workspace/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p1_inductive.spthy",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 3.634369990999403,
+  "results": [
+    {
+      "query": "exec_k2",
+      "quantifier": "exists-trace",
+      "verdict": "verified (16 steps)"
+    },
+    {
+      "query": "key_secret",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "vstart_signed",
+      "quantifier": "all-traces",
+      "verdict": "verified (5 steps)"
+    },
+    {
+      "query": "build_entry",
+      "quantifier": "all-traces",
+      "verdict": "verified (3 steps)"
+    },
+    {
+      "query": "build_prefix",
+      "quantifier": "all-traces",
+      "verdict": "verified (4 steps)"
+    },
+    {
+      "query": "signed_is_built",
+      "quantifier": "all-traces",
+      "verdict": "verified (4 steps)"
+    },
+    {
+      "query": "walk_suffix",
+      "quantifier": "all-traces",
+      "verdict": "verified (28 steps)"
+    },
+    {
+      "query": "walk_same_release",
+      "quantifier": "all-traces",
+      "verdict": "verified (95 steps)"
+    },
+    {
+      "query": "release_unique",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "p1_coverage_any_k",
+      "quantifier": "all-traces",
+      "verdict": "verified (25 steps)"
+    },
+    {
+      "query": "fresh_file_unique",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "signed_release_unique",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "load_from_signed_release",
+      "quantifier": "all-traces",
+      "verdict": "verified (15 steps)"
+    },
+    {
+      "query": "p1_no_mix_and_match_any_k",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "p1_coverage_ignore_unsigned_any_k",
+      "quantifier": "all-traces",
+      "verdict": "falsified - found trace (18 steps)"
+    }
+  ]
+}

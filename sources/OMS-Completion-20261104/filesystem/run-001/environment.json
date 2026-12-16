@@ -1,0 +1,23 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "executable": "/home/user/workspace/audit-env/bin/python",
+  "os": "Linux-6.18.15-x86_64-with-glibc2.39",
+  "uname": [
+    "Linux",
+    "sbx-9685fe4c",
+    "6.18.15",
+    "#1 SMP Sat May  2 16:07:11 UTC 2026",
+    "x86_64"
+  ],
+  "model_signing_version": "1.1.1",
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/filesystem/run-001",
+  "write_root": "/home/user/workspace/OMS-Completion-20261104/filesystem",
+  "subprocess_environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/home/user/workspace/OMS-Completion-20261104/filesystem/run-001/private",
+    "XDG_CACHE_HOME": "/home/user/workspace/OMS-Completion-20261104/filesystem/run-001/private/cache",
+    "HOME": "/home/user/workspace/OMS-Completion-20261104/filesystem/run-001/private"
+  },
+  "filesystem": "ext2/ext3\n",
+  "mounts": "/dev/vdc / ext4 rw,relatime,discard,stripe=16 0 0\nproc /proc proc rw,nosuid,nodev,noexec,relatime 0 0\ntmpfs /dev tmpfs rw,nosuid,size=65536k,mode=755 0 0\ndevpts /dev/pts devpts rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666 0 0\nmqueue /dev/mqueue mqueue rw,nosuid,nodev,noexec,relatime 0 0\nsysfs /sys sysfs ro,nosuid,nodev,noexec,relatime 0 0\nselinuxfs /sys/fs/selinux selinuxfs rw,nosuid,noexec,relatime 0 0\ncgroup2 /sys/fs/cgroup cgroup2 ro,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot 0 0\nbpf /sys/fs/bpf bpf rw,nosuid,nodev,noexec,relatime,mode=700 0 0\ndebugfs /sys/kernel/debug debugfs rw,nosuid,nodev,noexec,relatime 0 0\nfusectl /sys/fs/fuse/connections fusectl rw,nosuid,nodev,noexec,relatime 0 0\nconfigfs /sys/kernel/config configfs rw,nosuid,nodev,noexec,relatime 0 0\ntmpfs /etc/hosts tmpfs rw,nosuid,nodev,size=407368k,nr_inodes=819200,mode=755 0 0\ntmpfs /dev/termination-log tmpfs rw,nosuid,nodev,size=407368k,nr_inodes=819200,mode=755 0 0\ntmpfs /etc/hostname tmpfs rw,nosuid,nodev,size=407368k,nr_inodes=819200,mode=755 0 0\ntmpfs /etc/resolv.conf tmpfs rw,nosuid,nodev,size=407368k,nr_inodes=819200,mode=755 0 0\nshm /dev/shm tmpfs rw,relatime 0 0\ndevtmpfs /dev/null devtmpfs rw,relatime,size=1015592k,nr_inodes=253898,mode=755 0 0\ndevtmpfs /dev/zero devtmpfs rw,relatime,size=1015592k,nr_inodes=253898,mode=755 0 0\ndevtmpfs /dev/full devtmpfs rw,relatime,size=1015592k,nr_inodes=253898,mode=755 0 0\ndevtmpfs /dev/tty devtmpfs rw,relatime,size=1015592k,nr_inodes=253898,mode=755 0 0\ndevtmpfs /dev/urandom devtmpfs rw,relatime,size=1015592k,nr_inodes=253898,mode=755 0 0\ndevtmpfs /dev/random devtmpfs rw,relatime,size=1015592k,nr_inodes=253898,mode=755 0 0\ndevtmpfs /dev/fuse devtmpfs rw,relatime,size=1015592k,nr_inodes=253898,mode=755 0 0\n/dev/root /usr/bin/tini ext4 ro,relatime,errors=remount-ro,data=ordered 0 0\ndevtmpfs /proc/interrupts devtmpfs rw,relatime,size=1015592k,nr_inodes=253898,mode=755 0 0\ndevtmpfs /proc/keys devtmpfs rw,relatime,size=1015592k,nr_inodes=253898,mode=755 0 0\ndevtmpfs /proc/timer_list devtmpfs rw,relatime,size=1015592k,nr_inodes=253898,mode=755 0 0\nproc /proc/bus proc ro,relatime 0 0\nproc /proc/fs proc ro,relatime 0 0\nproc /proc/irq proc ro,relatime 0 0\nproc /proc/sys proc ro,relatime 0 0\n"
+}

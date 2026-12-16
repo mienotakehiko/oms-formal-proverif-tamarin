@@ -1,0 +1,15 @@
+[
+  "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+  "--prove=key_secret",
+  "--prove=signature_origin",
+  "--prove=issued_unique",
+  "--prove=authenticated_predecessor",
+  "--prove=hwm_origin",
+  "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_normalized.spthy",
+  "--output=/home/user/workspace/OMS-Followup-20261104/p3/runs/05-linked-auth/proof.spthy",
+  "--output-json=/home/user/workspace/OMS-Followup-20261104/p3/runs/05-linked-auth/traces.json",
+  "+RTS",
+  "-N1",
+  "-M900m",
+  "-RTS"
+]

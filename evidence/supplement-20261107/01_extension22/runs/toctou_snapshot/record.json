@@ -1,0 +1,53 @@
+{
+  "mode": "execute",
+  "record": "sources/OMS-Completion-20261104/formal/runs/toctou_snapshot/record.json",
+  "model_sha256": "082a165c0789b71cea0b438380042a9ad2abff8e13e28f3fca977e0c20c24606",
+  "argv": [
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/toctou_snapshot.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/toctou_snapshot/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/toctou_snapshot/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "recorded_limit_s": 90,
+  "recorded_result_not_reestablished": true,
+  "started_utc": "2026-11-07T01:57:18.493905+00:00",
+  "command": [
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/toctou_snapshot.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/toctou_snapshot/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/toctou_snapshot/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/author/oms-extension-check/batch22/runs/toctou_snapshot/resources.txt",
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/toctou_snapshot.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/toctou_snapshot/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/toctou_snapshot/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "tool_sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 0.11578443000001926,
+  "status": "unclassified; inspect full output; no automatic safety verdict"
+}

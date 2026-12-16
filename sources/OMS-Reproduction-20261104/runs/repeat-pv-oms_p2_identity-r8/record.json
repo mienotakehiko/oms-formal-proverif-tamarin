@@ -1,0 +1,26 @@
+{
+  "label": "repeat-pv-oms_p2_identity-r8",
+  "started_utc": "2026-11-04T03:42:58.230079+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif",
+    "/home/user/workspace/OMS-Reproduction-20261104/baseline/models/proverif/oms_p2_identity.pv"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 0.009938761999364942,
+  "results": [
+    {
+      "query": "event(AcceptPinned(alice[],w_3)) ==> event(Signed(alice[],w_3))",
+      "verdict": "true"
+    },
+    {
+      "query": "event(AcceptUnpinned(alice[],w_3)) ==> event(Signed(alice[],w_3))",
+      "verdict": "false"
+    },
+    {
+      "query": "not event(AcceptPinned(alice[],w_3))",
+      "verdict": "false"
+    }
+  ]
+}

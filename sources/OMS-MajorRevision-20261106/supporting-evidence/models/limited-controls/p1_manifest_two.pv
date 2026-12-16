@@ -1,0 +1,52 @@
+(* Two entries, arbitrary public/reused contents, no fresh-content premise.
+   Release identifier is signed. Names are not restricted to be distinct. *)
+free net: channel.
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring,skey): bitstring.
+reduc forall m:bitstring,k:skey; checksign(sign(m,k),pk(k))=m.
+fun h(bitstring):bitstring.
+free shared,other,nameA,nameB:bitstring.
+event Authorized(bitstring,bitstring).
+event Member(bitstring,bitstring,bitstring).
+event Checked(bitstring,bitstring,bitstring).
+event Accepted(bitstring,bitstring).
+event Consumed(bitstring,bitstring,bitstring).
+event LoadedPair(bitstring,bitstring,bitstring,bitstring,bitstring).
+event Reused(bitstring,bitstring,bitstring).
+query r:bitstring,m:bitstring; event(Accepted(r,m)) ==> event(Authorized(r,m)).
+query r:bitstring,n:bitstring,x:bitstring; event(Consumed(r,n,x)) ==> event(Member(r,n,x)).
+query r:bitstring,n:bitstring,x:bitstring; event(Consumed(r,n,x)) ==> event(Checked(r,n,x)).
+(* Deliberately false without unique-name validation. *)
+query r:bitstring,n:bitstring,x:bitstring,y:bitstring;
+ event(LoadedPair(r,n,x,n,y)) ==> x=y.
+(* Reachability queries: RESULT ... is false means the event IS reachable. *)
+query r:bitstring,m:bitstring; event(Accepted(r,m)).
+query a:bitstring,b:bitstring,x:bitstring; event(Reused(a,b,x)).
+let Publisher(k:skey)=
+ in(net,(n1:bitstring,x:bitstring,n2:bitstring,y:bitstring));
+ new r:bitstring;
+ let m=((n1,h(x)),(n2,h(y))) in
+ event Authorized(r,m); event Member(r,n1,x); event Member(r,n2,y);
+ out(net,(r,m,sign((r,m),k),x,y)).
+let Verifier(p:pkey)=
+ in(net,(s:bitstring,x:bitstring,y:bitstring));
+ let (r:bitstring,((n1:bitstring,d1:bitstring),(n2:bitstring,d2:bitstring)))=checksign(s,p) in
+ if h(x)=d1 && h(y)=d2 then
+ event Checked(r,n1,x); event Checked(r,n2,y);
+ event Accepted(r,((n1,d1),(n2,d2)));
+ event Consumed(r,n1,x); event Consumed(r,n2,y);
+ event LoadedPair(r,n1,x,n2,y).
+(* Explicit honest two-release witness: same content, distinct release IDs. *)
+let ReuseWitness(k:skey)=
+ new a:bitstring; new b:bitstring;
+ let m=((nameA,h(shared)),(nameB,h(shared))) in
+ event Authorized(a,m); event Member(a,nameA,shared); event Member(a,nameB,shared);
+ event Authorized(b,m); event Member(b,nameA,shared); event Member(b,nameB,shared);
+ out(net,(a,m,sign((a,m),k),b,sign((b,m),k)));
+ in(net,(sa:bitstring,sb:bitstring));
+ if checksign(sa,pk(k))=(a,m) && checksign(sb,pk(k))=(b,m) then
+ event Reused(a,b,shared).
+process new k:skey; out(net,pk(k));
+ ((!Publisher(k)) | (!Verifier(pk(k))) | ReuseWitness(k))

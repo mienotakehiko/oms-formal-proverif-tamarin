@@ -1,0 +1,17 @@
+theory TOCTOU_Snapshot
+begin
+rule Start:
+ [ Fr(~s), In(good) ] --[ Checked(~s,'path',good) ]->
+ [ Snapshot(~s,good), Cell(~s,good) ]
+rule Replace:
+ [ Cell(s,x), In(y) ] --[ Replaced(s,x,y) ]-> [ Cell(s,y) ]
+rule Consume:
+ [ Snapshot(s,checked) ] --[ Consumed(s,'path',checked) ]-> []
+lemma honest_reachable: exists-trace
+ "Ex s x #i #j. Checked(s,'path',x)@i & Consumed(s,'path',x)@j & #i<#j"
+lemma checked_equals_consumed:
+ "All s x #i. Consumed(s,'path',x)@i ==> Ex #j. Checked(s,'path',x)@j & #j<#i"
+lemma replacement_then_safe_consume: exists-trace
+ "Ex s x y #i #j #k. Checked(s,'path',x)@i & Replaced(s,x,y)@j &
+ Consumed(s,'path',x)@k & not(x=y) & #i<#j & #j<#k"
+end

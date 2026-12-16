@@ -1,0 +1,458 @@
+[
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/SHA256SUMS",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/RECEIVED-SHA256SUMS.txt",
+    "received_sha256": "9ac39c31933b9995fdbac1588df5479072050b5dbc99bb08d7875e63271ad1b4",
+    "public_sha256": "9ac39c31933b9995fdbac1588df5479072050b5dbc99bb08d7875e63271ad1b4",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 2644
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/scope.json",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/scope.json",
+    "received_sha256": "0291c0268d9b61231fad6e624ca0ed7cb8c9d7372847c17cec04c18231e945d7",
+    "public_sha256": "0291c0268d9b61231fad6e624ca0ed7cb8c9d7372847c17cec04c18231e945d7",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 408
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/__init__.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/__init__.py",
+    "received_sha256": "4324d46b11a1b23635828069fed166f49961a67fa99c12edbb2906e5e50272b2",
+    "public_sha256": "4324d46b11a1b23635828069fed166f49961a67fa99c12edbb2906e5e50272b2",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 5060
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/__main__.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/__main__.py",
+    "received_sha256": "321adbd81b8de2b7fb4a3f6fbe47473d47fe50d5692e3e553bdb2f1a962a4fea",
+    "public_sha256": "321adbd81b8de2b7fb4a3f6fbe47473d47fe50d5692e3e553bdb2f1a962a4fea",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 796
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_cli.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_cli.py",
+    "received_sha256": "2717491ac7bb44d2b956983f680762eb8fbf5e309bd0f5f146fc497ce3aae3ae",
+    "public_sha256": "2717491ac7bb44d2b956983f680762eb8fbf5e309bd0f5f146fc497ce3aae3ae",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 28296
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/__init__.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/__init__.py",
+    "received_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+    "public_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 585
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/hashing.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/hashing.py",
+    "received_sha256": "c0cc7ce765459056628ee0d6ab4de5371e792422c9252c47579d53426bd12ace",
+    "public_sha256": "c0cc7ce765459056628ee0d6ab4de5371e792422c9252c47579d53426bd12ace",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 4113
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/io.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/io.py",
+    "received_sha256": "eb9ae3b1a1163a3f6267e056066b04579f12fac4a077e7c43f07970e12489ee1",
+    "public_sha256": "eb9ae3b1a1163a3f6267e056066b04579f12fac4a077e7c43f07970e12489ee1",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 10669
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/memory.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_hashing/memory.py",
+    "received_sha256": "41aa5a7ecc8a703e5786358f411e81a66e4870f9b95e5a77516d0fd4a2aebf8c",
+    "public_sha256": "41aa5a7ecc8a703e5786358f411e81a66e4870f9b95e5a77516d0fd4a2aebf8c",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 3806
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/__init__.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/__init__.py",
+    "received_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+    "public_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 585
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/file.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/file.py",
+    "received_sha256": "d1698f6c17bfd7c733c1ba14bb7a9171112a6e26d59afd082107bfc1b503cbf6",
+    "public_sha256": "d1698f6c17bfd7c733c1ba14bb7a9171112a6e26d59afd082107bfc1b503cbf6",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 6693
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/file_shard.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/file_shard.py",
+    "received_sha256": "0d665b827e720d21f2ffb4aa27ca6030c170350788a636088bdb4bd6730e4508",
+    "public_sha256": "0d665b827e720d21f2ffb4aa27ca6030c170350788a636088bdb4bd6730e4508",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 8526
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/serialization.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_serialization/serialization.py",
+    "received_sha256": "5bb16cbfc6bebdf4725465588ba4624f43d29b8d4f26e39e30a94ce7359c82d3",
+    "public_sha256": "5bb16cbfc6bebdf4725465588ba4624f43d29b8d4f26e39e30a94ce7359c82d3",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 3088
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/__init__.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/__init__.py",
+    "received_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+    "public_sha256": "bebd3d4f3296881c0004a2ded82a6b0188954613376a5197d77eabba4e49db2a",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 585
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/pkcs11uri.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/pkcs11uri.py",
+    "received_sha256": "3f10a58f6ff55c5cb2f161f881059851ea89040ce7d98730f71d4181f2048f86",
+    "public_sha256": "3f10a58f6ff55c5cb2f161f881059851ea89040ce7d98730f71d4181f2048f86",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 16822
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_certificate.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_certificate.py",
+    "received_sha256": "f2a8a06b180da180b7119996c20f615fc7d0dc3e2c71826e9ea627bb9eaa672e",
+    "public_sha256": "f2a8a06b180da180b7119996c20f615fc7d0dc3e2c71826e9ea627bb9eaa672e",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 9602
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_ec_key.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_ec_key.py",
+    "received_sha256": "605d481661784c088f279d3adffd86ef228ffcf35e701c1a7ba8ff2e6ca03ec5",
+    "public_sha256": "605d481661784c088f279d3adffd86ef228ffcf35e701c1a7ba8ff2e6ca03ec5",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 7362
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_pkcs11.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_pkcs11.py",
+    "received_sha256": "a421cdb03ab4ffff6438ef6f7885a1c793308e6c7f615fb0477df49734c2635d",
+    "public_sha256": "a421cdb03ab4ffff6438ef6f7885a1c793308e6c7f615fb0477df49734c2635d",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 9312
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_sigstore.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_sigstore.py",
+    "received_sha256": "ba5e259cb4ec2853b95f0e8edfa6840c300e358357eca1b7969a0d7b982661a4",
+    "public_sha256": "ba5e259cb4ec2853b95f0e8edfa6840c300e358357eca1b7969a0d7b982661a4",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 9364
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_sigstore_pb.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/sign_sigstore_pb.py",
+    "received_sha256": "db78ca10f2c1af44cdfe1f61e31770daa89a457a6fc90c6c399d1a3c9bdc3c4c",
+    "public_sha256": "db78ca10f2c1af44cdfe1f61e31770daa89a457a6fc90c6c399d1a3c9bdc3c4c",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 5808
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/signing.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/_signing/signing.py",
+    "received_sha256": "23e67bbab97a172ee5f07fbe54855fa2427969c9f5ff05238a165471e3cc8f24",
+    "public_sha256": "23e67bbab97a172ee5f07fbe54855fa2427969c9f5ff05238a165471e3cc8f24",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 13510
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/hashing.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/hashing.py",
+    "received_sha256": "b8ff1266739d6bf741e41a6545ed65c4e143c4320f67f5489c63223be606bb71",
+    "public_sha256": "b8ff1266739d6bf741e41a6545ed65c4e143c4320f67f5489c63223be606bb71",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 16568
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/manifest.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/manifest.py",
+    "received_sha256": "7fe1acaf2f268469ee484bcd69524678d96d609ef67f757882e23c75e1fbccda",
+    "public_sha256": "7fe1acaf2f268469ee484bcd69524678d96d609ef67f757882e23c75e1fbccda",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 16297
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/signing.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/signing.py",
+    "received_sha256": "af8d4075986704134917e1bdc3dd4e6ebe60ffa86edf3039d8800ed736170021",
+    "public_sha256": "af8d4075986704134917e1bdc3dd4e6ebe60ffa86edf3039d8800ed736170021",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 11126
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/verifying.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/sources/model_signing/verifying.py",
+    "received_sha256": "a7f8ff9dbae2764fe25928d0ee223c1bfab5365b8d8c136f3b34699e120301a2",
+    "public_sha256": "a7f8ff9dbae2764fe25928d0ee223c1bfab5365b8d8c136f3b34699e120301a2",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 10799
+  },
+  {
+    "received_path": "OMS-23sources-20261108/OMS-23sources-review-20261107/verification.csv",
+    "public_path": "evidence/e4-sources-20261108/OMS-23sources-20261108/OMS-23sources-review-20261107/verification.csv",
+    "received_sha256": "06d4e1e9ac3c6c588825d1a7ddf5ad76623d189f694d6e4be75af944e0a81623",
+    "public_sha256": "06d4e1e9ac3c6c588825d1a7ddf5ad76623d189f694d6e4be75af944e0a81623",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 4117
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/23πé╜πâ╝πé╣_σàâΣ┐¥σ¡ÿSHAτàºσÉêΦí¿_20261108.csv",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/23ソース_元保存SHA照合表_20261108.csv",
+    "received_sha256": "fa8e09fec5cfc9e7b02593e31f5d47ddbaded46bc29145ed5cd5144275ba9b50",
+    "public_sha256": "72e57f6fa5b484782a056889660ebbdfdb1b3f5eb264cf232268248b30b88ef6",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 5917
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/E4c_E4d_µùóσ¡ÿΦ¿╝µïáπâÅπââπé╖πâÑτàºσÉêΦí¿.csv",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/E4c_E4d_既存証拠ハッシュ照合表.csv",
+    "received_sha256": "606e16c2dae87e47ff3b376cd6a854f45c38bd7dd25aa156e7930fa82f1b2609",
+    "public_sha256": "ecffe499c5d50c789b3e112c2551d4b901f5f192c40612619456f98c96818553",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 981
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/OMS_E4cE4d_23πé╜πâ╝πé╣_τï¼τ½ïτ¢úµƒ╗σá▒σæè_20261108.md",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/OMS_E4cE4d_23ソース_独立監査報告_20261108.md",
+    "received_sha256": "73d25f85ae224a7768082564aa103820a523b0adcaf97bf356e96aa7e51b4738",
+    "public_sha256": "f5b2934ece48e65b3fb0f36b33128c4c04bc89b2dfe83cafe9890ed26ec4de6d",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 8555
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/README_µÅÉσç║µÖéπü«σî║σêÑ.md",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/README_提出時の区別.md",
+    "received_sha256": "455227850ab551ba4db1674c0c3866a9d2a1b2c579313c3b2704dcaee34ff986",
+    "public_sha256": "455227850ab551ba4db1674c0c3866a9d2a1b2c579313c3b2704dcaee34ff986",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 743
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/SHA256SUMS",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/RECEIVED-SHA256SUMS.txt",
+    "received_sha256": "441ddc9813c5de04eb21fd0219621c097f61ed9bd2888b4fce76a112105c5b25",
+    "public_sha256": "441ddc9813c5de04eb21fd0219621c097f61ed9bd2888b4fce76a112105c5b25",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 1301
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_record.json",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/cli-baseline_record.json",
+    "received_sha256": "58c57c38598c82b358d64046624295f63b21adcbac8395345b0add3d3207ab44",
+    "public_sha256": "e0f15aa456feeee8123e8c1ca8ead46650126ab74041c200571fdcd3697d5da3",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 360
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_resources.txt",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/cli-baseline_resources.txt",
+    "received_sha256": "4a4110849d6045d4b2ae6e97f427ddc50200d45a5a846c37d73d8aba7377be09",
+    "public_sha256": "97feb404953d93018ef0454fcb65a33d3ea6d5463096950f99461f0818ba819f",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 861
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_stderr.log",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/cli-baseline_stderr.log",
+    "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 0
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/cli-baseline_stdout.log",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/cli-baseline_stdout.log",
+    "received_sha256": "28b6c1bfdb096989cce1f0ce6abe91902ed4820806c009df6a66203ee5f66bec",
+    "public_sha256": "ba9de222a4c4454978386d1e0049c9d5a525830faf0181a4cbb9381905a94651",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 1429
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/environment-supplement.json",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/environment-supplement.json",
+    "received_sha256": "0ba9bd2043b2a57b5762ee92857ac5f8340f71836b00173db465a147fcb9c366",
+    "public_sha256": "0ba9bd2043b2a57b5762ee92857ac5f8340f71836b00173db465a147fcb9c366",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 1584
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/run_evidence.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/run_evidence.py",
+    "received_sha256": "df7ea6b4697a02d4c3a7548d290abf52a84bf9911bc6053a64ade7b64dc91044",
+    "public_sha256": "c701d3ff5eb111f929b5e068f522840d240bb735ab620540bab10be7e50e984f",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 4299
+  },
+  {
+    "received_path": "OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/Φú£σè⌐σ▒Ñµ¡┤_20261104_cli_baseline/run_m6.sh",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-audit-20261108/OMS_Evidence_Audit_20261108/補助履歴_20261104_cli_baseline/run_m6.sh",
+    "received_sha256": "f011fb8cb973640e7dafc9daf41da85daa5a49584a3242ffdc24882d79fa28e7",
+    "public_sha256": "f011fb8cb973640e7dafc9daf41da85daa5a49584a3242ffdc24882d79fa28e7",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 6685
+  },
+  {
+    "received_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/E4_provenance_inventory.json",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/E4_provenance_inventory.json",
+    "received_sha256": "20b3956825688c79b1a47af0410caae73f5890b513ac134ac69898941e49691c",
+    "public_sha256": "20b3956825688c79b1a47af0410caae73f5890b513ac134ac69898941e49691c",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 1737
+  },
+  {
+    "received_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/E4_provenance_memo.md",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/E4_provenance_memo.md",
+    "received_sha256": "4e720aee149247a9350abe2b2e8063182ce5ffe1edb048d91f6a14e371a53b36",
+    "public_sha256": "4e720aee149247a9350abe2b2e8063182ce5ffe1edb048d91f6a14e371a53b36",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 1222
+  },
+  {
+    "received_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/SHA256SUMS",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/RECEIVED-SHA256SUMS.txt",
+    "received_sha256": "03a937eb1b837982a16372ddf16623c66002054baee32cf75ad37ba20afd9b15",
+    "public_sha256": "03a937eb1b837982a16372ddf16623c66002054baee32cf75ad37ba20afd9b15",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 568
+  },
+  {
+    "received_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/log_E4c.txt",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/log_E4c.txt",
+    "received_sha256": "074229a5fedec8052a798620aec2e5f6fd3dbc21e66ec7578e661e18ab5bb950",
+    "public_sha256": "074229a5fedec8052a798620aec2e5f6fd3dbc21e66ec7578e661e18ab5bb950",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 170
+  },
+  {
+    "received_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/log_E4d.txt",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/log_E4d.txt",
+    "received_sha256": "10e7c840616a72cd8cabd945d2ba46b50b87ed77b1499c8f78e5c5d43cc4b2f2",
+    "public_sha256": "10e7c840616a72cd8cabd945d2ba46b50b87ed77b1499c8f78e5c5d43cc4b2f2",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 23
+  },
+  {
+    "received_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/m6_results.csv",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/m6_results.csv",
+    "received_sha256": "f55e0294d7273d8641360686e57ef3c4539b5927d64cbe1e30e58438b82b13e7",
+    "public_sha256": "f55e0294d7273d8641360686e57ef3c4539b5927d64cbe1e30e58438b82b13e7",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 878
+  },
+  {
+    "received_path": "OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/run_m6.sh",
+    "public_path": "evidence/e4-sources-20261108/OMS-E4-evidence-20261108/OMS-E4-evidence-20261107/selected_evidence/run_m6.sh",
+    "received_sha256": "f011fb8cb973640e7dafc9daf41da85daa5a49584a3242ffdc24882d79fa28e7",
+    "public_sha256": "f011fb8cb973640e7dafc9daf41da85daa5a49584a3242ffdc24882d79fa28e7",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 6685
+  },
+  {
+    "received_path": "OMS-four-way-20261108/OMS-four-way-20261108.csv",
+    "public_path": "evidence/e4-sources-20261108/OMS-four-way-20261108/OMS-four-way-20261108.csv",
+    "received_sha256": "e4e41439bfabbd522542571f8dad42c115f7ebcfa10f960bce69a222cfd56a60",
+    "public_sha256": "e4e41439bfabbd522542571f8dad42c115f7ebcfa10f960bce69a222cfd56a60",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 9278
+  },
+  {
+    "received_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/23ソース_4者照合.csv",
+    "public_path": "evidence/e4-sources-20261108/OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/23ソース_4者照合.csv",
+    "received_sha256": "50f8fdf432b5a4687ba213d081a843f1b1d95953a9d8193fd577a5a18da02f4b",
+    "public_sha256": "e4e41439bfabbd522542571f8dad42c115f7ebcfa10f960bce69a222cfd56a60",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 9278
+  },
+  {
+    "received_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/OMS_追加証拠_最終照合報告_20261108.md",
+    "public_path": "evidence/e4-sources-20261108/OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/OMS_追加証拠_最終照合報告_20261108.md",
+    "received_sha256": "a9d5502489ea6273b1569eda5667857ac8fbd61ca98308d3334655ddd935db67",
+    "public_sha256": "a9d5502489ea6273b1569eda5667857ac8fbd61ca98308d3334655ddd935db67",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 10312
+  },
+  {
+    "received_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/SHA256SUMS",
+    "public_path": "evidence/e4-sources-20261108/OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/RECEIVED-SHA256SUMS.txt",
+    "received_sha256": "e6fe6ff1f273643f8cc763c6ba6e35ac72d97666fc024193164cb63de5c06590",
+    "public_sha256": "e6fe6ff1f273643f8cc763c6ba6e35ac72d97666fc024193164cb63de5c06590",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 418
+  },
+  {
+    "received_path": "OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/独立監査サマリー.json",
+    "public_path": "evidence/e4-sources-20261108/OMS-independent-report-20261108/OMS_追加2ファイル_独立監査_20261108/独立監査サマリー.json",
+    "received_sha256": "fdfe8fb7abdcbb824cd0b54a5fa13ea10121b07b6519dce00e3dea22ea424d2a",
+    "public_sha256": "fdfe8fb7abdcbb824cd0b54a5fa13ea10121b07b6519dce00e3dea22ea424d2a",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 1420
+  },
+  {
+    "received_path": "OMS-kit-20261108/OMS_E4cE4d_23ソース_取得マニュアル.md",
+    "public_path": "evidence/e4-sources-20261108/OMS-kit-20261108/OMS_E4cE4d_23ソース_取得マニュアル.md",
+    "received_sha256": "bcb2bf75c95a2bb8090b28c4d3f83049ebdc326e7e5939187dda08c58c803922",
+    "public_sha256": "f6d089d2161f0eb649b9fa2de8710a561c7037fd9cd4a0997747a263e94be1f0",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 15655
+  },
+  {
+    "received_path": "OMS-kit-20261108/README_最初に読む.md",
+    "public_path": "evidence/e4-sources-20261108/OMS-kit-20261108/README_最初に読む.md",
+    "received_sha256": "35c80e296358f9e8e68992b230d3760c0d857df37f4d40be41f05d1e4d148195",
+    "public_sha256": "35c80e296358f9e8e68992b230d3760c0d857df37f4d40be41f05d1e4d148195",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 1636
+  },
+  {
+    "received_path": "OMS-kit-20261108/oms_collect_23_sources.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-kit-20261108/oms_collect_23_sources.py",
+    "received_sha256": "222d7703302d7e8ccad58e51d176976ce2ebb9bfdf693d714f8793a96e2d9d9a",
+    "public_sha256": "222d7703302d7e8ccad58e51d176976ce2ebb9bfdf693d714f8793a96e2d9d9a",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 7241
+  },
+  {
+    "received_path": "OMS-kit-20261108/oms_e4_evidence_inventory.py",
+    "public_path": "evidence/e4-sources-20261108/OMS-kit-20261108/oms_e4_evidence_inventory.py",
+    "received_sha256": "4522ec7d2feb1f37015db2d9e4a8798947b67250b11a609205340b2513bbba2b",
+    "public_sha256": "4522ec7d2feb1f37015db2d9e4a8798947b67250b11a609205340b2513bbba2b",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 6077
+  },
+  {
+    "received_path": "OMS-kit-20261108/参考_元ZIP記載23ソース_SHA256.csv",
+    "public_path": "evidence/e4-sources-20261108/OMS-kit-20261108/参考_元ZIP記載23ソース_SHA256.csv",
+    "received_sha256": "d74a398c9accdabf551796c56322acd40ad846e99899f326157c23ec880c8942",
+    "public_sha256": "0e86c301d95f4b40f3115c14c5d55dbd953714c6f5d344a74ff74f138126bffd",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 5384
+  },
+  {
+    "received_path": "OMS-missing-20261108/OMS-missing-20261108.csv",
+    "public_path": "evidence/e4-sources-20261108/OMS-missing-20261108/OMS-missing-20261108.csv",
+    "received_sha256": "a0b1e1c3f10fefc9faf6f012a67d39bdcb7b2e37141dd8b6b01330745c353364",
+    "public_sha256": "a0b1e1c3f10fefc9faf6f012a67d39bdcb7b2e37141dd8b6b01330745c353364",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 2913
+  },
+  {
+    "received_path": "OMS-original-sha-20261108/OMS-original-sha-20261108.csv",
+    "public_path": "evidence/e4-sources-20261108/OMS-original-sha-20261108/OMS-original-sha-20261108.csv",
+    "received_sha256": "72e57f6fa5b484782a056889660ebbdfdb1b3f5eb264cf232268248b30b88ef6",
+    "public_sha256": "72e57f6fa5b484782a056889660ebbdfdb1b3f5eb264cf232268248b30b88ef6",
+    "transformation": "UTF-8 text copy; BOM removed if present; private home redacted; decoded ZIP filename when needed; received checksum renamed",
+    "bytes": 5917
+  }
+]

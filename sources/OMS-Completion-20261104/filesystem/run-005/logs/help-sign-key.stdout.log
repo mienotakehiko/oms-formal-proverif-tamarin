@@ -1,0 +1,29 @@
+Usage: model_signing sign key [OPTIONS] MODEL_PATH
+
+  Sign using a private key (paired with a public one).
+
+  Signing the model at MODEL_PATH, produces the signature at SIGNATURE_PATH
+  (as per `--signature` option). Files in IGNORE_PATHS are not part of the
+  signature.
+
+  Traditionally, signing could be achieved by using a public/private key pair.
+  Pass the signing key using `--private_key`.
+
+  Note that this method does not provide a way to tie to the identity of the
+  signer, outside of pairing the keys. Also note that we don't offer key
+  management protocols.
+
+Options:
+  --ignore-paths IGNORE_PATHS     File paths to ignore when signing or
+                                  verifying.
+  --ignore-git-paths / --no-ignore-git-paths
+                                  Ignore git-related files when signing or
+                                  verifying.  [default: ignore-git-paths]
+  --allow_symlinks                Whether to allow following symlinks when
+                                  signing or verifying files.
+  --signature SIGNATURE_PATH      Location of the signature file to generate.
+                                  Defaults to `model.sig`.
+  --private_key PRIVATE_KEY       Path to the private key, as a PEM-encoded
+                                  file.  [required]
+  --password PASSWORD             Password for the key encryption, if any
+  -h, --help                      Show this message and exit.

@@ -1,0 +1,58 @@
+[
+  {
+    "path": "baseline/models/proverif/oms_p1_ignore_paths.pv",
+    "sha256": "cab1fa67d8c84a42edb4946897355693c30339094b06628cb513f2631c780fa6"
+  },
+  {
+    "path": "baseline/models/proverif/oms_p1_ignore_unsigned.pv",
+    "sha256": "9ce8dee9f7710ec0fc8b93f8763038b01368f2fdcd28be205db6ba21b78d5ecc"
+  },
+  {
+    "path": "baseline/models/proverif/oms_p1_ignore_unsigned_fixed.pv",
+    "sha256": "86a63f5e0541cf355a48521e59d0c34fc0ba3a7583bac97662eddaa26f7392b4"
+  },
+  {
+    "path": "baseline/models/proverif/oms_p1_strict.pv",
+    "sha256": "6b0c452c4f1183de2b22eb0d12079e0c45c19be04d46ca80571ca4e9eee0be5d"
+  },
+  {
+    "path": "baseline/models/proverif/oms_p2_identity.pv",
+    "sha256": "a76fbf4deb280b7acbf1f0911b621c50aadbbab5983282d0a1f4073efea7a0e6"
+  },
+  {
+    "path": "baseline/models/proverif/oms_p3_stateless.pv",
+    "sha256": "31af1d35e8b66a191097baed52495bb0a11914611da327b4fd7fc0ef426b02bb"
+  },
+  {
+    "path": "baseline/models/proverif/oms_p4_tlog.pv",
+    "sha256": "36c51a44b08815cdc591b7390e87754b8d43fa8c0374c812edf6fed6e928ee42"
+  },
+  {
+    "path": "baseline/models/tamarin/oms_p1_ignore_unsigned.spthy",
+    "sha256": "ad651b03d8907e0b0393e47808a6e17d823d22c50c96b62999121560e94f1790"
+  },
+  {
+    "path": "baseline/models/tamarin/oms_p1_inductive.spthy",
+    "sha256": "b3eb3dfd6a15932f142d0aad265abc65da54988000009039d429feec824eb2b2"
+  },
+  {
+    "path": "baseline/models/tamarin/oms_p3_ablA.spthy",
+    "sha256": "506c853b9b6b987a7e7fd4fe96f85c8d9e6895ade81e669599422dca322a37ad"
+  },
+  {
+    "path": "baseline/models/tamarin/oms_p3_ablB.spthy",
+    "sha256": "3366302bf9456ffe47e8759f7e9bd368160d1c78053cce10e186eab1420963e3"
+  },
+  {
+    "path": "baseline/models/tamarin/oms_p3_base_final.spthy",
+    "sha256": "8c8b5d5cba829c24f4ee3602e3d37fe4c54efbdf063f3900b9c9e84f37f91d05"
+  },
+  {
+    "path": "baseline/models/tamarin/oms_p3_fixed_final.spthy",
+    "sha256": "1ec75f3768cd6d878ac618076e06c60b626b08c6bc3766468f11def86b89585a"
+  },
+  {
+    "path": "baseline/models/tamarin/oms_p4_tlog.spthy",
+    "sha256": "d564624e81062841a56a4d27c30dc585d62a2ef04de4d45565cd7fe6d1bdbf75"
+  }
+]

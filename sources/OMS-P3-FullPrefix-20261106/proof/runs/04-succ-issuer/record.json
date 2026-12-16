@@ -1,0 +1,48 @@
+{
+  "label": "04-succ-issuer",
+  "start": {
+    "UTC": "2026-11-06T03:42:31.843286+00:00",
+    "JST": "2026-11-06T12:42:31.843286+09:00"
+  },
+  "end": {
+    "UTC": "2026-11-06T03:42:32.208865+00:00",
+    "JST": "2026-11-06T12:42:32.208865+09:00"
+  },
+  "elapsed_seconds": 0.36503335700399475,
+  "returncode": 0,
+  "timeout": false,
+  "model": "models/succ-issuer.spthy",
+  "sha256": "af9483917b1dd554c52e6b8ef58f45ff818f1bab4569b1631b9e84bcd72b8beb",
+  "queries": "ALL",
+  "heuristic": "s",
+  "bound": 18,
+  "statuses": [
+    [
+      "issued_unique",
+      "all-traces",
+      "verified (13 steps)"
+    ],
+    [
+      "issued_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "issued_outgoing_unique",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_edge_order",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_predecessor",
+      "all-traces",
+      "verified (8 steps)"
+    ]
+  ],
+  "proof_exists": true,
+  "proof_sha256": "f1e2bbbe7e9f42b79320113157c74f5eec309d231320998692a72c334e683a45"
+}

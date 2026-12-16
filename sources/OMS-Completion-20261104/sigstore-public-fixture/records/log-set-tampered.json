@@ -1,0 +1,21 @@
+{
+  "name": "log-set-tampered",
+  "cmd": [
+    "/home/user/workspace/audit-env/bin/python",
+    "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+    "--verify-child",
+    "log-set-tampered"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+  "started_at": "2026-11-04T06:02:38.826757+00:00",
+  "timeout_seconds": 30,
+  "exit_code": 1,
+  "timed_out": false,
+  "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+  "stderr": "Verification failed with error: invalid log entry: SET: invalid inclusion promise: keyring: invalid signature\n",
+  "elapsed_seconds": 0.45195882900225115,
+  "finished_at": "2026-11-04T06:02:39.278717+00:00",
+  "classification": "cryptographic_evidence_rejection",
+  "parser_accepted": true,
+  "success": false
+}

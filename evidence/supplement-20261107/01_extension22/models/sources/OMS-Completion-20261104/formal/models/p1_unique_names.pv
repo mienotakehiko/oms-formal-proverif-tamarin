@@ -1,0 +1,24 @@
+free net:channel.
+type skey.
+type pkey.
+fun pk(skey):pkey.
+fun sign(bitstring,skey):bitstring.
+reduc forall m:bitstring,k:skey; checksign(sign(m,k),pk(k))=m.
+fun h(bitstring):bitstring.
+event Authorized(bitstring,bitstring).
+event Accepted(bitstring,bitstring).
+event LoadedPair(bitstring,bitstring,bitstring,bitstring,bitstring).
+query r:bitstring,m:bitstring; event(Accepted(r,m)) ==> event(Authorized(r,m)).
+query r:bitstring,n:bitstring,x:bitstring,y:bitstring;
+ event(LoadedPair(r,n,x,n,y)) ==> x=y.
+query r:bitstring,m:bitstring; event(Accepted(r,m)).
+let Publisher(k:skey)=
+ in(net,(n1:bitstring,x:bitstring,n2:bitstring,y:bitstring));
+ new r:bitstring; let m=((n1,h(x)),(n2,h(y))) in
+ event Authorized(r,m); out(net,sign((r,m),k)).
+let Verifier(p:pkey)=
+ in(net,(s:bitstring,x:bitstring,y:bitstring));
+ let (r:bitstring,((n1:bitstring,d1:bitstring),(n2:bitstring,d2:bitstring)))=checksign(s,p) in
+ if n1<>n2 then if h(x)=d1 && h(y)=d2 then
+ event Accepted(r,((n1,d1),(n2,d2))); event LoadedPair(r,n1,x,n2,y).
+process new k:skey; out(net,pk(k)); ((!Publisher(k)) | (!Verifier(pk(k))))

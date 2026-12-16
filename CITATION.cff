@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you reuse these models or this evidence, cite this repository and the book chapter that it accompanies."
+title: "Models and evidence for A Formal Analysis of OpenSSF Model Signing for the AI Model Supply Chain"
+type: software
+authors:
+  - family-names: Mieno
+    given-names: Takehiko
+    affiliation: "Business Development Division, EPSON AVASYS Corporation, Nagano, Japan"
+    orcid: "https://orcid.org/0009-0002-1646-2333"
+repository-code: "https://github.com/mienotakehiko/oms-formal-proverif-tamarin"
+license: MIT
+keywords:
+  - "AI Supply Chain Security"
+  - "Formal Verification"
+  - "MLOps Security"
+  - "Model Signing"
+  - "OpenSSF Model Signing"
+  - "ProVerif"
+  - "Rollback Attacks"
+  - "Sigstore"
+  - "Symbolic Protocol Analysis"
+  - "Tamarin Prover"

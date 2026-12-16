@@ -1,0 +1,156 @@
+{
+  "label": "04-linked-full-adj",
+  "start": {
+    "UTC": "2026-11-06T04:21:56.651262+00:00",
+    "JST": "2026-11-06T13:21:56.651262+09:00"
+  },
+  "end": {
+    "UTC": "2026-11-06T04:22:17.531465+00:00",
+    "JST": "2026-11-06T13:22:17.531465+09:00"
+  },
+  "elapsed_seconds": 20.879426428000443,
+  "returncode": 0,
+  "timeout": false,
+  "model": "linked-full-adj.spthy",
+  "before_hashes": {
+    "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-full-adj.spthy": "1b4086894486bbc683359dd3d3423913b8201dc7dce9657b3dba6184369b3468",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+  },
+  "after_hashes": {
+    "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-full-adj.spthy": "1b4086894486bbc683359dd3d3423913b8201dc7dce9657b3dba6184369b3468",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+  },
+  "queries": "ALL",
+  "expected": [
+    "key_secret",
+    "signature_origin",
+    "hwm_key_origin",
+    "issued_unique",
+    "issued_nonzero",
+    "issued_outgoing_unique",
+    "issued_edge_order",
+    "authenticated_predecessor",
+    "installed_nonzero",
+    "no_reinstall",
+    "installed_predecessor",
+    "no_revisit",
+    "honest_three",
+    "issued_predecessor",
+    "prefix_predecessor",
+    "one_issued_per_time",
+    "one_installed_per_time",
+    "adjacent_issue_no_between",
+    "prefix_all_earlier",
+    "prefix_order_exact"
+  ],
+  "heuristic": "I",
+  "bound": 14,
+  "statuses": [
+    [
+      "key_secret",
+      "all-traces",
+      "verified (7 steps)"
+    ],
+    [
+      "signature_origin",
+      "all-traces",
+      "verified (11 steps)"
+    ],
+    [
+      "hwm_key_origin",
+      "all-traces",
+      "verified (7 steps)"
+    ],
+    [
+      "issued_unique",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "issued_outgoing_unique",
+      "all-traces",
+      "verified (11 steps)"
+    ],
+    [
+      "issued_edge_order",
+      "all-traces",
+      "verified (8 steps)"
+    ],
+    [
+      "authenticated_predecessor",
+      "all-traces",
+      "verified (77 steps)"
+    ],
+    [
+      "installed_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "no_reinstall",
+      "all-traces",
+      "verified (15 steps)"
+    ],
+    [
+      "installed_predecessor",
+      "all-traces",
+      "verified (5 steps)"
+    ],
+    [
+      "no_revisit",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "honest_three",
+      "exists-trace",
+      "analysis incomplete (73 steps)"
+    ],
+    [
+      "issued_predecessor",
+      "all-traces",
+      "verified (8 steps)"
+    ],
+    [
+      "prefix_predecessor",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "one_issued_per_time",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "one_installed_per_time",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "adjacent_issue_no_between",
+      "all-traces",
+      "analysis incomplete (153 steps)"
+    ],
+    [
+      "prefix_all_earlier",
+      "all-traces",
+      "analysis incomplete (43 steps)"
+    ],
+    [
+      "prefix_order_exact",
+      "all-traces",
+      "analysis incomplete (214 steps)"
+    ]
+  ],
+  "proof_exists": true,
+  "proof_sha256": "d330d8f6f5af6f5a15825e214f59add00e1a68437d665695e9c9014d99a2dca2",
+  "sorry": true,
+  "all_closed": false
+}

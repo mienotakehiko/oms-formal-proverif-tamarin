@@ -1,0 +1,152 @@
+{
+  "scope": "public candidate assembly; no new prover/CLI/auth experiment; no git or remote operations",
+  "checks": {
+    "helper_regression": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.095s\n\nOK\n"
+    },
+    "relocated_direct_dry_run": {
+      "mode": "dry-run",
+      "plans": [
+        {
+          "model": "linked",
+          "sha256": "1fe0ff5f4389c03ba9badb5214ab1e36ede91de89c9fe99cea6f706bca99c404",
+          "command": [
+            "tamarin-prover",
+            "/tmp/oms-relocated-1jbbvid7/unrelated-parent/reproduction/direct-proof/models/linked-final-clean.spthy",
+            "--prove",
+            "--with-maude=maude",
+            "--heuristic=s",
+            "--bound=24",
+            "--output=/tmp/oms-relocated-1jbbvid7/unrelated-parent/reproduction/new-direct-runs/linked/proof.spthy",
+            "--output-json=/tmp/oms-relocated-1jbbvid7/unrelated-parent/reproduction/new-direct-runs/linked/traces.json",
+            "+RTS",
+            "-N1",
+            "-M600m",
+            "-RTS"
+          ],
+          "queries": [
+            "key_secret",
+            "signature_origin",
+            "hwm_key_origin",
+            "issued_unique",
+            "issued_nonzero",
+            "issued_outgoing_unique",
+            "issued_edge_order",
+            "authenticated_predecessor",
+            "installed_nonzero",
+            "no_reinstall",
+            "installed_predecessor",
+            "no_revisit",
+            "honest_three",
+            "issued_predecessor",
+            "prefix_predecessor",
+            "one_issued_per_time",
+            "one_installed_per_time",
+            "issued_zero_first",
+            "issued_step_cut",
+            "prefix_all_earlier",
+            "prefix_order_exact"
+          ],
+          "input_has_existing_proof": false
+        },
+        {
+          "model": "succ",
+          "sha256": "3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4",
+          "command": [
+            "tamarin-prover",
+            "/tmp/oms-relocated-1jbbvid7/unrelated-parent/reproduction/direct-proof/models/succ-final-clean.spthy",
+            "--prove",
+            "--with-maude=maude",
+            "--heuristic=s",
+            "--bound=24",
+            "--output=/tmp/oms-relocated-1jbbvid7/unrelated-parent/reproduction/new-direct-runs/succ/proof.spthy",
+            "--output-json=/tmp/oms-relocated-1jbbvid7/unrelated-parent/reproduction/new-direct-runs/succ/traces.json",
+            "+RTS",
+            "-N1",
+            "-M600m",
+            "-RTS"
+          ],
+          "queries": [
+            "key_secret",
+            "signature_origin",
+            "hwm_key_origin",
+            "issued_unique",
+            "issued_nonzero",
+            "issued_outgoing_unique",
+            "issued_edge_order",
+            "authenticated_predecessor",
+            "installed_nonzero",
+            "no_reinstall",
+            "installed_predecessor",
+            "no_revisit",
+            "honest_three",
+            "issued_predecessor",
+            "prefix_predecessor",
+            "one_issued_per_time",
+            "one_installed_per_time",
+            "issued_zero_first",
+            "issued_step_cut",
+            "prefix_all_earlier",
+            "prefix_order_exact"
+          ],
+          "input_has_existing_proof": false
+        }
+      ],
+      "parent_audit": "completed static; see direct-proof/audit; no independent replay",
+      "author_rerun_performed": false
+    },
+    "relocated_baseline_dry_run": {
+      "mode": "dry-run",
+      "formal_invocations": 486,
+      "excluded": "one CLI driver; direct21 and later extensions are separate",
+      "output": "/tmp/oms-relocated-1jbbvid7/no-create",
+      "first_command": [
+        "/usr/bin/python",
+        "-B",
+        "/tmp/oms-relocated-1jbbvid7/unrelated-parent/reproduction/run.py",
+        "--record",
+        "sources/OMS-Reproduction-20261104/runs/extension-p1-verify-then-load/record.json",
+        "--tamarin",
+        "tamarin-prover",
+        "--maude",
+        "maude",
+        "--proverif",
+        "proverif",
+        "--out",
+        "/tmp/oms-relocated-1jbbvid7/no-create/extension-p1-verify-then-load"
+      ]
+    },
+    "offline_aggregate": {
+      "scope": "saved source records only; no experiment rerun",
+      "baseline_run_records": 487,
+      "baseline_verdict_rows": 1289,
+      "baseline_measurement_groups": 47,
+      "baseline_timeout_count": 0,
+      "baseline_exit_zero_count": 487,
+      "stdout_to_record_mismatches": [],
+      "all_verdicts_exact_row_multiset_match": true,
+      "all_measurement_fields_match": true,
+      "all_generated_match": true,
+      "total_selected_record_json": 532
+    },
+    "secret_scan": {
+      "method": "offline filename, magic, PEM/JWT/provider-secret/auth-assignment, email, JSON base64 inspection and Python AST; no credential use or network",
+      "files_scanned": 3298,
+      "findings": [],
+      "manual_review": [],
+      "python_ast_errors": [],
+      "limitations": "Heuristic scan cannot prove absence of arbitrary encodings/secrets or confer redistribution rights. Paths/field names mentioning private keys in historical commands are not key bytes."
+    },
+    "fixed_network_installer": "Tamarin/Maude downloaded and hashes matched; version commands exit 0; no proof run. ProVerif fresh build not run.",
+    "original_runners_unchanged": {
+      "direct_runner.py": "381eb71183feca4ba68720183fd32e48d538111061bbbcde328eafb78ed79ee2",
+      "run.py": "d97596e44048c86d4f88390e6ec3738538a1daa14832479b046e8bc034b6b954",
+      "qa.py": "c0e4915b442c194a86b725a5d970050ad961cc2327afa03d435b4298f8d5d217",
+      "security_scan.py": "395a68d2afec307c645bc5a1045bdcf3c549ac375afa52efeea9f7d280fbfaa6",
+      "direct-proof/models/linked-final-clean.spthy": "1fe0ff5f4389c03ba9badb5214ab1e36ede91de89c9fe99cea6f706bca99c404",
+      "direct-proof/models/succ-final-clean.spthy": "3015a3d1c17f79e58b81ea2a47bb797cde140906192ccd2afe25373590c1e2e4"
+    }
+  }
+}

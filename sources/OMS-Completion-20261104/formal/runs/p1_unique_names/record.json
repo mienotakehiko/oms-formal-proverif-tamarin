@@ -1,0 +1,40 @@
+{
+  "label": "p1_unique_names",
+  "started_utc": "2026-11-04T05:53:16.463006+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p1_unique_names.pv"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/user/workspace/OMS-Completion-20261104/formal/runs/p1_unique_names/resources.txt",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p1_unique_names.pv"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/formal",
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 90,
+  "wall_s": 0.007896366998465965,
+  "process_group": 10951,
+  "status": "completed",
+  "results": [
+    {
+      "query": "event(Accepted(r_2,m_1)) ==> event(Authorized(r_2,m_1))",
+      "quantifier": "proverif-query",
+      "verdict": "true"
+    },
+    {
+      "query": "event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2",
+      "quantifier": "proverif-query",
+      "verdict": "true"
+    },
+    {
+      "query": "not event(Accepted(r_2,m_1))",
+      "quantifier": "proverif-query",
+      "verdict": "false"
+    }
+  ]
+}

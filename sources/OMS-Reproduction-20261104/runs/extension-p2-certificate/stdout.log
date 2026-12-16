@@ -1,0 +1,285 @@
+theory OMS_P2_CertificateIdentity
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, pair/2, pk/1, sign/2, snd/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+rule (modulo E) Setup:
+   [ Fr( ~ca ), Fr( ~alice ) ]
+  --[ Once( 'setup' ) ]->
+   [
+   !CA( ~ca ), !Root( pk(~ca) ), !Alice( ~alice ), Out( pk(~ca) ),
+   Out( pk(~alice) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Publish_Alice:
+   [ !CA( ca ), !Alice( sk ), Fr( ~w ) ]
+  --[ Signed( 'alice', h(~w) ) ]->
+   [ Out( <~w, sign(h(~w), sk), pk(sk), sign(<'alice', pk(sk)>, ca)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Issue_Mallory:
+   [ !CA( ca ), In( k ) ]
+  --[ Issued( 'mallory', k ) ]->
+   [ Out( sign(<'mallory', k>, ca) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Verify_Pinned:
+   [ !Root( root ), In( <w, s, k, cert> ) ]
+  --[
+  Eq( verify(cert, <'alice', k>, root), true ),
+  Eq( verify(s, h(w), k), true ), AcceptPinned( 'alice', h(w) )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Verify_Pinned:
+     [ !Root( root ), In( <w, s, k, cert> ) ]
+    --[ Eq( z, true ), Eq( z.1, true ), AcceptPinned( 'alice', h(w) ) ]->
+     [ ]
+    variants (modulo AC)
+    1. cert  = cert.9
+       k     = k.10
+       root  = root.11
+       s     = s.12
+       w     = w.13
+       z     = verify(cert.9, <'alice', k.10>, root.11)
+       z.1   = verify(s.12, h(w.13), k.10)
+    
+    2. cert  = cert.12
+       k     = pk(x.19)
+       root  = root.14
+       s     = sign(h(w.16), x.19)
+       w     = w.16
+       z     = verify(cert.12, <'alice', pk(x.19)>, root.14)
+       z.1   = true
+    
+    3. cert  = sign(<'alice', k.11>, x.18)
+       k     = k.11
+       root  = pk(x.18)
+       s     = s.13
+       w     = w.14
+       z     = true
+       z.1   = verify(s.13, h(w.14), k.11)
+    
+    4. cert  = sign(<'alice', pk(x.14)>, x.15)
+       k     = pk(x.14)
+       root  = pk(x.15)
+       s     = sign(h(w.11), x.14)
+       w     = w.11
+       z     = true
+       z.1   = true
+  */
+
+rule (modulo E) Verify_ChainOnly:
+   [ !Root( root ), In( <w, s, k, cert, id> ) ]
+  --[
+  Eq( verify(cert, <id, k>, root), true ), Eq( verify(s, h(w), k), true ),
+  AcceptUnpinned( 'alice', h(w) )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Verify_ChainOnly:
+     [ !Root( root ), In( <w, s, k, cert, id> ) ]
+    --[ Eq( z, true ), Eq( z.1, true ), AcceptUnpinned( 'alice', h(w) ) ]->
+     [ ]
+    variants (modulo AC)
+    1. cert  = cert.10
+       id    = id.11
+       k     = k.12
+       root  = root.13
+       s     = s.14
+       w     = w.15
+       z     = verify(cert.10, <id.11, k.12>, root.13)
+       z.1   = verify(s.14, h(w.15), k.12)
+    
+    2. cert  = cert.13
+       id    = id.14
+       k     = pk(x.21)
+       root  = root.16
+       s     = sign(h(w.18), x.21)
+       w     = w.18
+       z     = verify(cert.13, <id.14, pk(x.21)>, root.16)
+       z.1   = true
+    
+    3. cert  = sign(<id.13, k.14>, x.22)
+       id    = id.13
+       k     = k.14
+       root  = pk(x.22)
+       s     = s.16
+       w     = w.17
+       z     = true
+       z.1   = verify(s.16, h(w.17), k.14)
+    
+    4. cert  = sign(<id.13, pk(x.21)>, x.22)
+       id    = id.13
+       k     = pk(x.21)
+       root  = pk(x.22)
+       s     = sign(h(w.17), x.21)
+       w     = w.17
+       z     = true
+       z.1   = true
+  */
+
+restriction Eq:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Once:
+  "∀ x #i #j. ((Once( x ) @ #i) ∧ (Once( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i #j. ((Once( x ) @ #i) ∧ (Once( x ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma exec_pinned:
+  exists-trace "∃ d #i. AcceptPinned( 'alice', d ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d #i. (AcceptPinned( 'alice', d ) @ #i)"
+*/
+simplify
+solve( !Root( pk(x) ) ▶₀ #i )
+  case Setup
+  solve( !KU( sign(<'alice', pk(x)>, ~ca) ) @ #vk.6 )
+    case Publish_Alice
+    solve( !KU( sign(h(w), ~alice) ) @ #vk.4 )
+      case Publish_Alice
+      solve( !KU( ~w ) @ #vk.4 )
+        case Publish_Alice
+        solve( !KU( pk(~alice) ) @ #vk.6 )
+          case Publish_Alice
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma exec_unpinned:
+  exists-trace "∃ d #i. AcceptUnpinned( 'alice', d ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d #i. (AcceptUnpinned( 'alice', d ) @ #i)"
+*/
+simplify
+solve( !Root( pk(x) ) ▶₀ #i )
+  case Setup
+  solve( !KU( sign(<id, pk(x)>, ~ca) ) @ #vk.7 )
+    case Issue_Mallory
+    solve( !KU( sign(h(w), x) ) @ #vk.4 )
+      case Publish_Alice
+      solve( !KU( ~w ) @ #vk.4 )
+        case Publish_Alice
+        solve( !KU( pk(~alice) ) @ #vk.7 )
+          case Publish_Alice
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma pinned_identity:
+  all-traces
+  "∀ d #i.
+    (AcceptPinned( 'alice', d ) @ #i) ⇒
+    (∃ #j. (Signed( 'alice', d ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d #i.
+  (AcceptPinned( 'alice', d ) @ #i)
+ ∧
+  ∀ #j. (Signed( 'alice', d ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( !Root( pk(x) ) ▶₀ #i )
+  case Setup
+  solve( !KU( sign(<'alice', pk(x)>, ~ca) ) @ #vk.6 )
+    case Publish_Alice
+    solve( !KU( sign(h(w), ~alice) ) @ #vk.4 )
+      case Publish_Alice
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      by solve( !KU( ~alice ) @ #vk.8 )
+    qed
+  next
+    case c_sign
+    by solve( !KU( ~ca ) @ #vk.8 )
+  qed
+qed
+
+lemma chain_only_identity:
+  all-traces
+  "∀ d #i.
+    (AcceptUnpinned( 'alice', d ) @ #i) ⇒
+    (∃ #j. (Signed( 'alice', d ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d #i.
+  (AcceptUnpinned( 'alice', d ) @ #i)
+ ∧
+  ∀ #j. (Signed( 'alice', d ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( !Root( pk(x) ) ▶₀ #i )
+  case Setup
+  solve( !KU( sign(<id, pk(x)>, ~ca) ) @ #vk.7 )
+    case Issue_Mallory
+    solve( !KU( sign(h(w), x) ) @ #vk.4 )
+      case c_sign
+      solve( !KU( h(w) ) @ #vk.9 )
+        case c_h
+        solve( !KU( pk(x) ) @ #vk.8 )
+          case c_pk
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/user/workspace/OMS-Reproduction-20261104/extensions/oms_p2_certificate_identity.spthy
+
+  processing time: 0.68s
+  
+  exec_pinned (exists-trace): verified (7 steps)
+  exec_unpinned (exists-trace): verified (7 steps)
+  pinned_identity (all-traces): verified (7 steps)
+  chain_only_identity (all-traces): falsified - found trace (7 steps)
+
+==============================================================================

@@ -1,0 +1,10 @@
+{
+  "input": "measurements.csv",
+  "sha256": "30803777239004e45612f3e79c8e752d264e76d84dc3bc08e9a775e4a2db1991",
+  "source": "2026-11-04 fresh recorded runs, not recovered historical logs",
+  "repetitions": 10,
+  "central": "median",
+  "error_bars": "Q1-Q3 using statistics.quantiles(n=4), default exclusive method",
+  "distinction": "Tamarin horizontal reference is a separate inductive proof task; not a fair head-to-head benchmark.",
+  "note": "Wall includes process launch and prover startup. Does not measure model hashing, cryptographic CLI verification, or inference startup. Tamarin -N1 -M900m."
+}

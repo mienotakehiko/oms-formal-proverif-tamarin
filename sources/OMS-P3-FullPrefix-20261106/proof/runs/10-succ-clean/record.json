@@ -1,0 +1,108 @@
+{
+  "label": "10-succ-clean",
+  "start": {
+    "UTC": "2026-11-06T03:45:07.327465+00:00",
+    "JST": "2026-11-06T12:45:07.327465+09:00"
+  },
+  "end": {
+    "UTC": "2026-11-06T03:45:09.350007+00:00",
+    "JST": "2026-11-06T12:45:09.350007+09:00"
+  },
+  "elapsed_seconds": 2.021549851997406,
+  "returncode": 0,
+  "timeout": false,
+  "model": "models/succ-closed17.spthy",
+  "sha256": "29699b9c2239a0d729b66694d488b0095adc50ce45ab981e1c90e8c2fd3adf37",
+  "queries": "ALL",
+  "heuristic": "s",
+  "bound": 18,
+  "statuses": [
+    [
+      "key_secret",
+      "all-traces",
+      "verified (14 steps)"
+    ],
+    [
+      "signature_origin",
+      "all-traces",
+      "verified (11 steps)"
+    ],
+    [
+      "hwm_key_origin",
+      "all-traces",
+      "verified (7 steps)"
+    ],
+    [
+      "issued_unique",
+      "all-traces",
+      "verified (13 steps)"
+    ],
+    [
+      "issued_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "issued_outgoing_unique",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_edge_order",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "authenticated_predecessor",
+      "all-traces",
+      "verified (41 steps)"
+    ],
+    [
+      "installed_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "no_reinstall",
+      "all-traces",
+      "verified (15 steps)"
+    ],
+    [
+      "installed_predecessor",
+      "all-traces",
+      "verified (5 steps)"
+    ],
+    [
+      "no_revisit",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "honest_three",
+      "exists-trace",
+      "verified (15 steps)"
+    ],
+    [
+      "issued_predecessor",
+      "all-traces",
+      "verified (8 steps)"
+    ],
+    [
+      "prefix_predecessor",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "one_issued_per_time",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "one_installed_per_time",
+      "all-traces",
+      "verified (2 steps)"
+    ]
+  ],
+  "proof_exists": true,
+  "proof_sha256": "1f3fe28a186a3300d773863662b93cfbf88a57ba48f1ae058241da420db70d52"
+}

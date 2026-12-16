@@ -1,0 +1,17 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-issuer-last.spthy
+
+  output:          /home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/runs/01-linked-issuer-last/proof.spthy
+  processing time: 0.52s
+  
+  issued_unique (all-traces): verified (2 steps)
+  issued_nonzero (all-traces): verified (1 steps)
+  issued_outgoing_unique (all-traces): verified (11 steps)
+  issued_edge_order (all-traces): verified (8 steps)
+  issued_immediate_predecessor_last (all-traces): verified (17 steps)
+  adjacent_issue_no_between (all-traces): verified (3 steps)
+
+==============================================================================

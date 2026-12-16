@@ -1,0 +1,54 @@
+{
+  "label": "08-linked-scoped",
+  "start": {
+    "UTC": "2026-11-06T04:24:56.651037+00:00",
+    "JST": "2026-11-06T13:24:56.651037+09:00"
+  },
+  "end": {
+    "UTC": "2026-11-06T04:25:27.720933+00:00",
+    "JST": "2026-11-06T13:25:27.720933+09:00"
+  },
+  "elapsed_seconds": 31.069177949000732,
+  "returncode": 251,
+  "timeout": false,
+  "model": "linked-scoped.spthy",
+  "before_hashes": {
+    "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-scoped.spthy": "ced09066e219818f5f2c61474ef7e777710d6490e261b8500980819d746ce1fa",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+  },
+  "after_hashes": {
+    "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-scoped.spthy": "ced09066e219818f5f2c61474ef7e777710d6490e261b8500980819d746ce1fa",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+  },
+  "queries": "ALL",
+  "expected": [
+    "key_secret",
+    "signature_origin",
+    "hwm_key_origin",
+    "issued_unique",
+    "issued_nonzero",
+    "issued_outgoing_unique",
+    "issued_edge_order",
+    "authenticated_predecessor",
+    "installed_nonzero",
+    "no_reinstall",
+    "installed_predecessor",
+    "no_revisit",
+    "honest_three",
+    "issued_predecessor",
+    "prefix_predecessor",
+    "one_issued_per_time",
+    "one_installed_per_time",
+    "issued_immediate_predecessor_last",
+    "adjacent_issue_no_between",
+    "prefix_all_earlier",
+    "prefix_order_exact"
+  ],
+  "heuristic": "I",
+  "bound": 12,
+  "statuses": [],
+  "proof_exists": false,
+  "all_closed": false
+}

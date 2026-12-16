@@ -1,0 +1,16 @@
+[
+  {
+    "source": "OMS-MajorRevision-20261106/direct-proof-independent-audit.md",
+    "path": "direct-proof/audit/direct-proof-independent-audit.md",
+    "source_sha256": "53b4a0623bce1abac7cfc72763fbfb50727c30987d9d89ac763b4806837952d1",
+    "sha256": "53b4a0623bce1abac7cfc72763fbfb50727c30987d9d89ac763b4806837952d1",
+    "transformation": "byte-identical"
+  },
+  {
+    "source": "OMS-MajorRevision-20261106/tool-provenance-addendum.json",
+    "path": "direct-proof/audit/tool-provenance-addendum.json",
+    "source_sha256": "0fb97789a7afaa2e579d18e7fee2dc3dc9c972ada48f83b69cd4a492e0827be5",
+    "sha256": "0fb97789a7afaa2e579d18e7fee2dc3dc9c972ada48f83b69cd4a492e0827be5",
+    "transformation": "byte-identical"
+  }
+]

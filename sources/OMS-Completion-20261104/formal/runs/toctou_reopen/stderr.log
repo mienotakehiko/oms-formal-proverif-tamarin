@@ -1,0 +1,9 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory TOCTOU_Reopen] Theory loaded
+[Theory TOCTOU_Reopen] Theory translated
+[Theory TOCTOU_Reopen] Derivation checks started
+[Theory TOCTOU_Reopen] Derivation checks ended
+[Theory TOCTOU_Reopen] Theory closed
+[Saturating Sources] Done

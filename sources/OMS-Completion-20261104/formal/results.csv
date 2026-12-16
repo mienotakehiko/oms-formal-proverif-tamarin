@@ -1,0 +1,49 @@
+label,status,query,quantifier,verdict,exit_code,timeout,wall_s
+linked-target-authenticated_predecessor,timeout,,,,-15,True,60.020259991000785
+linked-target-honest_three,completed,issued_unique,all-traces,analysis incomplete (1 steps),0,False,1.3717861299992364
+linked-target-honest_three,completed,authenticated_predecessor,all-traces,analysis incomplete (1 steps),0,False,1.3717861299992364
+linked-target-honest_three,completed,issued_edge_once,all-traces,analysis incomplete (1 steps),0,False,1.3717861299992364
+linked-target-honest_three,completed,no_reinstall,all-traces,analysis incomplete (1 steps),0,False,1.3717861299992364
+linked-target-honest_three,completed,no_revisit,all-traces,analysis incomplete (1 steps),0,False,1.3717861299992364
+linked-target-honest_three,completed,honest_three,exists-trace,verified (16 steps),0,False,1.3717861299992364
+linked-target-issued_unique,completed,issued_unique,all-traces,verified (2 steps),0,False,0.3679375639985665
+linked-target-issued_unique,completed,authenticated_predecessor,all-traces,analysis incomplete (1 steps),0,False,0.3679375639985665
+linked-target-issued_unique,completed,issued_edge_once,all-traces,analysis incomplete (1 steps),0,False,0.3679375639985665
+linked-target-issued_unique,completed,no_reinstall,all-traces,analysis incomplete (1 steps),0,False,0.3679375639985665
+linked-target-issued_unique,completed,no_revisit,all-traces,analysis incomplete (1 steps),0,False,0.3679375639985665
+linked-target-issued_unique,completed,honest_three,exists-trace,analysis incomplete (1 steps),0,False,0.3679375639985665
+p1_manifest_two,completed,"event(Accepted(r_2,m_2)) ==> event(Authorized(r_2,m_2))",proverif-query,true,0,False,0.017322424999292707
+p1_manifest_two,completed,"event(Consumed(r_2,n,x_2)) ==> event(Member(r_2,n,x_2))",proverif-query,true,0,False,0.017322424999292707
+p1_manifest_two,completed,"event(Consumed(r_2,n,x_2)) ==> event(Checked(r_2,n,x_2))",proverif-query,true,0,False,0.017322424999292707
+p1_manifest_two,completed,"event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2",proverif-query,false,0,False,0.017322424999292707
+p1_manifest_two,completed,"not event(Accepted(r_2,m_2))",proverif-query,false,0,False,0.017322424999292707
+p1_manifest_two,completed,"not event(Reused(a_1,b_1,x_2))",proverif-query,false,0,False,0.017322424999292707
+p1_unique_names,completed,"event(Accepted(r_2,m_1)) ==> event(Authorized(r_2,m_1))",proverif-query,true,0,False,0.007896366998465965
+p1_unique_names,completed,"event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2",proverif-query,true,0,False,0.007896366998465965
+p1_unique_names,completed,"not event(Accepted(r_2,m_1))",proverif-query,false,0,False,0.007896366998465965
+p3-target-authenticated_predecessor,timeout,,,,-15,True,60.00638000899926
+p3-target-honest_three,completed,honest_three,exists-trace,verified (20 steps),0,False,17.98599189399829
+p3-target-honest_three,completed,authenticated_predecessor,all-traces,analysis incomplete (1 steps),0,False,17.98599189399829
+p3-target-honest_three,completed,state_origin,all-traces,analysis incomplete (1 steps),0,False,17.98599189399829
+p3-target-honest_three,completed,no_revisit,all-traces,analysis incomplete (1 steps),0,False,17.98599189399829
+p3-target-honest_three,completed,no_reinstall,all-traces,analysis incomplete (1 steps),0,False,17.98599189399829
+p3-target-no_reinstall,timeout,,,,-15,True,60.027764616999775
+p3-target-no_revisit,timeout,,,,-15,True,60.05297820400301
+p3-target-state_origin,completed,honest_three,exists-trace,analysis incomplete (1 steps),0,False,0.4164563509984873
+p3-target-state_origin,completed,authenticated_predecessor,all-traces,analysis incomplete (1 steps),0,False,0.4164563509984873
+p3-target-state_origin,completed,state_origin,all-traces,verified (8 steps),0,False,0.4164563509984873
+p3-target-state_origin,completed,no_revisit,all-traces,analysis incomplete (1 steps),0,False,0.4164563509984873
+p3-target-state_origin,completed,no_reinstall,all-traces,analysis incomplete (1 steps),0,False,0.4164563509984873
+p3_chain_highwater,timeout,,,,-15,True,90.1128384750009
+p3_chain_no_highwater,completed,honest_two,exists-trace,verified (10 steps),0,False,1.278707471999951
+p3_chain_no_highwater,completed,authenticated_predecessor,all-traces,verified (11 steps),0,False,1.278707471999951
+p3_chain_no_highwater,completed,no_revisit,all-traces,falsified - found trace (10 steps),0,False,1.278707471999951
+p3_linked_tokens,timeout,,,,-15,True,90.02691358099764
+toctou_reopen,completed,honest_reachable,exists-trace,verified (4 steps),0,False,0.3655360960001417
+toctou_reopen,completed,checked_equals_consumed,all-traces,falsified - found trace (8 steps),0,False,0.3655360960001417
+toctou_reopen,completed,substitution_reachable,exists-trace,verified (8 steps),0,False,0.3655360960001417
+toctou_snapshot,completed,honest_reachable,exists-trace,verified (3 steps),0,False,0.2163940129976254
+toctou_snapshot,completed,checked_equals_consumed,all-traces,verified (3 steps),0,False,0.2163940129976254
+toctou_snapshot,completed,replacement_then_safe_consume,exists-trace,verified (4 steps),0,False,0.2163940129976254
+version-maude,tool_info,,,,0,False,0.004259334000380477
+version-tamarin,tool_info,,,,0,False,0.06511922999925446

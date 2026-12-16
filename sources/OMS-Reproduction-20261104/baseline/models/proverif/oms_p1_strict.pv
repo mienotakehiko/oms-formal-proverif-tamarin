@@ -1,0 +1,46 @@
+(* OMS v1.0 -- P1 manifest integrity / coverage.
+   Configuration: DEFAULT verifier (Sec. 8.4 step 9, Sec. 8.5):
+   files present in the model directory but absent from `resources`
+   MUST cause verification to fail.
+   Abstraction: a model = 2 named files; the attacker controls the
+   directory delivered to the verifier (hub / mirror / cache tampering)
+   and may present 2-file or 3-file directories. *)
+
+free c: channel.
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+fun h(bitstring): bitstring.
+
+free n1, n2: bitstring.                 (* public file names, e.g. model.safetensors, config.json *)
+
+event Signed(bitstring, bitstring).     (* file name, file content covered by a signed manifest *)
+event Release(bitstring, bitstring).    (* one signed model release (content1, content2) *)
+event Load(bitstring, bitstring).       (* the model loader reads file (name, content) *)
+event LoadSet(bitstring, bitstring).    (* contents of n1, n2 loaded together in one session *)
+
+query n: bitstring, x: bitstring; event(Load(n, x)) ==> event(Signed(n, x)).        (* P1a: coverage *)
+query x: bitstring, y: bitstring; event(LoadSet(x, y)) ==> event(Release(x, y)).  (* P1b: no mix-and-match *)
+
+query x: bitstring, y: bitstring; event(LoadSet(x, y)).   (* sanity: honest load reachable *)
+
+let Publisher(sk: skey) =
+  new w1: bitstring; new w2: bitstring;
+  event Signed(n1, w1); event Signed(n2, w2); event Release(w1, w2);
+  let manifest = ((n1, h(w1)), (n2, h(w2))) in
+  out(c, (sign(manifest, sk), manifest, w1, w2)).
+
+(* Default verifier: the directory must contain exactly the files in `resources`. *)
+let Verifier(pkP: pkey) =
+  in(c, (s: bitstring, fa: bitstring, ca: bitstring, fb: bitstring, cb: bitstring));
+  let ((m1: bitstring, d1: bitstring), (m2: bitstring, d2: bitstring)) = checksign(s, pkP) in
+  if fa = m1 && h(ca) = d1 && fb = m2 && h(cb) = d2 then
+  if m1 = n1 && m2 = n2 then
+  (* model loader reads every file of the verified directory *)
+  event Load(fa, ca); event Load(fb, cb); event LoadSet(ca, cb).
+
+process
+  new sk: skey; out(c, pk(sk));
+  ( (!Publisher(sk)) | (!Verifier(pk(sk))) )

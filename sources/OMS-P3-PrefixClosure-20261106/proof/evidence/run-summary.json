@@ -1,0 +1,573 @@
+[
+  {
+    "label": "01-linked-issuer-last",
+    "start": {
+      "UTC": "2026-11-06T04:20:27.744598+00:00",
+      "JST": "2026-11-06T13:20:27.744598+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T04:20:28.313818+00:00",
+      "JST": "2026-11-06T13:20:28.313818+09:00"
+    },
+    "elapsed_seconds": 0.5656732170027681,
+    "returncode": 0,
+    "timeout": false,
+    "model": "linked-issuer-last.spthy",
+    "before_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-issuer-last.spthy": "d9f4618a9407fa5cc15c6a3bf464a88b63781ce1cf748b8b0e81a35ab8ade66e",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "after_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-issuer-last.spthy": "d9f4618a9407fa5cc15c6a3bf464a88b63781ce1cf748b8b0e81a35ab8ade66e",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "queries": "ALL",
+    "expected": [
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "issued_immediate_predecessor_last",
+      "adjacent_issue_no_between"
+    ],
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [
+      [
+        "issued_unique",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "issued_outgoing_unique",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "issued_edge_order",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "issued_immediate_predecessor_last",
+        "all-traces",
+        "verified (17 steps)"
+      ],
+      [
+        "adjacent_issue_no_between",
+        "all-traces",
+        "verified (3 steps)"
+      ]
+    ],
+    "proof_exists": true,
+    "proof_sha256": "a24a4ef02befef5e3d951d5b1dd14b22bb45fb384cd807eb18ffeec3e05bbcd7",
+    "sorry": false,
+    "all_closed": true
+  },
+  {
+    "label": "02-linked-full-last",
+    "start": {
+      "UTC": "2026-11-06T04:20:42.328105+00:00",
+      "JST": "2026-11-06T13:20:42.328105+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T04:20:56.707928+00:00",
+      "JST": "2026-11-06T13:20:56.707928+09:00"
+    },
+    "elapsed_seconds": 14.378994284998043,
+    "returncode": 251,
+    "timeout": false,
+    "model": "linked-full-last.spthy",
+    "before_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-full-last.spthy": "150537a2920f65238b1ebb95f721f15ffed87a4ee351ac4932ec579e5f462a88",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "after_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-full-last.spthy": "150537a2920f65238b1ebb95f721f15ffed87a4ee351ac4932ec579e5f462a88",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "queries": "ALL",
+    "expected": [
+      "issued_immediate_predecessor_last",
+      "adjacent_issue_no_between",
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time",
+      "prefix_all_earlier",
+      "prefix_order_exact"
+    ],
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [],
+    "proof_exists": false,
+    "all_closed": false
+  },
+  {
+    "label": "03-linked-full-ordered",
+    "start": {
+      "UTC": "2026-11-06T04:21:23.125521+00:00",
+      "JST": "2026-11-06T13:21:23.125521+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T04:21:39.917722+00:00",
+      "JST": "2026-11-06T13:21:39.917722+09:00"
+    },
+    "elapsed_seconds": 16.791109128003882,
+    "returncode": 251,
+    "timeout": false,
+    "model": "linked-full-ordered.spthy",
+    "before_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-full-ordered.spthy": "b6a78973b72e8180b1a86ea054501cfcac82d295e8295b3c9eb55b80797f359b",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "after_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-full-ordered.spthy": "b6a78973b72e8180b1a86ea054501cfcac82d295e8295b3c9eb55b80797f359b",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "queries": "ALL",
+    "expected": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "issued_immediate_predecessor_last",
+      "adjacent_issue_no_between",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time",
+      "prefix_all_earlier",
+      "prefix_order_exact"
+    ],
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [],
+    "proof_exists": false,
+    "all_closed": false
+  },
+  {
+    "label": "04-linked-full-adj",
+    "start": {
+      "UTC": "2026-11-06T04:21:56.651262+00:00",
+      "JST": "2026-11-06T13:21:56.651262+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T04:22:17.531465+00:00",
+      "JST": "2026-11-06T13:22:17.531465+09:00"
+    },
+    "elapsed_seconds": 20.879426428000443,
+    "returncode": 0,
+    "timeout": false,
+    "model": "linked-full-adj.spthy",
+    "before_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-full-adj.spthy": "1b4086894486bbc683359dd3d3423913b8201dc7dce9657b3dba6184369b3468",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "after_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-full-adj.spthy": "1b4086894486bbc683359dd3d3423913b8201dc7dce9657b3dba6184369b3468",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "queries": "ALL",
+    "expected": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time",
+      "adjacent_issue_no_between",
+      "prefix_all_earlier",
+      "prefix_order_exact"
+    ],
+    "heuristic": "I",
+    "bound": 14,
+    "statuses": [
+      [
+        "key_secret",
+        "all-traces",
+        "verified (7 steps)"
+      ],
+      [
+        "signature_origin",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "hwm_key_origin",
+        "all-traces",
+        "verified (7 steps)"
+      ],
+      [
+        "issued_unique",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "issued_outgoing_unique",
+        "all-traces",
+        "verified (11 steps)"
+      ],
+      [
+        "issued_edge_order",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "authenticated_predecessor",
+        "all-traces",
+        "verified (77 steps)"
+      ],
+      [
+        "installed_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "no_reinstall",
+        "all-traces",
+        "verified (15 steps)"
+      ],
+      [
+        "installed_predecessor",
+        "all-traces",
+        "verified (5 steps)"
+      ],
+      [
+        "no_revisit",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "honest_three",
+        "exists-trace",
+        "analysis incomplete (73 steps)"
+      ],
+      [
+        "issued_predecessor",
+        "all-traces",
+        "verified (8 steps)"
+      ],
+      [
+        "prefix_predecessor",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_issued_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "one_installed_per_time",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "adjacent_issue_no_between",
+        "all-traces",
+        "analysis incomplete (153 steps)"
+      ],
+      [
+        "prefix_all_earlier",
+        "all-traces",
+        "analysis incomplete (43 steps)"
+      ],
+      [
+        "prefix_order_exact",
+        "all-traces",
+        "analysis incomplete (214 steps)"
+      ]
+    ],
+    "proof_exists": true,
+    "proof_sha256": "d330d8f6f5af6f5a15825e214f59add00e1a68437d665695e9c9014d99a2dca2",
+    "sorry": true,
+    "all_closed": false
+  },
+  {
+    "label": "05-succ-issuer-last",
+    "start": {
+      "UTC": "2026-11-06T04:22:44.773133+00:00",
+      "JST": "2026-11-06T13:22:44.773133+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T04:22:45.341630+00:00",
+      "JST": "2026-11-06T13:22:45.341630+09:00"
+    },
+    "elapsed_seconds": 0.5678528659991571,
+    "returncode": 0,
+    "timeout": false,
+    "model": "succ-issuer-last.spthy",
+    "before_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/succ-issuer-last.spthy": "c92dd2c5594832cd76f50f6da167cb90f71214c8f029fc768c6bec3464d194b8",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "after_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/succ-issuer-last.spthy": "c92dd2c5594832cd76f50f6da167cb90f71214c8f029fc768c6bec3464d194b8",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "queries": "ALL",
+    "expected": [
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "issued_immediate_predecessor_last",
+      "adjacent_issue_no_between"
+    ],
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [
+      [
+        "issued_unique",
+        "all-traces",
+        "verified (13 steps)"
+      ],
+      [
+        "issued_nonzero",
+        "all-traces",
+        "verified (1 steps)"
+      ],
+      [
+        "issued_outgoing_unique",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_edge_order",
+        "all-traces",
+        "verified (2 steps)"
+      ],
+      [
+        "issued_immediate_predecessor_last",
+        "all-traces",
+        "verified (17 steps)"
+      ],
+      [
+        "adjacent_issue_no_between",
+        "all-traces",
+        "verified (3 steps)"
+      ]
+    ],
+    "proof_exists": true,
+    "proof_sha256": "4f5d3020416a8f4276a3657d8c054aabe23cf0a2961fe5dbcc73850723859664",
+    "sorry": false,
+    "all_closed": true
+  },
+  {
+    "label": "06-linked-replay-hidden",
+    "start": {
+      "UTC": "2026-11-06T04:23:12.879888+00:00",
+      "JST": "2026-11-06T13:23:12.879888+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T04:23:57.959632+00:00",
+      "JST": "2026-11-06T13:23:57.959632+09:00"
+    },
+    "elapsed_seconds": 45.07880210699659,
+    "returncode": -15,
+    "timeout": true,
+    "model": "linked-replay-hidden.spthy",
+    "before_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-replay-hidden.spthy": "ea90b6711b079bf3a9ab8ccb6a1780666f46b16261d00ca0953bfbdfb7d732ed",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "after_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-replay-hidden.spthy": "ea90b6711b079bf3a9ab8ccb6a1780666f46b16261d00ca0953bfbdfb7d732ed",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "queries": "ALL",
+    "expected": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "issued_immediate_predecessor_last",
+      "adjacent_issue_no_between",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time",
+      "prefix_all_earlier",
+      "prefix_order_exact"
+    ],
+    "heuristic": "s",
+    "bound": 18,
+    "statuses": [],
+    "proof_exists": false,
+    "all_closed": false
+  },
+  {
+    "label": "07-linked-final-cut",
+    "start": {
+      "UTC": "2026-11-06T04:24:16.437550+00:00",
+      "JST": "2026-11-06T13:24:16.437550+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T04:24:36.812064+00:00",
+      "JST": "2026-11-06T13:24:36.812064+09:00"
+    },
+    "elapsed_seconds": 20.373247147006623,
+    "returncode": 251,
+    "timeout": false,
+    "model": "linked-final-cut.spthy",
+    "before_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-final-cut.spthy": "9669a56ac522a78596ab89d65d4f9fd3c1869dbd588c523e791eda9ba4bd1b6c",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "after_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-final-cut.spthy": "9669a56ac522a78596ab89d65d4f9fd3c1869dbd588c523e791eda9ba4bd1b6c",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "queries": "ALL",
+    "expected": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time",
+      "issued_immediate_predecessor_last",
+      "adjacent_issue_no_between",
+      "issued_zero_first",
+      "prefix_all_earlier",
+      "prefix_order_exact"
+    ],
+    "heuristic": "I",
+    "bound": 12,
+    "statuses": [],
+    "proof_exists": false,
+    "all_closed": false
+  },
+  {
+    "label": "08-linked-scoped",
+    "start": {
+      "UTC": "2026-11-06T04:24:56.651037+00:00",
+      "JST": "2026-11-06T13:24:56.651037+09:00"
+    },
+    "end": {
+      "UTC": "2026-11-06T04:25:27.720933+00:00",
+      "JST": "2026-11-06T13:25:27.720933+09:00"
+    },
+    "elapsed_seconds": 31.069177949000732,
+    "returncode": 251,
+    "timeout": false,
+    "model": "linked-scoped.spthy",
+    "before_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-scoped.spthy": "ced09066e219818f5f2c61474ef7e777710d6490e261b8500980819d746ce1fa",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "after_hashes": {
+      "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-scoped.spthy": "ced09066e219818f5f2c61474ef7e777710d6490e261b8500980819d746ce1fa",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+      "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    },
+    "queries": "ALL",
+    "expected": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time",
+      "issued_immediate_predecessor_last",
+      "adjacent_issue_no_between",
+      "prefix_all_earlier",
+      "prefix_order_exact"
+    ],
+    "heuristic": "I",
+    "bound": 12,
+    "statuses": [],
+    "proof_exists": false,
+    "all_closed": false
+  }
+]

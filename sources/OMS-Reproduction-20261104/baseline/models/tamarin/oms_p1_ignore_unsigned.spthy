@@ -1,0 +1,42 @@
+theory OMS_P1_IgnoreUnsigned
+begin
+/* Cross-check of the ProVerif P1 result in Tamarin.
+   Model = two named files (n1, n2). Manifest = <<'n1',h(w1)>,<'n2',h(w2)>>.
+   Strict verifier (default, Sec. 8.5) vs. --ignore-unsigned-files verifier
+   whose loader also reads an extra, unlisted file present in the directory. */
+builtins: signing, hashing
+
+rule Publisher_Setup:
+    [ Fr(~sk) ] --[ OnlyOnce('pub') ]-> [ !Ltk($P, ~sk), !Pk($P, pk(~sk)), Out(pk(~sk)) ]
+
+rule Release:
+    [ !Ltk(P, sk), Fr(~w1), Fr(~w2) ]
+  --[ Signed(P,'n1',~w1), Signed(P,'n2',~w2) ]->
+    [ Out(<~w1, ~w2, sign(<<'n1',h(~w1)>,<'n2',h(~w2)>>, sk)>) ]
+
+rule Verify_Strict:
+    [ !Pk(P, pkP), In(<c1, c2, s>) ]
+  --[ Eq(verify(s, <<'n1',h(c1)>,<'n2',h(c2)>>, pkP), true),
+      LoadS(P,'n1',c1), LoadS(P,'n2',c2) ]-> [ ]
+
+rule Verify_IgnoreUnsigned:
+    [ !Pk(P, pkP), In(<c1, c2, s, fx, cx>) ]
+  --[ Eq(verify(s, <<'n1',h(c1)>,<'n2',h(c2)>>, pkP), true),
+      Neq(fx,'n1'), Neq(fx,'n2'),
+      LoadI(P,'n1',c1), LoadI(P,'n2',c2), LoadI(P,fx,cx) ]-> [ ]
+
+restriction Eq:  "All x y #i. Eq(x,y)@i ==> x = y"
+restriction Neq: "All x y #i. Neq(x,y)@i ==> not (x = y)"
+restriction OnlyOnce: "All x #i #j. OnlyOnce(x)@i & OnlyOnce(x)@j ==> #i = #j"
+
+lemma exec_strict: exists-trace
+  "Ex P c #i. LoadS(P,'n1',c)@i"
+lemma exec_ignore: exists-trace
+  "Ex P c #i. LoadI(P,'n1',c)@i"
+
+lemma p1_coverage_strict:
+  "All P n x #i. LoadS(P,n,x)@i ==> Ex #j. Signed(P,n,x)@j & #j < #i"
+
+lemma p1_coverage_ignore_unsigned:
+  "All P n x #i. LoadI(P,n,x)@i ==> Ex #j. Signed(P,n,x)@j & #j < #i"
+end

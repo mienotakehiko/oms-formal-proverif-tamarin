@@ -1,0 +1,122 @@
+{
+  "fixture": {
+    "config.json": {
+      "expected": "ab65d83cd5ecafb6945f6e2380cbc2243ca80105d750f46514a3442d0a6fbc86",
+      "actual": "ab65d83cd5ecafb6945f6e2380cbc2243ca80105d750f46514a3442d0a6fbc86",
+      "match": true
+    },
+    "weights.txt": {
+      "expected": "68d6992500e304875c2d4d4339c0c3ddd1b30a9e714e2a5fa215be4bad5f09f9",
+      "actual": "68d6992500e304875c2d4d4339c0c3ddd1b30a9e714e2a5fa215be4bad5f09f9",
+      "match": true
+    }
+  },
+  "bundle": {
+    "sha256": "6ac0f44b92c103e53252ee57907100fdaf13f050a64a0a01b49b27ee60256276",
+    "matches_author_hash": true,
+    "media_type": "application/vnd.dev.sigstore.bundle.v0.3+json",
+    "log_entries": [
+      {
+        "log_index": "3687665728",
+        "integrated_time": 1793784328,
+        "integrated_utc": "2026-11-04T09:25:28+00:00",
+        "integrated_jst": "2026-11-04T18:25:28+09:00",
+        "log_id": {
+          "keyId": "wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0="
+        },
+        "has_inclusion_proof": true,
+        "has_inclusion_promise": true
+      }
+    ]
+  },
+  "author_records": [
+    {
+      "test": "S1-valid",
+      "rc": 0,
+      "category": "accepted-cryptographic-verification",
+      "stdout_stderr_present": true,
+      "record_has_start_end_timestamps": false
+    },
+    {
+      "test": "S2-wrong-identity",
+      "rc": 1,
+      "category": "identity-policy-rejection",
+      "stdout_stderr_present": true,
+      "record_has_start_end_timestamps": false
+    },
+    {
+      "test": "S3-wrong-issuer",
+      "rc": 1,
+      "category": "issuer-policy-rejection",
+      "stdout_stderr_present": true,
+      "record_has_start_end_timestamps": false
+    },
+    {
+      "test": "S4-changed-listed-bytes",
+      "rc": 1,
+      "category": "fixture-digest-mismatch",
+      "stdout_stderr_present": true,
+      "record_has_start_end_timestamps": false
+    },
+    {
+      "test": "S5-missing-log-evidence",
+      "rc": 1,
+      "category": "bundle-structural-parse-rejection-not-cryptographic-log-test",
+      "stdout_stderr_present": true,
+      "record_has_start_end_timestamps": false
+    }
+  ],
+  "environment": {
+    "author_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "author_platform": "Windows-11-10.0.26300-SP0",
+    "audit_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "audit_platform": "Linux-6.18.15-x86_64-with-glibc2.39",
+    "dependency_differences": {
+      "dnspython": {
+        "author": "2.9.2",
+        "audit": "2.9.1"
+      },
+      "pip": {
+        "author": "25.0.1",
+        "audit": "24.0"
+      },
+      "platformdirs": {
+        "author": "4.14.4",
+        "audit": "4.14.3"
+      },
+      "pyOpenSSL": {
+        "author": "26.2.0",
+        "audit": "25.3.0"
+      }
+    },
+    "author_created_utc": "2026-11-04T09:21:49.154923+00:00",
+    "audit_time": {
+      "utc": "2026-11-04T09:40:19.189652+00:00",
+      "jst": "2026-11-04T18:40:19.189652+09:00"
+    },
+    "service": "production"
+  },
+  "policy": {
+    "source": "extracted/author-sigstore-run/verification/expected-policy.json",
+    "issuer": "https://github.com/login/oauth",
+    "identity_redacted": true,
+    "independently_obtained_outside_zip": false
+  },
+  "certificate": {
+    "certificate_der_sha256": "9d5fdf4793e3a015fad0b2114cf43efb9b0aae20a4f78bed23409dd6f2fa61c9",
+    "subject_attribute_oids": [],
+    "identity_matches_policy": true,
+    "san_count": 1,
+    "not_before_utc": "2026-11-04T09:25:27+00:00",
+    "not_after_utc": "2026-11-04T09:35:27+00:00",
+    "serial_number": "456927042452168894559949196590672260406797998657"
+  },
+  "author_missing_log_control_matches_generated": true,
+  "postcheck_archive_sha256": "553ede8418c1dc93af83cc4554cc82015d2202e5ee9751aa83e9df9f03a4515c",
+  "postcheck_author_kit_sha256": "4751e0e662059c987c05f42c88dac3e25d183c8a951946bfeb6a468c9dfef1ba",
+  "postcheck_bundle_sha256": "6ac0f44b92c103e53252ee57907100fdaf13f050a64a0a01b49b27ee60256276",
+  "postcheck_fixture": {
+    "config.json": "ab65d83cd5ecafb6945f6e2380cbc2243ca80105d750f46514a3442d0a6fbc86",
+    "weights.txt": "68d6992500e304875c2d4d4339c0c3ddd1b30a9e714e2a5fa215be4bad5f09f9"
+  }
+}

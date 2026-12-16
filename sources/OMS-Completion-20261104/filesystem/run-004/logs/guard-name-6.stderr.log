@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 224, in api
+    value = fn()
+            ^^^^
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 474, in validate_then_guard
+    return parse_whole_payload(authenticated)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 82, in parse_whole_payload
+    name = canonical_name(resource['name'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 59, in canonical_name
+    raise GuardRejected('noncanonical resource name')
+GuardRejected: noncanonical resource name

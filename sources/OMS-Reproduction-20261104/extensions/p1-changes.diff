@@ -1,0 +1,104 @@
+--- baseline/oms_p1_inductive.spthy
++++ extensions/oms_p1_verify_then_load.spthy
+@@ -1,6 +1,9 @@
+-theory OMS_P1_Inductive
++theory OMS_P1_VerifyThenLoad
+ begin
+-/* P1 (manifest integrity & coverage) for manifests of ARBITRARY length k.
++/* Extension: old Load events are renamed Checked. Checked bytes are held in
++   immutable abstract CheckedEntry facts; only successful strict completion
++   creates Validated. Consume occurs after acceptance.
++   P1 (manifest integrity & coverage) for manifests of ARBITRARY length k.
+    A manifest is a right-nested list  <<n1,h(w1)>, <<n2,h(w2)>, ... 'nil'>>.
+    The publisher builds it one entry per rule application (Rel_Add) and signs
+    the whole list; the verifier walks the signed list one entry per rule
+@@ -31,25 +34,25 @@
+   --[ Eq(verify(s, L, pkP), true), VStart(P, ~v, L), WalkA(P, ~v, L, L) ]->
+     [ Walk(P, ~v, L, L) ]
+ 
+-rule Ver_Step:                        /* check one digest, then load that file */
++rule Ver_Step:                        /* check one digest and retain its abstract immutable bytes */
+     [ Walk(P, v, L0, <<n, h(c)>, rest>), In(c) ]
+-  --[ Load(P, v, L0, n, c), WalkA(P, v, L0, rest) ]->
+-    [ Walk(P, v, L0, rest) ]
++  --[ Checked(P, v, L0, n, c), WalkA(P, v, L0, rest) ]->
++    [ Walk(P, v, L0, rest), !CheckedEntry(P,v,L0,n,c) ]
+ 
+ rule Ver_End_Strict:                  /* default (Sec. 8.5): no unlisted file */
+-    [ Walk(P, v, L0, 'nil') ] --[ Accept(P, v) ]-> [ ]
++    [ Walk(P, v, L0, 'nil') ] --[ Accept(P, v) ]-> [ !Validated(P,v,L0) ]
+ 
+ rule Ver_End_IgnoreUnsigned:          /* --ignore-unsigned-files + directory loader */
+     [ Walk(P, v, L0, 'nil'), In(<fx, cx>) ]
+-  --[ Accept(P, v), LoadX(P, v, fx, cx) ]-> [ ]
++  --[ Accept(P, v), CheckedX(P, v, fx, cx) ]-> [ ]
+ 
+ restriction Eq:     "All x y #i. Eq(x,y)@i ==> x = y"
+ restriction OneKey: "All P #i #j. Setup(P)@i & Setup(P)@j ==> #i = #j"
+ 
+ /* ---------- sanity: a 2-file model is signed, walked and accepted ---------- */
+-lemma exec_k2: exists-trace
++lemma checked_exec_k2: exists-trace
+   "Ex P v L n1 n2 c1 c2 #a #b #d.
+-     Load(P,v,L,n1,c1)@a & Load(P,v,L,n2,c2)@b & Accept(P,v)@d & #a < #b"
++     Checked(P,v,L,n1,c1)@a & Checked(P,v,L,n2,c2)@b & Accept(P,v)@d & #a < #b"
+ 
+ /* ---------- structural invariants ---------- */
+ lemma key_secret [reuse]:
+@@ -83,8 +86,8 @@
+      BuildA(P, r1, <<n1, h(w)>, R1>)@i & BuildA(P, r2, <<n2, h(w)>, R2>)@j ==> r1 = r2"
+ 
+ /* ---------- P1 for every k ---------- */
+-lemma p1_coverage_any_k:
+-  "All P v L0 n c #i. Load(P, v, L0, n, c)@i ==>
++lemma checked_p1_coverage_any_k:
++  "All P v L0 n c #i. Checked(P, v, L0, n, c)@i ==>
+      Ex r #j. InRel(P, r, n, c)@j & #j < #i"
+ 
+ lemma fresh_file_unique [reuse]:
+@@ -94,14 +97,40 @@
+   "All P r1 r2 n d R #i #j. Signed(P, r1, <<n, d>, R>)@i & Signed(P, r2, <<n, d>, R>)@j ==> r1 = r2"
+ 
+ lemma load_from_signed_release [reuse]:
+-  "All P v n0 d0 R0 n c #i. Load(P, v, <<n0, d0>, R0>, n, c)@i ==>
++  "All P v n0 d0 R0 n c #i. Checked(P, v, <<n0, d0>, R0>, n, c)@i ==>
+      Ex r #a #b. Signed(P, r, <<n0, d0>, R0>)@a & InRel(P, r, n, c)@b"
+ 
+-lemma p1_no_mix_and_match_any_k:
++lemma checked_p1_no_mix_and_match_any_k:
+   "All P v n0 d0 R0 n1 c1 n2 c2 #i #j.
+-     Load(P, v, <<n0, d0>, R0>, n1, c1)@i & Load(P, v, <<n0, d0>, R0>, n2, c2)@j ==>
++     Checked(P, v, <<n0, d0>, R0>, n1, c1)@i & Checked(P, v, <<n0, d0>, R0>, n2, c2)@j ==>
+      Ex r #a #b. InRel(P, r, n1, c1)@a & InRel(P, r, n2, c2)@b"
+ 
+-lemma p1_coverage_ignore_unsigned_any_k:
+-  "All P v n c #i. LoadX(P, v, n, c)@i ==> Ex r #j. InRel(P, r, n, c)@j"
++lemma checked_p1_coverage_ignore_unsigned_any_k:
++  "All P v n c #i. CheckedX(P, v, n, c)@i ==> Ex r #j. InRel(P, r, n, c)@j"
++
++/* Prototype integration contract, not a filesystem or arbitrary-loader proof. */
++rule Consume_Checked_Bytes:
++ [ !Validated(P,v,L0), !CheckedEntry(P,v,L0,n,c) ]
++ --[ Consume(P,v,L0,n,c) ]-> [ ]
++
++lemma consume_checked [reuse]:
++ "All P v L n c #i. Consume(P,v,L,n,c)@i ==>
++    Ex #j. Checked(P,v,L,n,c)@j & #j < #i"
++
++lemma consume_after_accept:
++ "All P v L n c #i. Consume(P,v,L,n,c)@i ==>
++    Ex #j. Accept(P,v)@j & #j < #i"
++
++lemma consume_coverage:
++ "All P v L n c #i. Consume(P,v,L,n,c)@i ==>
++    Ex r #j. InRel(P,r,n,c)@j & #j < #i"
++
++lemma consume_same_release:
++ "All P v n0 d0 R0 n1 c1 n2 c2 #i #j.
++    Consume(P,v,<<n0,d0>,R0>,n1,c1)@i &
++    Consume(P,v,<<n0,d0>,R0>,n2,c2)@j ==>
++    Ex r #a #b. InRel(P,r,n1,c1)@a & InRel(P,r,n2,c2)@b"
++
++lemma consume_reachable: exists-trace
++ "Ex P v L n c #i. Consume(P,v,L,n,c)@i"
+ end

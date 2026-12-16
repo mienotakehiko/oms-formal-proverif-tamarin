@@ -1,0 +1,21 @@
+{
+  "label": "01-succ-full",
+  "start": {
+    "UTC": "2026-11-06T03:40:56.017724+00:00",
+    "JST": "2026-11-06T12:40:56.017724+09:00"
+  },
+  "end": {
+    "UTC": "2026-11-06T03:41:41.058037+00:00",
+    "JST": "2026-11-06T12:41:41.058037+09:00"
+  },
+  "elapsed_seconds": 45.03962597800273,
+  "returncode": -15,
+  "timeout": true,
+  "model": "models/succ-full.spthy",
+  "sha256": "e5fa3d2a2a2ce9dc673376a2e722abdead2d307c847044105f038abf6624fa54",
+  "queries": "ALL",
+  "heuristic": "s",
+  "bound": 18,
+  "statuses": [],
+  "proof_exists": false
+}

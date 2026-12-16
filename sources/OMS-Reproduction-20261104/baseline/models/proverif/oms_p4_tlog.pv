@@ -1,0 +1,45 @@
+(* OMS v1.0 -- P4 compromise detectability via the transparency log.
+   The publisher's signing key leaks (compromise). Detectability: every model
+   accepted under the publisher's key is recorded in the append-only log that the
+   publisher monitors. The log is modelled as an honest append-only table.
+     VerifierSigstore : requires a log inclusion proof (tlogEntries MUST, Sec. 4.1)
+     VerifierKey      : key mode, no log requirement *)
+free c: channel.
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+fun h(bitstring): bitstring.
+
+table tlog(bitstring, bitstring).              (* (statement digest, signature) *)
+
+event Logged(bitstring).
+event AcceptSigstore(bitstring).
+event AcceptKey(bitstring).
+
+query d: bitstring; event(AcceptSigstore(d)) ==> event(Logged(d)).
+query d: bitstring; event(AcceptKey(d)) ==> event(Logged(d)).
+
+query d: bitstring; event(AcceptSigstore(d)).
+
+let LogServer(pkP: pkey) =                     (* anyone may submit; log checks signature *)
+  in(c, (d: bitstring, s: bitstring));
+  if checksign(s, pkP) = d then event Logged(d); insert tlog(d, s).
+
+let Publisher(sk: skey) =
+  new w: bitstring; out(c, (w, sign(h(w), sk))).
+
+let VerifierSigstore(pkP: pkey) =
+  in(c, (w: bitstring, s: bitstring));
+  if checksign(s, pkP) = h(w) then
+  get tlog(=h(w), =s) in event AcceptSigstore(h(w)).
+
+let VerifierKey(pkP: pkey) =
+  in(c, (w: bitstring, s: bitstring));
+  if checksign(s, pkP) = h(w) then event AcceptKey(h(w)).
+
+process
+  new sk: skey; out(c, pk(sk));
+  ( (!Publisher(sk)) | (!LogServer(pk(sk))) | out(c, sk)    (* key compromise *)
+  | (!VerifierSigstore(pk(sk))) | (!VerifierKey(pk(sk))) )

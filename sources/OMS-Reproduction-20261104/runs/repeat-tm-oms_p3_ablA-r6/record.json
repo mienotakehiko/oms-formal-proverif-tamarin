@@ -1,0 +1,34 @@
+{
+  "label": "repeat-tm-oms_p3_ablA-r6",
+  "started_utc": "2026-11-04T03:43:46.071931+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove",
+    "/home/user/workspace/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p3_ablA.spthy",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 0.6173428849979246,
+  "results": [
+    {
+      "query": "exec_honest",
+      "quantifier": "exists-trace",
+      "verdict": "verified (8 steps)"
+    },
+    {
+      "query": "install_authentic",
+      "quantifier": "all-traces",
+      "verdict": "verified (6 steps)"
+    },
+    {
+      "query": "rollback_resistance",
+      "quantifier": "all-traces",
+      "verdict": "falsified - found trace (13 steps)"
+    }
+  ]
+}

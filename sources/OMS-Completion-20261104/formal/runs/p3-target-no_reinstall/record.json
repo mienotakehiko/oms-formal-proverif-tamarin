@@ -1,0 +1,38 @@
+{
+  "label": "p3-target-no_reinstall",
+  "started_utc": "2026-11-04T05:58:25.552707+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove=no_reinstall",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p3_chain_highwater.spthy",
+    "--output=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3-target-no_reinstall/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3-target-no_reinstall/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/user/workspace/OMS-Completion-20261104/formal/runs/p3-target-no_reinstall/resources.txt",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove=no_reinstall",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p3_chain_highwater.spthy",
+    "--output=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3-target-no_reinstall/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3-target-no_reinstall/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/formal",
+  "exit_code": -15,
+  "timeout": true,
+  "limit_s": 60,
+  "wall_s": 60.027764616999775,
+  "process_group": 11636,
+  "status": "timeout",
+  "results": []
+}

@@ -1,0 +1,21 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/author/oms-cold-check/repo-B/sources/OMS-Followup-20261104/p3/models/linked_normalized.spthy
+
+  output:          /home/author/oms-extension-check/batch22/runs/05-linked-auth/proof.spthy
+  processing time: 0.40s
+  
+  key_secret (all-traces): verified (6 steps)
+  signature_origin (all-traces): verified (11 steps)
+  issued_unique (all-traces): verified (2 steps)
+  authenticated_predecessor (all-traces): verified (41 steps)
+  hwm_origin (all-traces): verified (8 steps)
+  born_unique (all-traces): analysis incomplete (1 steps)
+  unique_consumption (all-traces): analysis incomplete (1 steps)
+  no_reinstall (all-traces): analysis incomplete (1 steps)
+  no_revisit (all-traces): analysis incomplete (1 steps)
+  honest_three (exists-trace): analysis incomplete (1 steps)
+
+==============================================================================

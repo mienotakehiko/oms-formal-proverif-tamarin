@@ -1,0 +1,31 @@
+Usage: model_signing verify key [OPTIONS] MODEL_PATH
+
+  Verity using a public key (paired with a private one).
+
+  Verifies the integrity of model at MODEL_PATH, according to signature from
+  SIGNATURE_PATH (given via `--signature` option). Files in IGNORE_PATHS are
+  ignored.
+
+  The public key provided via `--public_key` must have been paired with the
+  private key used when generating the signature.
+
+  Note that this method does not provide a way to tie to the identity of the
+  signer, outside of pairing the keys. Also note that we don't offer key
+  management protocols.
+
+Options:
+  --signature SIGNATURE_PATH      Location of the signature file to verify.
+                                  [required]
+  --ignore-paths IGNORE_PATHS     File paths to ignore when signing or
+                                  verifying.
+  --ignore-git-paths / --no-ignore-git-paths
+                                  Ignore git-related files when signing or
+                                  verifying.  [default: ignore-git-paths]
+  --allow_symlinks                Whether to allow following symlinks when
+                                  signing or verifying files.
+  --public_key PUBLIC_KEY         Path to the public key used for
+                                  verification.  [required]
+  --ignore_unsigned_files / --no-ignore_unsigned_files
+                                  Ignore all files that were not originally
+                                  signed.  [default: no-ignore_unsigned_files]
+  -h, --help                      Show this message and exit.

@@ -1,0 +1,17 @@
+[
+  "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+  "--prove=key_secret",
+  "--prove=signature_origin",
+  "--prove=hwm_origin",
+  "--prove=unique_consumption",
+  "--prove=no_reinstall",
+  "--prove=no_revisit",
+  "--prove=honest_three",
+  "/home/user/workspace/OMS-Followup-20261104/p3/models/chain_sources.spthy",
+  "--output=/home/user/workspace/OMS-Followup-20261104/p3/runs/04-chain-decomposed/proof.spthy",
+  "--output-json=/home/user/workspace/OMS-Followup-20261104/p3/runs/04-chain-decomposed/traces.json",
+  "+RTS",
+  "-N1",
+  "-M900m",
+  "-RTS"
+]

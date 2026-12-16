@@ -1,0 +1,24 @@
+{
+  "label": "version-maude",
+  "started_utc": "2026-11-04T05:53:16.437081+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude",
+    "--version"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/user/workspace/OMS-Completion-20261104/formal/runs/version-maude/resources.txt",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude",
+    "--version"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/formal",
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 0.004259334000380477,
+  "process_group": 10947,
+  "status": "tool_info",
+  "results": []
+}

@@ -1,0 +1,1974 @@
+theory P3_Linked_Sources
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, pk/1, sign/2, snd/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+/* looping facts with injective instances: Pub/2 */
+
+rule (modulo E) Init:
+   [ Fr( ~sk ) ]
+  --[ Init( ), Born( pk(~sk), 'zero' ) ]->
+   [ Pub( ~sk, 'zero' ), Hwm( pk(~sk), 'zero' ), Out( pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Publish:
+   [ Pub( sk, prev ), Fr( ~next ), In( c ) ]
+  --[ Issued( pk(sk), prev, ~next, c ), Signed( sk, <prev, ~next, c> ) ]->
+   [ Pub( sk, ~next ), Out( <prev, ~next, c, sign(<prev, ~next, c>, sk)> ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Install:
+   [ Hwm( p, prev ), In( <prev, next, c, s> ) ]
+  --[
+  Eq( verify(s, <prev, next, c>, p), true ), Installed( p, prev, next, c ),
+  Born( p, next ), Used( p, prev )
+  ]->
+   [ Hwm( p, next ) ]
+
+  // loop breaker: [0]
+  /*
+  rule (modulo AC) Install:
+     [ Hwm( p, prev ), In( <prev, next, c, s> ) ]
+    --[
+    Eq( z, true ), Installed( p, prev, next, c ), Born( p, next ),
+    Used( p, prev )
+    ]->
+     [ Hwm( p, next ) ]
+    variants (modulo AC)
+    1. c     = c.7
+       next  = next.7
+       p     = p.7
+       prev  = prev.7
+       s     = s.7
+       z     = verify(s.7, <prev.7, next.7, c.7>, p.7)
+    
+    2. c     = x.7
+       next  = x.8
+       p     = pk(x.9)
+       prev  = x.10
+       s     = sign(<x.10, x.8, x.7>, x.9)
+       z     = true
+    // loop breaker: [0]
+  */
+
+restriction Eq:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Once:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma key_secret [sources]:
+  all-traces
+  "∀ sk #i.
+    ((Init( ) @ #i) ∧ (Born( pk(sk), 'zero' ) @ #i)) ⇒
+    (¬(∃ #j. !KU( sk ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ sk #i.
+  (Init( ) @ #i) ∧ (Born( pk(sk), 'zero' ) @ #i) ∧ ∃ #j. (!KU( sk ) @ #j)"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( Born( pk(sk.1), 'zero' ) @ #i )
+    case Init
+    solve( !KU( ~sk ) @ #j )
+      case Publish
+      solve( Pub( sk.1, prev ) ▶₀ #vr )
+        case Init
+        by contradiction /* forbidden KD-fact */
+      next
+        case Publish
+        by solve( (#vr.1, 0) ~~> (#j, 0) )
+      qed
+    qed
+  qed
+qed
+
+lemma signature_origin [sources]:
+  all-traces
+  "∀ m sk #i.
+    (!KU( sign(m, sk) ) @ #i) ⇒
+    ((∃ #j. (Signed( sk, m ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #j. (!KU( sk ) @ #j) ∧ (#j < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m sk #i.
+  (!KU( sign(m, sk) ) @ #i)
+ ∧
+  (∀ #j. (Signed( sk, m ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #j. (!KU( sk ) @ #j) ⇒ ¬(#j < #i))"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#i))  ∥
+         (∃ #j. (Signed( sk, m ) @ #j) ∧ (¬(last(#j))) ∧ (#j < #i))  ∥
+         (∃ #j. (!KU( sk ) @ #j) ∧ (¬(last(#j))) ∧ (#j < #i)) )
+    case case_1
+    solve( !KU( sign(m, sk) ) @ #i )
+      case Publish_case_1
+      solve( Pub( sk.1, prev ) ▶₀ #vr )
+        case Init
+        by contradiction /* forbidden KD-fact */
+      next
+        case Publish
+        by contradiction /* impossible chain */
+      qed
+    next
+      case Publish_case_2
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      by contradiction /* from formulas */
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  next
+    case case_3
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma hwm_key_origin [reuse, use_induction]:
+  all-traces
+  "∀ p a #i.
+    (Used( p, a ) @ #i) ⇒
+    (∃ sk #j.
+      (((Init( ) @ #j) ∧ (Born( pk(sk), 'zero' ) @ #j)) ∧ (p = pk(sk))) ∧
+      (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a #i.
+  (Used( p, a ) @ #i)
+ ∧
+  ∀ sk #j.
+   (Init( ) @ #j) ∧ (Born( pk(sk), 'zero' ) @ #j) ∧ (p = pk(sk))
+  ⇒
+   ¬(#j < #i)"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#i))  ∥
+         (∃ sk #j.
+           (Init( ) @ #j) ∧ (Born( pk(sk), 'zero' ) @ #j) ∧ (pk(x) = pk(sk))
+          ∧
+           (¬(last(#j))) ∧ (#j < #i)) )
+    case case_1
+    solve( Hwm( pk(x), a ) ▶₀ #i )
+      case Init
+      by contradiction /* from formulas */
+    next
+      case Install
+      by contradiction /* from formulas */
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma issued_unique [reuse]:
+  all-traces
+  "∀ p a b c q d e #i #j.
+    ((Issued( p, a, b, c ) @ #i) ∧ (Issued( q, d, b, e ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c q d e #i #j.
+  (Issued( p, a, b, c ) @ #i) ∧ (Issued( q, d, b, e ) @ #j) ∧ ¬(#i = #j)"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma issued_nonzero [reuse]:
+  all-traces "∀ p a b c #i. (Issued( p, a, b, c ) @ #i) ⇒ (¬(b = 'zero'))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c #i. (Issued( p, a, b, c ) @ #i) ∧ b = 'zero'"
+*/
+by simplify
+
+lemma issued_outgoing_unique [reuse]:
+  all-traces
+  "∀ p a b c d e #i #j.
+    ((Issued( p, a, b, c ) @ #i) ∧ (Issued( p, a, d, e ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e #i #j.
+  (Issued( p, a, b, c ) @ #i) ∧ (Issued( p, a, d, e ) @ #j) ∧ ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( Pub( sk, a ) ▶₀ #i )
+    case Init
+    solve( Pub( ~sk, 'zero' ) ▶₀ #j )
+      case Init
+      by contradiction /* cyclic */
+    qed
+  next
+    case Publish
+    solve( Pub( sk, ~next ) ▶₀ #j )
+      case Publish
+      by contradiction /* cyclic */
+    qed
+  qed
+next
+  case case_2
+  solve( Pub( sk, a ) ▶₀ #i )
+    case Init
+    by contradiction /* cyclic */
+  next
+    case Publish
+    solve( Pub( sk, ~next ) ▶₀ #j )
+      case Publish
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma issued_edge_order [reuse]:
+  all-traces
+  "∀ p a b c d e #i #j.
+    ((Issued( p, a, b, c ) @ #i) ∧ (Issued( p, b, d, e ) @ #j)) ⇒ (#i < #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e #i #j.
+  (Issued( p, a, b, c ) @ #i) ∧ (Issued( p, b, d, e ) @ #j) ∧ ¬(#i < #j)"
+*/
+simplify
+solve( (#i = #j)  ∥ (#j < #i) )
+  case case_1
+  solve( Pub( sk, ~next ) ▶₀ #i )
+    case Publish
+    by contradiction /* cyclic */
+  qed
+next
+  case case_2
+  solve( Pub( sk, a ) ▶₀ #i )
+    case Init
+    by contradiction /* cyclic */
+  next
+    case Publish
+    solve( Pub( sk, ~next.1 ) ▶₀ #j )
+      case Publish
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma authenticated_predecessor [reuse]:
+  all-traces
+  "∀ p a b c #i.
+    (Installed( p, a, b, c ) @ #i) ⇒
+    (∃ #j. (Issued( p, a, b, c ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c #i.
+  (Installed( p, a, b, c ) @ #i)
+ ∧
+  ∀ #j. (Issued( p, a, b, c ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( Born( pk(sk), 'zero' ) @ #j )
+  case Init
+  solve( Hwm( pk(~sk), a ) ▶₀ #i )
+    case Init
+    solve( !KU( sign(<'zero', b, c>, ~sk) ) @ #vk.6 )
+      case Publish_case_1
+      by contradiction /* from formulas */
+    next
+      case Publish_case_2
+      solve( !KU( ~sk ) @ #j.1 )
+        case Publish
+        solve( Pub( sk.1, prev ) ▶₀ #vr )
+          case Init
+          by contradiction /* forbidden KD-fact */
+        next
+          case Publish
+          by contradiction /* impossible chain */
+        qed
+      qed
+    next
+      case Publish_case_3
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      solve( !KU( ~sk ) @ #vk.9 )
+        case Publish
+        solve( Pub( sk.1, prev ) ▶₀ #vr )
+          case Init
+          by contradiction /* forbidden KD-fact */
+        next
+          case Publish
+          by solve( (#vr.1, 0) ~~> (#vk.1, 0) )
+        qed
+      qed
+    qed
+  next
+    case Install
+    solve( !KU( sign(<a, b, c>, ~sk) ) @ #vk.7 )
+      case Publish_case_1
+      by contradiction /* from formulas */
+    next
+      case Publish_case_2
+      solve( !KU( ~sk ) @ #j.1 )
+        case Publish
+        solve( !KU( sign(<prev.1, a, c.2>, ~sk) ) @ #vk.12 )
+          case Publish_case_1
+          solve( Hwm( pk(~sk), prev.1 ) ▶₀ #vr )
+            case Init
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by contradiction /* impossible chain */
+            qed
+          next
+            case Install
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by contradiction /* impossible chain */
+            qed
+          qed
+        next
+          case Publish_case_2
+          solve( Hwm( pk(~sk), prev.1 ) ▶₀ #vr )
+            case Init
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by contradiction /* impossible chain */
+            qed
+          next
+            case Install
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by contradiction /* impossible chain */
+            qed
+          qed
+        next
+          case Publish_case_3
+          solve( Hwm( pk(~sk), prev.1 ) ▶₀ #vr )
+            case Init
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by contradiction /* impossible chain */
+            qed
+          next
+            case Install
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by contradiction /* impossible chain */
+            qed
+          qed
+        next
+          case c_sign
+          solve( Hwm( pk(~sk), prev.1 ) ▶₀ #vr )
+            case Init
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by contradiction /* impossible chain */
+            qed
+          next
+            case Install
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by contradiction /* impossible chain */
+            qed
+          qed
+        qed
+      qed
+    next
+      case Publish_case_3
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      solve( !KU( ~sk ) @ #vk.15 )
+        case Publish
+        solve( !KU( sign(<prev, a, c.1>, ~sk) ) @ #vk.15 )
+          case Publish_case_1
+          solve( Hwm( pk(~sk), prev.1 ) ▶₀ #vr )
+            case Init
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by solve( (#vr.2, 0) ~~> (#vk.1, 0) )
+            qed
+          next
+            case Install
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by solve( (#vr.2, 0) ~~> (#vk.1, 0) )
+            qed
+          qed
+        next
+          case Publish_case_2
+          solve( Hwm( pk(~sk), prev.1 ) ▶₀ #vr )
+            case Init
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by solve( (#vr.2, 0) ~~> (#vk.1, 0) )
+            qed
+          next
+            case Install
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by solve( (#vr.2, 0) ~~> (#vk.1, 0) )
+            qed
+          qed
+        next
+          case Publish_case_3
+          solve( Hwm( pk(~sk), prev.1 ) ▶₀ #vr )
+            case Init
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by solve( (#vr.2, 0) ~~> (#vk.1, 0) )
+            qed
+          next
+            case Install
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by solve( (#vr.2, 0) ~~> (#vk.1, 0) )
+            qed
+          qed
+        next
+          case c_sign
+          solve( Hwm( pk(~sk), prev.1 ) ▶₀ #vr )
+            case Init
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by solve( (#vr.2, 0) ~~> (#vk.1, 0) )
+            qed
+          next
+            case Install
+            solve( Pub( sk.1, prev ) ▶₀ #vr.1 )
+              case Init
+              by contradiction /* forbidden KD-fact */
+            next
+              case Publish
+              by solve( (#vr.2, 0) ~~> (#vk.1, 0) )
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma installed_nonzero [reuse]:
+  all-traces
+  "∀ p a b c #i. (Installed( p, a, b, c ) @ #i) ⇒ (¬(b = 'zero'))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c #i. (Installed( p, a, b, c ) @ #i) ∧ b = 'zero'"
+*/
+by simplify
+
+lemma no_reinstall [reuse, use_induction]:
+  all-traces
+  "∀ p a b c d e #i #j.
+    ((Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, b, e ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e #i #j.
+  (Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, b, e ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (#i < #j)  ∥ (#j < #i) )
+    case case_1
+    solve( Born( pk(sk), 'zero' ) @ #j.2 )
+      case Init
+      solve( Hwm( pk(~sk), a ) ▶₀ #i )
+        case Init
+        solve( Hwm( pk(~sk), 'zero' ) ▶₀ #j )
+          case Init
+          by contradiction /* cyclic */
+        qed
+      next
+        case Install
+        solve( Hwm( pk(~sk), ~next ) ▶₀ #j )
+          case Install
+          by contradiction /* cyclic */
+        qed
+      qed
+    qed
+  next
+    case case_2
+    solve( Born( pk(sk), 'zero' ) @ #j.2 )
+      case Init
+      solve( Hwm( pk(~sk), a ) ▶₀ #i )
+        case Init
+        solve( Hwm( pk(~sk), 'zero' ) ▶₀ #j )
+          case Init
+          by contradiction /* cyclic */
+        qed
+      next
+        case Install
+        solve( Hwm( pk(~sk), ~next ) ▶₀ #j )
+          case Install
+          by contradiction /* cyclic */
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma installed_predecessor [reuse]:
+  all-traces
+  "∀ p a b c #i.
+    (Installed( p, a, b, c ) @ #i) ⇒
+    ((a = 'zero') ∨ (∃ x d #k. (Installed( p, x, a, d ) @ #k) ∧ (#k < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c #i.
+  (Installed( p, a, b, c ) @ #i)
+ ∧
+  (¬(a = 'zero')) ∧
+  (∀ x d #k. (Installed( p, x, a, d ) @ #k) ⇒ ¬(#k < #i))"
+*/
+simplify
+solve( Born( pk(sk), 'zero' ) @ #j.1 )
+  case Init
+  solve( Hwm( pk(~sk), a ) ▶₀ #i )
+    case Init
+    by contradiction /* from formulas */
+  next
+    case Install
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma no_revisit:
+  all-traces
+  "∀ p a b c d e #i #j.
+    ((Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, a, e ) @ #j)) ⇒
+    (#j < #i)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e #i #j.
+  (Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, a, e ) @ #j)
+ ∧
+  ¬(#j < #i)"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma honest_three:
+  exists-trace
+  "∃ p a b c #i #j #k.
+    ((((Installed( p, 'zero', a, 'shared' ) @ #i) ∧
+       (Installed( p, a, b, 'shared' ) @ #j)) ∧
+      (Installed( p, b, c, 'shared' ) @ #k)) ∧
+     (#i < #j)) ∧
+    (#j < #k)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ p a b c #i #j #k.
+  (Installed( p, 'zero', a, 'shared' ) @ #i) ∧
+  (Installed( p, a, b, 'shared' ) @ #j) ∧
+  (Installed( p, b, c, 'shared' ) @ #k)
+ ∧
+  (#i < #j) ∧ (#j < #k)"
+*/
+simplify
+solve( Born( pk(sk), 'zero' ) @ #j.4 )
+  case Init
+  solve( Hwm( pk(~sk), 'zero' ) ▶₀ #i )
+    case Init
+    solve( Hwm( pk(~sk), ~next ) ▶₀ #j )
+      case Install
+      solve( Hwm( pk(~sk), ~next.1 ) ▶₀ #k )
+        case Install
+        solve( Pub( ~sk, 'zero' ) ▶₀ #j.1 )
+          case Init
+          solve( Pub( ~sk, ~next ) ▶₀ #j.2 )
+            case Publish
+            solve( Pub( ~sk, ~next.1 ) ▶₀ #j.3 )
+              case Publish
+              solve( !KU( ~next ) @ #vk.3 )
+                case Publish_case_1
+                solve( Pub( sk.1, prev ) ▶₀ #vr )
+                  case Init
+                  by contradiction /* forbidden KD-fact */
+                next
+                  case Publish
+                  solve( (#vr.1, 0) ~~> (#vk, 0) )
+                    case Var_fresh_3_next
+                    solve( !KU( ~next.1 ) @ #vk.13 )
+                      case Publish_case_1
+                      by sorry /* bound 12 hit */
+                    next
+                      case Publish_case_2
+                      by sorry /* bound 12 hit */
+                    qed
+                  qed
+                qed
+              next
+                case Publish_case_2
+                solve( !KU( ~next.1 ) @ #vk.13 )
+                  case Publish_case_1
+                  solve( Pub( sk.1, prev ) ▶₀ #vr.2 )
+                    case Init
+                    by contradiction /* forbidden KD-fact */
+                  next
+                    case Publish
+                    solve( (#vr.3, 0) ~~> (#vk.1, 0) )
+                      case Var_fresh_3_next
+                      by sorry /* bound 12 hit */
+                    qed
+                  qed
+                next
+                  case Publish_case_2
+                  solve( !KU( ~next.2 ) @ #vk.15 )
+                    case Publish_case_1
+                    solve( Pub( sk.1, prev ) ▶₀ #vr.4 )
+                      case Init
+                      by sorry /* bound 12 hit */
+                    next
+                      case Publish
+                      by sorry /* bound 12 hit */
+                    qed
+                  next
+                    case Publish_case_2
+                    solve( !KU( sign(<'zero', ~next, 'shared'>, ~sk) ) @ #vk.14 )
+                      case Publish_case_1
+                      by sorry /* bound 12 hit */
+                    next
+                      case Publish_case_2
+                      by sorry /* bound 12 hit */
+                    next
+                      case Publish_case_3
+                      by sorry /* bound 12 hit */
+                    next
+                      case c_sign
+                      by sorry /* bound 12 hit */
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma issued_predecessor [reuse, use_induction]:
+  all-traces
+  "∀ p a b c #i.
+    (Issued( p, a, b, c ) @ #i) ⇒
+    ((a = 'zero') ∨ (∃ x d #j. (Issued( p, x, a, d ) @ #j) ∧ (#j < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c #i.
+  (Issued( p, a, b, c ) @ #i)
+ ∧
+  (¬(a = 'zero')) ∧ (∀ x d #j. (Issued( p, x, a, d ) @ #j) ⇒ ¬(#j < #i))"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#i))  ∥ (a = 'zero')  ∥
+         (∃ x d #j.
+           (Issued( pk(sk), x, a, d ) @ #j) ∧ (¬(last(#j))) ∧ (#j < #i)) )
+    case case_1
+    solve( Pub( sk, a ) ▶₀ #i )
+      case Init
+      by contradiction /* from formulas */
+    next
+      case Publish
+      by contradiction /* from formulas */
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  next
+    case case_3
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma prefix_predecessor [reuse]:
+  all-traces
+  "∀ p x a d b c #u #i.
+    ((Issued( p, x, a, d ) @ #u) ∧ (Installed( p, a, b, c ) @ #i)) ⇒
+    (∃ #k. (Installed( p, x, a, d ) @ #k) ∧ (#k < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p x a d b c #u #i.
+  (Issued( p, x, a, d ) @ #u) ∧ (Installed( p, a, b, c ) @ #i)
+ ∧
+  ∀ #k. (Installed( p, x, a, d ) @ #k) ⇒ ¬(#k < #i)"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma one_issued_per_time:
+  all-traces
+  "∀ p a b c d e f #i.
+    ((Issued( p, a, b, c ) @ #i) ∧ (Issued( p, d, e, f ) @ #i)) ⇒
+    (((a = d) ∧ (b = e)) ∧ (c = f))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e f #i.
+  (Issued( p, a, b, c ) @ #i) ∧ (Issued( p, d, e, f ) @ #i)
+ ∧
+  ((¬(a = d)) ∨ (¬(b = e)) ∨ (¬(c = f)))"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma one_installed_per_time:
+  all-traces
+  "∀ p a b c d e f #i.
+    ((Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, e, f ) @ #i)) ⇒
+    (((a = d) ∧ (b = e)) ∧ (c = f))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e f #i.
+  (Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, e, f ) @ #i)
+ ∧
+  ((¬(a = d)) ∨ (¬(b = e)) ∨ (¬(c = f)))"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma prefix_all_earlier [use_induction]:
+  all-traces
+  "∀ p a b c x y d #i #u #v.
+    ((((Installed( p, a, b, c ) @ #i) ∧ (Issued( p, a, b, c ) @ #u)) ∧
+      (Issued( p, x, y, d ) @ #v)) ∧
+     (#v < #u)) ⇒
+    (∃ #k. (Installed( p, x, y, d ) @ #k) ∧ (#k < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c x y d #i #u #v.
+  (Installed( p, a, b, c ) @ #i) ∧
+  (Issued( p, a, b, c ) @ #u) ∧
+  (Issued( p, x, y, d ) @ #v)
+ ∧
+  (#v < #u) ∧ (∀ #k. (Installed( p, x, y, d ) @ #k) ⇒ ¬(#k < #i))"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (a = 'zero')  ∥
+         (∃ x d #k. (Installed( pk(sk), x, a, d ) @ #k) ∧ #k < #i) )
+    case case_1
+    solve( (x = 'zero')  ∥
+           (∃ x.1 d #j. (Issued( pk(sk), x.1, x, d ) @ #j) ∧ #j < #v) )
+      case case_1
+      by contradiction /* cyclic */
+    next
+      case case_2
+      solve( Born( pk(sk), 'zero' ) @ #j )
+        case Init
+        solve( (last(#i))  ∥
+               (∃ #k.
+                 (Installed( pk(~sk), ~next.1, ~next.2, d ) @ #k)
+                ∧
+                 (¬(last(#k))) ∧ (#k < #i)) )
+          case case_1
+          solve( (x = 'zero')  ∥
+                 (∃ x.1 d #j.2. (Issued( pk(~sk), x.1, x, d ) @ #j.2) ∧ #j.2 < #j.1) )
+            case case_1
+            by contradiction /* cyclic */
+          next
+            case case_2
+            solve( (x = 'zero')  ∥
+                   (∃ x.1 d #j.3. (Issued( pk(~sk), x.1, x, d ) @ #j.3) ∧ #j.3 < #j.2) )
+              case case_1
+              by contradiction /* cyclic */
+            next
+              case case_2
+              solve( (x = 'zero')  ∥
+                     (∃ x.1 d #j.4. (Issued( pk(~sk), x.1, x, d ) @ #j.4) ∧ #j.4 < #j.3) )
+                case case_1
+                by contradiction /* cyclic */
+              next
+                case case_2
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #j.5. (Issued( pk(~sk), x.1, x, d ) @ #j.5) ∧ #j.5 < #j.4) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #j.6. (Issued( pk(~sk), x.1, x, d ) @ #j.6) ∧ #j.6 < #j.5) )
+                    case case_1
+                    by contradiction /* cyclic */
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #j.7. (Issued( pk(~sk), x.1, x, d ) @ #j.7) ∧ #j.7 < #j.6) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #j.8. (Issued( pk(~sk), x.1, x, d ) @ #j.8) ∧ #j.8 < #j.7) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case case_2
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case case_2
+    solve( (x = 'zero')  ∥
+           (∃ x.1 d #j. (Issued( pk(sk), x.1, x, d ) @ #j) ∧ #j < #v) )
+      case case_1
+      solve( Born( pk(sk), 'zero' ) @ #j )
+        case Init
+        solve( (last(#i))  ∥
+               (∃ #k.
+                 (Installed( pk(~sk), 'zero', ~next.2, d.1 ) @ #k)
+                ∧
+                 (¬(last(#k))) ∧ (#k < #i)) )
+          case case_1
+          solve( (x = 'zero')  ∥
+                 (∃ x.1 d #k.1. (Installed( pk(~sk), x.1, x, d ) @ #k.1) ∧ #k.1 < #k) )
+            case case_1
+            by contradiction /* from formulas */
+          next
+            case case_2
+            solve( (x = 'zero')  ∥
+                   (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+              case case_1
+              by contradiction /* from formulas */
+            next
+              case case_2
+              solve( (#j.1 < #v)  ∥
+                     (∃ #k.1.
+                       (Installed( pk(~sk), 'zero', ~next.3, d.1 ) @ #k.1)
+                      ∧
+                       (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+                case case_1
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                    case case_1
+                    by contradiction /* cyclic */
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.6. (Installed( pk(~sk), x.1, x, d ) @ #k.6) ∧ #k.6 < #k.5) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case case_2
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        next
+          case case_2
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case case_2
+      solve( Born( pk(sk), 'zero' ) @ #j )
+        case Init
+        solve( (last(#i))  ∥
+               (∃ #k.
+                 (Installed( pk(~sk), ~next.2, ~next.3, d.1 ) @ #k)
+                ∧
+                 (¬(last(#k))) ∧ (#k < #i)) )
+          case case_1
+          solve( (x = 'zero')  ∥
+                 (∃ x.1 d #k.1. (Installed( pk(~sk), x.1, x, d ) @ #k.1) ∧ #k.1 < #k) )
+            case case_1
+            solve( (x = 'zero')  ∥
+                   (∃ x.1 d #j.3. (Issued( pk(~sk), x.1, x, d ) @ #j.3) ∧ #j.3 < #j.2) )
+              case case_1
+              by contradiction /* cyclic */
+            next
+              case case_2
+              solve( (#j.1 < #v)  ∥
+                     (∃ #k.1.
+                       (Installed( pk(~sk), ~next.2, ~next.3, d.1 ) @ #k.1)
+                      ∧
+                       (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+                case case_1
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #j.4. (Issued( pk(~sk), x.1, x, d ) @ #j.4) ∧ #j.4 < #j.3) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (#j.1 < #j.2)  ∥
+                         (∃ #k.1.
+                           (Installed( pk(~sk), ~next.4, ~next.2, d.2 ) @ #k.1)
+                          ∧
+                           (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #j.5. (Issued( pk(~sk), x.1, x, d ) @ #j.5) ∧ #j.5 < #j.4) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#j.1 < #j.3)  ∥
+                             (∃ #k.1.
+                               (Installed( pk(~sk), ~next.5, ~next.4, d.3 ) @ #k.1)
+                              ∧
+                               (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #j.5. (Issued( pk(~sk), x.1, x, d ) @ #j.5) ∧ #j.5 < #j.4) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#j.1 < #j.3)  ∥
+                             (∃ #k.1.
+                               (Installed( pk(~sk), ~next.5, ~next.4, d.3 ) @ #k.1)
+                              ∧
+                               (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case case_2
+                by contradiction /* from formulas */
+              qed
+            qed
+          next
+            case case_2
+            solve( (#v = #j.1)  ∥ (#j.1 < #v)  ∥
+                   (∃ #k.1.
+                     (Installed( pk(~sk), ~next.3, ~next.4, d.1 ) @ #k.1)
+                    ∧
+                     (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+              case case_1
+              by contradiction /* from formulas */
+            next
+              case case_2
+              solve( (x.1 = 'zero')  ∥
+                     (∃ x.2 d #j.3. (Issued( pk(~sk), x.2, x.1, d ) @ #j.3) ∧ #j.3 < #j.2) )
+                case case_1
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (#j.1 < #j.2)  ∥
+                         (∃ #k.1.
+                           (Installed( pk(~sk), 'zero', ~next.3, d.3 ) @ #k.1)
+                          ∧
+                           (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#j.3 < #j.2)  ∥
+                             (∃ #k.2.
+                               (Installed( pk(~sk), 'zero', ~next.3, d.3 ) @ #k.2)
+                              ∧
+                               (¬(last(#k.2))) ∧ (#k.2 < #k.1)) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case case_2
+                solve( (#j.2 = #j.1)  ∥ (#j.1 < #j.2)  ∥
+                       (∃ #k.1.
+                         (Installed( pk(~sk), ~next.5, ~next.3, d.3 ) @ #k.1)
+                        ∧
+                         (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #j.5. (Issued( pk(~sk), x.1, x, d ) @ #j.5) ∧ #j.5 < #j.4) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#j.4 = #j.1)  ∥ (#j.1 < #j.4)  ∥
+                             (∃ #k.1.
+                               (Installed( pk(~sk), ~next.6, ~next.5, d.4 ) @ #k.1)
+                              ∧
+                               (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_3
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #j.5. (Issued( pk(~sk), x.1, x, d ) @ #j.5) ∧ #j.5 < #j.4) )
+                      case case_1
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    next
+                      case case_2
+                      solve( (#j.4 = #j.1)  ∥ (#j.1 < #j.4)  ∥
+                             (∃ #k.1.
+                               (Installed( pk(~sk), ~next.7, ~next.6, d.5 ) @ #k.1)
+                              ∧
+                               (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_3
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                next
+                  case case_3
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #j.5. (Issued( pk(~sk), x.1, x, d ) @ #j.5) ∧ #j.5 < #j.4) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#j.4 = #j.1)  ∥ (#j.1 < #j.4)  ∥
+                             (∃ #k.1.
+                               (Installed( pk(~sk), ~next.6, ~next.5, d.4 ) @ #k.1)
+                              ∧
+                               (¬(last(#k.1))) ∧ (#k.1 < #k)) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_3
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (#j.2 = #j.3)  ∥ (#j.3 < #j.2)  ∥
+                           (∃ #k.2.
+                             (Installed( pk(~sk), ~next.6, ~next.3, d.3 ) @ #k.2)
+                            ∧
+                             (¬(last(#k.2))) ∧ (#k.2 < #k.1)) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #j.5. (Issued( pk(~sk), x.1, x, d ) @ #j.5) ∧ #j.5 < #j.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    next
+                      case case_3
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #j.5. (Issued( pk(~sk), x.1, x, d ) @ #j.5) ∧ #j.5 < #j.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case case_3
+              by contradiction /* from formulas */
+            qed
+          qed
+        next
+          case case_2
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma prefix_order_exact [use_induction]:
+  all-traces
+  "∀ p a b c d e f #i #j #u #v.
+    ((((Installed( p, a, b, c ) @ #i) ∧ (Installed( p, d, e, f ) @ #j)) ∧
+      (Issued( p, a, b, c ) @ #u)) ∧
+     (Issued( p, d, e, f ) @ #v)) ⇒
+    (((#i < #j) ⇒ (#u < #v)) ∧ ((#u < #v) ⇒ (#i < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e f #i #j #u #v.
+  (Installed( p, a, b, c ) @ #i) ∧
+  (Installed( p, d, e, f ) @ #j) ∧
+  (Issued( p, a, b, c ) @ #u) ∧
+  (Issued( p, d, e, f ) @ #v)
+ ∧
+  (((#i < #j) ∧ (¬(#u < #v))) ∨ ((#u < #v) ∧ (¬(#i < #j))))"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( ((#i < #j) ∧ (¬(#u < #v)))  ∥ ((#u < #v) ∧ (¬(#i < #j))) )
+    case case_1
+    solve( (a = 'zero')  ∥
+           (∃ x d #k. (Installed( pk(sk), x, a, d ) @ #k) ∧ #k < #i) )
+      case case_1
+      solve( (d = 'zero')  ∥
+             (∃ x d.1 #k. (Installed( pk(sk), x, d, d.1 ) @ #k) ∧ #k < #j) )
+        case case_1
+        by contradiction /* cyclic */
+      next
+        case case_2
+        solve( Born( pk(sk), 'zero' ) @ #j.1 )
+          case Init
+          solve( (x = 'zero')  ∥
+                 (∃ x.1 d #k.1. (Installed( pk(~sk), x.1, x, d ) @ #k.1) ∧ #k.1 < #k) )
+            case case_1
+            by contradiction /* cyclic */
+          next
+            case case_2
+            solve( (x = 'zero')  ∥
+                   (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+              case case_1
+              by contradiction /* cyclic */
+            next
+              case case_2
+              solve( (x = 'zero')  ∥
+                     (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                case case_1
+                by contradiction /* cyclic */
+              next
+                case case_2
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                    case case_1
+                    by contradiction /* cyclic */
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.6. (Installed( pk(~sk), x.1, x, d ) @ #k.6) ∧ #k.6 < #k.5) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.7. (Installed( pk(~sk), x.1, x, d ) @ #k.7) ∧ #k.7 < #k.6) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    next
+      case case_2
+      solve( (d = 'zero')  ∥
+             (∃ x d.1 #k. (Installed( pk(sk), x, d, d.1 ) @ #k) ∧ #k < #j) )
+        case case_1
+        solve( Born( pk(sk), 'zero' ) @ #j.1 )
+          case Init
+          solve( (x = 'zero')  ∥
+                 (∃ x.1 d #k.1. (Installed( pk(~sk), x.1, x, d ) @ #k.1) ∧ #k.1 < #k) )
+            case case_1
+            by contradiction /* cyclic */
+          next
+            case case_2
+            solve( (x = 'zero')  ∥
+                   (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+              case case_1
+              by contradiction /* cyclic */
+            next
+              case case_2
+              solve( (x = 'zero')  ∥
+                     (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                case case_1
+                by contradiction /* cyclic */
+              next
+                case case_2
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                    case case_1
+                    by contradiction /* cyclic */
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.6. (Installed( pk(~sk), x.1, x, d ) @ #k.6) ∧ #k.6 < #k.5) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.7. (Installed( pk(~sk), x.1, x, d ) @ #k.7) ∧ #k.7 < #k.6) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case case_2
+        solve( Born( pk(sk), 'zero' ) @ #j.1 )
+          case Init
+          solve( (#u = #v)  ∥ (#v < #u) )
+            case case_1
+            by contradiction /* cyclic */
+          next
+            case case_2
+            solve( (x = 'zero')  ∥
+                   (∃ x.1 d #k.1. (Installed( pk(~sk), x.1, x, d ) @ #k.1) ∧ #k.1 < #k) )
+              case case_1
+              solve( (x = 'zero')  ∥
+                     (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+                case case_1
+                by contradiction /* cyclic */
+              next
+                case case_2
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (#k.1 < #k)  ∥ (#j.2 < #j.3) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#k.2 < #k)  ∥ (#j.2 < #j.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case case_2
+              solve( (x = 'zero')  ∥
+                     (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+                case case_1
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (#k.1 < #k)  ∥ (#j.2 < #j.3) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#k.2 < #k.1)  ∥ (#j.3 < #j.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case case_2
+                solve( (#k.1 = #k)  ∥ (#k < #k.1)  ∥ (#j.3 < #j.2) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#k.3 = #k)  ∥ (#k < #k.3)  ∥ (#j.5 < #j.2) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_3
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    next
+                      case case_2
+                      solve( (#k.3 = #k)  ∥ (#k < #k.3)  ∥ (#j.5 < #j.2) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_3
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                next
+                  case case_3
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#k.2 < #k.1)  ∥ (#j.3 < #j.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (#k.2 = #k.1)  ∥ (#k.1 < #k.2)  ∥ (#j.4 < #j.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    next
+                      case case_3
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case case_2
+    solve( (a = 'zero')  ∥
+           (∃ x d #k. (Installed( pk(sk), x, a, d ) @ #k) ∧ #k < #i) )
+      case case_1
+      solve( (d = 'zero')  ∥
+             (∃ x d.1 #k. (Installed( pk(sk), x, d, d.1 ) @ #k) ∧ #k < #j) )
+        case case_1
+        by contradiction /* cyclic */
+      next
+        case case_2
+        solve( Born( pk(sk), 'zero' ) @ #j.1 )
+          case Init
+          solve( (x = 'zero')  ∥
+                 (∃ x.1 d #k.1. (Installed( pk(~sk), x.1, x, d ) @ #k.1) ∧ #k.1 < #k) )
+            case case_1
+            by contradiction /* cyclic */
+          next
+            case case_2
+            solve( (x = 'zero')  ∥
+                   (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+              case case_1
+              by contradiction /* cyclic */
+            next
+              case case_2
+              solve( (x = 'zero')  ∥
+                     (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                case case_1
+                by contradiction /* cyclic */
+              next
+                case case_2
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                    case case_1
+                    by contradiction /* cyclic */
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.6. (Installed( pk(~sk), x.1, x, d ) @ #k.6) ∧ #k.6 < #k.5) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.7. (Installed( pk(~sk), x.1, x, d ) @ #k.7) ∧ #k.7 < #k.6) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    next
+      case case_2
+      solve( (d = 'zero')  ∥
+             (∃ x d.1 #k. (Installed( pk(sk), x, d, d.1 ) @ #k) ∧ #k < #j) )
+        case case_1
+        solve( Born( pk(sk), 'zero' ) @ #j.1 )
+          case Init
+          solve( (x = 'zero')  ∥
+                 (∃ x.1 d #k.1. (Installed( pk(~sk), x.1, x, d ) @ #k.1) ∧ #k.1 < #k) )
+            case case_1
+            by contradiction /* cyclic */
+          next
+            case case_2
+            solve( (x = 'zero')  ∥
+                   (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+              case case_1
+              by contradiction /* cyclic */
+            next
+              case case_2
+              solve( (x = 'zero')  ∥
+                     (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                case case_1
+                by contradiction /* cyclic */
+              next
+                case case_2
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                    case case_1
+                    by contradiction /* cyclic */
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.6. (Installed( pk(~sk), x.1, x, d ) @ #k.6) ∧ #k.6 < #k.5) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.7. (Installed( pk(~sk), x.1, x, d ) @ #k.7) ∧ #k.7 < #k.6) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case case_2
+        solve( Born( pk(sk), 'zero' ) @ #j.1 )
+          case Init
+          solve( (#i = #j)  ∥ (#j < #i) )
+            case case_1
+            by contradiction /* cyclic */
+          next
+            case case_2
+            solve( (x = 'zero')  ∥
+                   (∃ x.1 d #k.1. (Installed( pk(~sk), x.1, x, d ) @ #k.1) ∧ #k.1 < #k) )
+              case case_1
+              solve( (x = 'zero')  ∥
+                     (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+                case case_1
+                by contradiction /* cyclic */
+              next
+                case case_2
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (#k.1 < #k)  ∥ (#j.2 < #j.3) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#k.2 < #k)  ∥ (#j.2 < #j.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case case_2
+              solve( (x = 'zero')  ∥
+                     (∃ x.1 d #k.2. (Installed( pk(~sk), x.1, x, d ) @ #k.2) ∧ #k.2 < #k.1) )
+                case case_1
+                solve( (x = 'zero')  ∥
+                       (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (#k.1 < #k)  ∥ (#j.2 < #j.3) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#k.2 < #k.1)  ∥ (#j.3 < #j.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case case_2
+                solve( (#k.1 = #k)  ∥ (#k < #k.1)  ∥ (#j.3 < #j.2) )
+                  case case_1
+                  by contradiction /* cyclic */
+                next
+                  case case_2
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#k.3 = #k)  ∥ (#k < #k.3)  ∥ (#j.5 < #j.2) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_3
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.5. (Installed( pk(~sk), x.1, x, d ) @ #k.5) ∧ #k.5 < #k.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    next
+                      case case_2
+                      solve( (#k.3 = #k)  ∥ (#k < #k.3)  ∥ (#j.5 < #j.2) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_3
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                next
+                  case case_3
+                  solve( (x = 'zero')  ∥
+                         (∃ x.1 d #k.3. (Installed( pk(~sk), x.1, x, d ) @ #k.3) ∧ #k.3 < #k.2) )
+                    case case_1
+                    solve( (x = 'zero')  ∥
+                           (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (#k.2 < #k.1)  ∥ (#j.3 < #j.4) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  next
+                    case case_2
+                    solve( (#k.2 = #k.1)  ∥ (#k.1 < #k.2)  ∥ (#j.4 < #j.3) )
+                      case case_1
+                      by contradiction /* cyclic */
+                    next
+                      case case_2
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    next
+                      case case_3
+                      solve( (x = 'zero')  ∥
+                             (∃ x.1 d #k.4. (Installed( pk(~sk), x.1, x, d ) @ #k.4) ∧ #k.4 < #k.3) )
+                        case case_1
+                        by sorry /* bound 12 hit */
+                      next
+                        case case_2
+                        by sorry /* bound 12 hit */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 494, in <module>
+    loader_worker(sys.argv[2])
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 145, in loader_worker
+    t = Tokenizer.from_file(str(path))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: expected value at line 1 column 1

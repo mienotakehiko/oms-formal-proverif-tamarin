@@ -1,0 +1,167 @@
+{
+  "scope": "Selection decisions, not a new inventory or checksum manifest",
+  "source_total_files": 3279,
+  "copied_files": 3274,
+  "same_path_copies": 3248,
+  "archived_copies": 26,
+  "excluded_files": 5,
+  "sources_input_files": 3127,
+  "sources_excluded_files": 3,
+  "sources_archived_files": 2,
+  "excluded": [
+    {
+      "source_path": "delivery/OMS-MajorRevision-20261106-Reproduction-Private.zip",
+      "reason": "Binary/archive magic or NUL content excluded."
+    },
+    {
+      "source_path": "delivery/archive-report.json",
+      "reason": "Private handoff packaging output; nested archive and associated private-delivery metadata excluded."
+    },
+    {
+      "source_path": "sources/OMS-Completion-20261104/filesystem/source-excerpts.txt",
+      "reason": "Third-party model-signing source excerpts; applicable redistribution permission/notices not established in handoff. Reacquire matching upstream version; see REVIEW-BEFORE-PUBLISH.md."
+    },
+    {
+      "source_path": "sources/OMS-P3-FullPrefix-20261106/review/追補修正文案.md",
+      "reason": "Manuscript amendment draft, outside reproduction-only publication scope."
+    },
+    {
+      "source_path": "sources/OMS-P3-FullPrefix-20261106/review/静的検査.py",
+      "reason": "Historical review helper directly requires excluded manuscript amendment draft; not a public replay entrypoint."
+    }
+  ],
+  "archived": [
+    {
+      "source_path": "README-ja.md",
+      "candidate_path": "archive-evidence/private-handoff-root/README-ja.md",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "README.md",
+      "candidate_path": "archive-evidence/private-handoff-root/README.md",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "SHA256SUMS",
+      "candidate_path": "archive-evidence/private-handoff-root/SHA256SUMS",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "assemble.py",
+      "candidate_path": "archive-evidence/private-handoff-tools/assemble.py",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "build_metadata.py",
+      "candidate_path": "archive-evidence/private-handoff-tools/build_metadata.py",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "check_audit_addendum.py",
+      "candidate_path": "archive-evidence/private-handoff-tools/check_audit_addendum.py",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "final_checks.py",
+      "candidate_path": "archive-evidence/private-handoff-tools/final_checks.py",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "historical-not-authoritative/OMS-Reproduction-20261104/baseline/.github/workflows/verify.yml",
+      "candidate_path": "archive-evidence/disabled-ci/historical-not-authoritative/OMS-Reproduction-20261104/baseline/github-disabled/workflows/verify.yml",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "inspect_sources.py",
+      "candidate_path": "archive-evidence/private-handoff-tools/inspect_sources.py",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "integrate_direct.py",
+      "candidate_path": "archive-evidence/private-handoff-tools/integrate_direct.py",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "inventory.json",
+      "candidate_path": "archive-evidence/private-handoff-root/inventory.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "package_private.py",
+      "candidate_path": "archive-evidence/private-handoff-tools/package_private.py",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/aggregate.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/aggregate.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/audit-addendum-check.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/audit-addendum-check.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/case-index.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/case-index.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/copy-source-integrity.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/copy-source-integrity.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/direct-static-check.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/direct-static-check.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/final-report.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/final-report.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/formal-plan-check.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/formal-plan-check.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/navigation-check.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/navigation-check.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/recomputed-all-verdicts.csv",
+      "candidate_path": "archive-evidence/private-handoff-qa/recomputed-all-verdicts.csv",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/relocation-check.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/relocation-check.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/run-index.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/run-index.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "qa/security-scan.json",
+      "candidate_path": "archive-evidence/private-handoff-qa/security-scan.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "sources/OMS-Completion-20261104/formal/SHA256SUMS",
+      "candidate_path": "archive-evidence/embedded-manifests/sources/OMS-Completion-20261104/formal/SHA256SUMS",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    },
+    {
+      "source_path": "sources/OMS-MajorRevision-20261106/supporting-evidence/inventory.json",
+      "candidate_path": "archive-evidence/embedded-manifests/sources/OMS-MajorRevision-20261106/supporting-evidence/inventory.json",
+      "reason": "Historical/private-handoff evidence only; not a current root check or executable publication workflow."
+    }
+  ],
+  "source_access": "Read-only by procedure; no chmod/write performed on source; stat snapshot retained outside source for final comparison.",
+  "new_inventory_or_checksums_generated": false
+}

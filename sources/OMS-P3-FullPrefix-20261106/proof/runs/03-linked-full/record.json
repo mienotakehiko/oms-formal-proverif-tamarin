@@ -1,0 +1,21 @@
+{
+  "label": "03-linked-full",
+  "start": {
+    "UTC": "2026-11-06T03:41:46.769920+00:00",
+    "JST": "2026-11-06T12:41:46.769920+09:00"
+  },
+  "end": {
+    "UTC": "2026-11-06T03:42:31.804203+00:00",
+    "JST": "2026-11-06T12:42:31.804203+09:00"
+  },
+  "elapsed_seconds": 45.03387849099818,
+  "returncode": -15,
+  "timeout": true,
+  "model": "models/linked-full.spthy",
+  "sha256": "f2da7d9689171908bf98e2eb84e8ea206cd952dee028b62b2ce4983a1da8f25f",
+  "queries": "ALL",
+  "heuristic": "s",
+  "bound": 18,
+  "statuses": [],
+  "proof_exists": false
+}

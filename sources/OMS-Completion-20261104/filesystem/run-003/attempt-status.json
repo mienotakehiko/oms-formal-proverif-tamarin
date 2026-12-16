@@ -1,0 +1,9 @@
+{
+  "status": "aborted_shards_auto_config_error",
+  "process_exit_code": 1,
+  "failed_stage": "shards-verify-before",
+  "exception": "TypeError: 'float' object cannot be interpreted as an integer",
+  "security_rejection": false,
+  "evidence": "logs/shards-verify-before.stderr.log and records-checkpoint.json",
+  "correction": "Keep automatic config failure as independent observed case; use explicit hashing.Config().use_shard_serialization(shard_size=64) in run-004. No package patch."
+}

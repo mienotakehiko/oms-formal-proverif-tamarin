@@ -1,0 +1,46 @@
+theory OMS_P3_Ablation_SignedVersion_NoState
+begin
+/* Countermeasure: version bound INSIDE the signed statement (e.g., an
+   OMS predicate annotation) + verifier keeps a high-water mark. */
+builtins: signing, hashing
+
+rule Publisher_Setup:
+    [ Fr(~sk) ]
+  --[ OnlyOnce('pub') ]->
+    [ !Ltk($P, ~sk), !Pk($P, pk(~sk)), Out(pk(~sk)) ]
+
+rule Release_v1:
+    [ !Ltk(P, sk), Fr(~w) ]
+  --[ Release(P, '1', ~w), OnlyOnce(<P,'1'>) ]->
+    [ !Rel(P, '1'), Out(<'1', ~w, sign(<'1', h(~w)>, sk)>) ]
+
+rule Release_v2:
+    [ !Ltk(P, sk), !Rel(P, '1'), Fr(~w) ]
+  --[ Release(P, '2', ~w), OnlyOnce(<P,'2'>) ]->
+    [ Out(<'2', ~w, sign(<'2', h(~w)>, sk)>) ]
+
+rule Verifier_Init:
+    [ !Pk(P, pkP) ]
+  --[ OnlyOnce('ver') ]->
+    [ !VSt($V, P, pkP) ]
+
+/* signed version, but verifier keeps NO high-water mark */
+rule Verify_Install:
+    [ !VSt(V, P, pkP), In(<l, w, sig>) ]
+  --[ Eq(verify(sig, <l, h(w)>, pkP), true), Install(V, P, w) ]->
+    [ ]
+
+restriction Eq: "All x y #i. Eq(x,y)@i ==> x = y"
+restriction OnlyOnce: "All x #i #j. OnlyOnce(x)@i & OnlyOnce(x)@j ==> #i = #j"
+
+lemma exec_honest: exists-trace
+  "Ex V P w #i #j. Release(P, '2', w)@i & Install(V, P, w)@j"
+
+lemma install_authentic:
+  "All V P w #i. Install(V, P, w)@i ==> (Ex v #j. Release(P, v, w)@j & #j < #i)"
+
+lemma rollback_resistance:
+  "All V P w1 w2 #a #b #i #j.
+     Release(P, '1', w1)@a & Release(P, '2', w2)@b &
+     Install(V, P, w2)@i & Install(V, P, w1)@j ==> not (#i < #j)"
+end

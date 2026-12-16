@@ -1,0 +1,64 @@
+{
+  "label": "p3-target-state_origin",
+  "started_utc": "2026-11-04T05:56:25.470959+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove=state_origin",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p3_chain_highwater.spthy",
+    "--output=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3-target-state_origin/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3-target-state_origin/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/user/workspace/OMS-Completion-20261104/formal/runs/p3-target-state_origin/resources.txt",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove=state_origin",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p3_chain_highwater.spthy",
+    "--output=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3-target-state_origin/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3-target-state_origin/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/formal",
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 0.4164563509984873,
+  "process_group": 11488,
+  "status": "completed",
+  "results": [
+    {
+      "query": "honest_three",
+      "quantifier": "exists-trace",
+      "verdict": "analysis incomplete (1 steps)"
+    },
+    {
+      "query": "authenticated_predecessor",
+      "quantifier": "all-traces",
+      "verdict": "analysis incomplete (1 steps)"
+    },
+    {
+      "query": "state_origin",
+      "quantifier": "all-traces",
+      "verdict": "verified (8 steps)"
+    },
+    {
+      "query": "no_revisit",
+      "quantifier": "all-traces",
+      "verdict": "analysis incomplete (1 steps)"
+    },
+    {
+      "query": "no_reinstall",
+      "quantifier": "all-traces",
+      "verdict": "analysis incomplete (1 steps)"
+    }
+  ]
+}

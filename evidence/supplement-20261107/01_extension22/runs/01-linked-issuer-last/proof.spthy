@@ -1,0 +1,284 @@
+theory P3_Linked_Sources
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, pk/1, sign/2, snd/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+/* looping facts with injective instances: Pub/2 */
+
+rule (modulo E) Init:
+   [ Fr( ~sk ) ]
+  --[ Init( ), Born( pk(~sk), 'zero' ) ]->
+   [ Pub( ~sk, 'zero' ), Hwm( pk(~sk), 'zero' ), Out( pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Publish:
+   [ Pub( sk, prev ), Fr( ~next ), In( c ) ]
+  --[ Issued( pk(sk), prev, ~next, c ), Signed( sk, <prev, ~next, c> ) ]->
+   [ Pub( sk, ~next ), Out( <prev, ~next, c, sign(<prev, ~next, c>, sk)> ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Install:
+   [ Hwm( p, prev ), In( <prev, next, c, s> ) ]
+  --[
+  Eq( verify(s, <prev, next, c>, p), true ), Installed( p, prev, next, c ),
+  Born( p, next ), Used( p, prev )
+  ]->
+   [ Hwm( p, next ) ]
+
+  // loop breaker: [0]
+  /*
+  rule (modulo AC) Install:
+     [ Hwm( p, prev ), In( <prev, next, c, s> ) ]
+    --[
+    Eq( z, true ), Installed( p, prev, next, c ), Born( p, next ),
+    Used( p, prev )
+    ]->
+     [ Hwm( p, next ) ]
+    variants (modulo AC)
+    1. c     = c.7
+       next  = next.7
+       p     = p.7
+       prev  = prev.7
+       s     = s.7
+       z     = verify(s.7, <prev.7, next.7, c.7>, p.7)
+    
+    2. c     = x.7
+       next  = x.8
+       p     = pk(x.9)
+       prev  = x.10
+       s     = sign(<x.10, x.8, x.7>, x.9)
+       z     = true
+    // loop breaker: [0]
+  */
+
+restriction Eq:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Once:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Init( ) @ #i) ∧ (Init( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma issued_unique [reuse]:
+  all-traces
+  "∀ p a b c q d e #i #j.
+    ((Issued( p, a, b, c ) @ #i) ∧ (Issued( q, d, b, e ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c q d e #i #j.
+  (Issued( p, a, b, c ) @ #i) ∧ (Issued( q, d, b, e ) @ #j) ∧ ¬(#i = #j)"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma issued_nonzero [reuse]:
+  all-traces "∀ p a b c #i. (Issued( p, a, b, c ) @ #i) ⇒ (¬(b = 'zero'))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c #i. (Issued( p, a, b, c ) @ #i) ∧ b = 'zero'"
+*/
+by simplify
+
+lemma issued_outgoing_unique [reuse]:
+  all-traces
+  "∀ p a b c d e #i #j.
+    ((Issued( p, a, b, c ) @ #i) ∧ (Issued( p, a, d, e ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e #i #j.
+  (Issued( p, a, b, c ) @ #i) ∧ (Issued( p, a, d, e ) @ #j) ∧ ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( Pub( sk, a ) ▶₀ #i )
+    case Init
+    solve( Pub( ~sk, 'zero' ) ▶₀ #j )
+      case Init
+      by contradiction /* cyclic */
+    qed
+  next
+    case Publish
+    solve( Pub( sk, ~next ) ▶₀ #j )
+      case Publish
+      by contradiction /* cyclic */
+    qed
+  qed
+next
+  case case_2
+  solve( Pub( sk, a ) ▶₀ #i )
+    case Init
+    by contradiction /* cyclic */
+  next
+    case Publish
+    solve( Pub( sk, ~next ) ▶₀ #j )
+      case Publish
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma issued_edge_order [reuse]:
+  all-traces
+  "∀ p a b c d e #i #j.
+    ((Issued( p, a, b, c ) @ #i) ∧ (Issued( p, b, d, e ) @ #j)) ⇒ (#i < #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e #i #j.
+  (Issued( p, a, b, c ) @ #i) ∧ (Issued( p, b, d, e ) @ #j) ∧ ¬(#i < #j)"
+*/
+simplify
+solve( (#i = #j)  ∥ (#j < #i) )
+  case case_1
+  solve( Pub( sk, ~next ) ▶₀ #i )
+    case Publish
+    by contradiction /* cyclic */
+  qed
+next
+  case case_2
+  solve( Pub( sk, a ) ▶₀ #i )
+    case Init
+    by contradiction /* cyclic */
+  next
+    case Publish
+    solve( Pub( sk, ~next.1 ) ▶₀ #j )
+      case Publish
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma issued_immediate_predecessor_last [reuse, use_induction]:
+  all-traces
+  "∀ p a b c x y d #v #u.
+    (((Issued( p, a, b, c ) @ #v) ∧ (Issued( p, x, y, d ) @ #u)) ∧
+     (#u < #v)) ⇒
+    (∃ z e #w.
+      ((Issued( p, z, a, e ) @ #w) ∧ ((#u = #w) ∨ (#u < #w))) ∧ (#w < #v))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c x y d #v #u.
+  (Issued( p, a, b, c ) @ #v) ∧ (Issued( p, x, y, d ) @ #u)
+ ∧
+  (#u < #v) ∧
+  (∀ z e #w.
+    (Issued( p, z, a, e ) @ #w)
+   ⇒
+    (((¬(#u = #w)) ∧ (¬(#u < #w))) ∨ (¬(#w < #v))))"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#v))  ∥
+         (∃ z e #w.
+           (Issued( pk(sk), z, a, e ) @ #w)
+          ∧
+           (¬(last(#w))) ∧ (((#u = #w) ∨ (#u < #w))) ∧ (#w < #v)) )
+    case case_1
+    solve( Pub( sk, a ) ▶₀ #v )
+      case Init
+      by contradiction /* cyclic */
+    next
+      case Publish
+      solve( (#u = #vr)  ∥ (#vr < #u)  ∥
+             (∃ z e #w.
+               (Issued( pk(sk), z, prev, e ) @ #w)
+              ∧
+               (¬(last(#w))) ∧ (((#u = #w) ∨ (#u < #w))) ∧ (#w < #vr)) )
+        case case_1
+        by contradiction /* from formulas */
+      next
+        case case_2
+        by contradiction /* non-injective facts (#vr,#u,#v) */
+      next
+        case case_3
+        solve( (#vr = #u)  ∥ (#u < #vr)  ∥
+               (∃ z e #w.
+                 (Issued( pk(sk), z, x, e ) @ #w)
+                ∧
+                 (¬(last(#w))) ∧ (((#vr = #w) ∨ (#vr < #w))) ∧ (#w < #u)) )
+          case case_1
+          by contradiction /* from formulas */
+        next
+          case case_2
+          by contradiction /* from formulas */
+        next
+          case case_3
+          solve( (#u < #vr)  ∥ (#vr < #u) )
+            case case_1
+            by contradiction /* from formulas */
+          next
+            case case_2
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    qed
+  next
+    case case_2
+    solve( (#u = #w)  ∥ (#u < #w) )
+      case case_1
+      by contradiction /* from formulas */
+    next
+      case case_2
+      by contradiction /* from formulas */
+    qed
+  qed
+qed
+
+lemma adjacent_issue_no_between [reuse, use_induction]:
+  all-traces
+  "∀ p a b c d e x y f #w #v #u.
+    (((Issued( p, a, b, c ) @ #w) ∧ (Issued( p, b, d, e ) @ #v)) ∧
+     (Issued( p, x, y, f ) @ #u)) ⇒
+    (¬((#w < #u) ∧ (#u < #v)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p a b c d e x y f #w #v #u.
+  (Issued( p, a, b, c ) @ #w) ∧
+  (Issued( p, b, d, e ) @ #v) ∧
+  (Issued( p, x, y, f ) @ #u)
+ ∧
+  (#w < #u) ∧ (#u < #v)"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  by contradiction /* from formulas */
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end

@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_signing/sign_ec_key.py", line 188, in _verify_bundle
+    self._public_key.verify(
+cryptography.exceptions.InvalidSignature
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 224, in api
+    value = fn()
+            ^^^^
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 403, in <lambda>
+    rec = rejected('signature-tamper', lambda: authenticated_manifest('must-not-record-success', tamper_path), '', 'InvalidSignature')
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 312, in authenticated_manifest
+    verifier.verify(signature)  # actual EC signature, payload type, statement and root consistency
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_signing/signing.py", line 365, in verify
+    payload_type, payload = self._verify_signed_content(signature)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_signing/sign_sigstore_pb.py", line 157, in _verify_signed_content
+    return self._verify_bundle(bundle)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_signing/sign_ec_key.py", line 198, in _verify_bundle
+    self._public_key.verify(
+cryptography.exceptions.InvalidSignature

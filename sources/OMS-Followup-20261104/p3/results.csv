@@ -1,0 +1,28 @@
+label,model_sha256,exit_code,timeout,wall_s,lemma,quantifier,raw_verdict,selected,accepted
+01-linked-sources,d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8,-15,True,90.00340236600096,,,,,
+02-source-only,d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8,0,False,0.3671149420006259,signature_origin,all-traces,verified (11 steps),True,True
+02-source-only,d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8,0,False,0.3671149420006259,issued_unique,all-traces,analysis incomplete (1 steps),False,False
+02-source-only,d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8,0,False,0.3671149420006259,authenticated_predecessor,all-traces,analysis incomplete (1 steps),False,False
+02-source-only,d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8,0,False,0.3671149420006259,hwm_origin,all-traces,analysis incomplete (1 steps),False,False
+02-source-only,d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8,0,False,0.3671149420006259,born_unique,all-traces,analysis incomplete (1 steps),False,False
+02-source-only,d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8,0,False,0.3671149420006259,unique_consumption,all-traces,analysis incomplete (1 steps),False,False
+02-source-only,d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8,0,False,0.3671149420006259,no_reinstall,all-traces,analysis incomplete (1 steps),False,False
+02-source-only,d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8,0,False,0.3671149420006259,no_revisit,all-traces,analysis incomplete (1 steps),False,False
+02-source-only,d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8,0,False,0.3671149420006259,honest_three,exists-trace,analysis incomplete (1 steps),False,False
+03-linked-normalized,7cdfbd16e7badd137ee5ae0c2036a3032ab80dfc29fe00a50c2f74f9d210690a,-15,True,90.09699565999836,,,,,
+04-chain-decomposed,9db6e1d13bc4349c0e250f7402573f736b44df9c38fa755c17fde137e9a88c89,-15,True,90.19564290400012,,,,,
+05-linked-auth,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,0,False,0.7733067510016554,key_secret,all-traces,verified (6 steps),True,True
+05-linked-auth,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,0,False,0.7733067510016554,signature_origin,all-traces,verified (11 steps),True,True
+05-linked-auth,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,0,False,0.7733067510016554,issued_unique,all-traces,verified (2 steps),True,True
+05-linked-auth,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,0,False,0.7733067510016554,authenticated_predecessor,all-traces,verified (41 steps),True,True
+05-linked-auth,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,0,False,0.7733067510016554,hwm_origin,all-traces,verified (8 steps),True,True
+05-linked-auth,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,0,False,0.7733067510016554,born_unique,all-traces,analysis incomplete (1 steps),False,False
+05-linked-auth,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,0,False,0.7733067510016554,unique_consumption,all-traces,analysis incomplete (1 steps),False,False
+05-linked-auth,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,0,False,0.7733067510016554,no_reinstall,all-traces,analysis incomplete (1 steps),False,False
+05-linked-auth,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,0,False,0.7733067510016554,no_revisit,all-traces,analysis incomplete (1 steps),False,False
+05-linked-auth,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,0,False,0.7733067510016554,honest_three,exists-trace,analysis incomplete (1 steps),False,False
+06-chain-auth-reach,9db6e1d13bc4349c0e250f7402573f736b44df9c38fa755c17fde137e9a88c89,-15,True,90.02831279399834,,,,,
+07-linked-safety,3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b,-15,True,90.0057877399995,,,,,
+08-policy-disabled,a2546a4555f6e334b4a8ee86c1f7309aedeffed858d02024e99c23439a4ecd93,0,False,1.3217895230009162,honest_two,exists-trace,verified (10 steps),True,True
+08-policy-disabled,a2546a4555f6e334b4a8ee86c1f7309aedeffed858d02024e99c23439a4ecd93,0,False,1.3217895230009162,no_reinstall,all-traces,falsified - found trace (9 steps),True,False
+08-policy-disabled,a2546a4555f6e334b4a8ee86c1f7309aedeffed858d02024e99c23439a4ecd93,0,False,1.3217895230009162,no_revisit,all-traces,falsified - found trace (10 steps),True,False

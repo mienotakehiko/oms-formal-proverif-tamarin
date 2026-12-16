@@ -1,0 +1,10 @@
+{
+  "status": "aborted_fixture_error",
+  "process_exit_code": 1,
+  "failed_stage": "overwrite-from-file",
+  "exception": "expected value at line 1 column 1",
+  "cause": "B vocabulary had an unused id 1; Tokenizers emitted OrderedVocab warning into stdout, which was mistakenly included in fixture JSON",
+  "security_rejection": false,
+  "evidence": ["logs/make-tokenizer-B.stdout.log", "logs/overwrite-from-file.stderr.log"],
+  "correction": "Use dense vocab ids 0,1,2 for both A and B. Retry in fresh run-002; preserve run-001."
+}

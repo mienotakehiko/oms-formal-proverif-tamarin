@@ -1,0 +1,16 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_chain_highwater.spthy
+
+  output:          /home/author/oms-extension-check/batch22/runs/p3-target-state_origin/proof.spthy
+  processing time: 0.16s
+  
+  honest_three (exists-trace): analysis incomplete (1 steps)
+  authenticated_predecessor (all-traces): analysis incomplete (1 steps)
+  state_origin (all-traces): verified (8 steps)
+  no_revisit (all-traces): analysis incomplete (1 steps)
+  no_reinstall (all-traces): analysis incomplete (1 steps)
+
+==============================================================================

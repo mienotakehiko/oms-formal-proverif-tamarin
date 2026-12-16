@@ -1,0 +1,38 @@
+theory P3_Chain_Sources
+begin
+builtins: signing
+functions: succ/1
+/* Original chain_highwater rules plus observation actions only. */
+rule Init:
+ [ Fr(~sk) ] --[ Init(), KeyBorn(~sk), Born(pk(~sk),'zero') ]->
+ [ Pub(~sk,'zero'), Hwm(pk(~sk),'zero'), Out(pk(~sk)) ]
+rule Publish:
+ [ Pub(sk,v), In(c) ]
+ --[ Issued(pk(sk),v,succ(v),c), Signed(sk,<v,succ(v),c>) ]->
+ [ Pub(sk,succ(v)), Out(<v,succ(v),c,sign(<v,succ(v),c>,sk)>) ]
+rule Install:
+ [ Hwm(p,v), In(<v,succ(v),c,s>) ]
+ --[ Eq(verify(s,<v,succ(v),c>,p),true), Installed(p,v,succ(v),c),
+ At(p,succ(v)), Left(p,v), Born(p,succ(v)), Used(p,v) ]-> [ Hwm(p,succ(v)) ]
+restriction Eq: "All x y #i. Eq(x,y)@i ==> x=y"
+restriction Once: "All #i #j. Init()@i & Init()@j ==> #i=#j"
+lemma key_secret [sources]:
+ "All sk #i. KeyBorn(sk)@i ==> not (Ex #j. K(sk)@j)"
+lemma signature_origin [sources]:
+ "All m sk #i. KU(sign(m,sk))@i ==>
+ (Ex #j. Signed(sk,m)@j & #j<#i) | (Ex #j. KU(sk)@j & #j<#i)"
+lemma authenticated_predecessor:
+ "All p v w c #i. Installed(p,v,w,c)@i ==> Ex #j. Issued(p,v,w,c)@j & #j<#i"
+lemma hwm_origin [reuse,use_induction]:
+ "All p a #i. Used(p,a)@i ==> Ex #j. Born(p,a)@j & #j<#i"
+lemma unique_consumption [reuse,use_induction]:
+ "All p a #i #j. Used(p,a)@i & Used(p,a)@j ==> #i=#j"
+lemma no_reinstall [reuse,use_induction]:
+ "All p v w c u d #i #j. Installed(p,v,w,c)@i & Installed(p,u,w,d)@j ==> #i=#j"
+lemma no_revisit [use_induction]:
+ "All p v w c u d #i #j. Installed(p,v,w,c)@i & Installed(p,u,v,d)@j ==> #j<#i"
+lemma honest_three: exists-trace
+ "Ex p #i #j #k. Installed(p,'zero',succ('zero'),'content')@i &
+ Installed(p,succ('zero'),succ(succ('zero')),'content')@j &
+ Installed(p,succ(succ('zero')),succ(succ(succ('zero'))),'content')@k & #i<#j & #j<#k"
+end

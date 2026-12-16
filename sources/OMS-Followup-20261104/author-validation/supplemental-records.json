@@ -1,0 +1,32 @@
+[
+  {
+    "name": "S6-changed-inclusion-proof",
+    "command": [
+      "/home/user/workspace/audit-env/bin/python",
+      "-m",
+      "model_signing",
+      "verify",
+      "sigstore",
+      "/home/user/workspace/OMS-Followup-20261104/author-validation/extracted/author-sigstore-run/model",
+      "--signature",
+      "/home/user/workspace/OMS-Followup-20261104/author-validation/controls/changed-inclusion-proof.sig",
+      "--identity",
+      "[PUBLIC-IDENTITY-REDACTED]",
+      "--identity_provider",
+      "https://github.com/login/oauth"
+    ],
+    "started": {
+      "utc": "2026-11-04T09:41:31.976079+00:00",
+      "jst": "2026-11-04T18:41:31.976079+09:00"
+    },
+    "ended": {
+      "utc": "2026-11-04T09:41:32.862944+00:00",
+      "jst": "2026-11-04T18:41:32.862944+09:00"
+    },
+    "wall_s": 0.887,
+    "rc": 1,
+    "timeout": false,
+    "withheld_streams": [],
+    "category": "cryptographic-merkle-inclusion-rejection"
+  }
+]

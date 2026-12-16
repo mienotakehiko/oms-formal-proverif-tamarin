@@ -1,0 +1,12 @@
+{
+  "source_roots": [
+    "/home/user/workspace/OMS-Reproduction-20261104",
+    "/home/user/workspace/OMS-Completion-20261104",
+    "/home/user/workspace/OMS-Followup-20261104",
+    "/home/user/workspace/OMS-P3-FullPrefix-20261106",
+    "/home/user/workspace/OMS-P3-PrefixClosure-20261106"
+  ],
+  "raw_logs": "all eligible text raw records in selected evidence subtrees; symlinks/private keys/environments/bundles excluded",
+  "proof_rerun": false,
+  "policy": "No PDFs, no venvs, no tool binaries, no private work directories, no OIDC identity material. Formal source/log bytes preserved. Email-redacted derived records disclosed per file."
+}

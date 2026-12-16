@@ -1,0 +1,34 @@
+Usage: python -m model_signing verify sigstore [OPTIONS] MODEL_PATH
+
+  Verify using Sigstore (DEFAULT verification method).
+
+  Verifies the integrity of model at MODEL_PATH, according to signature from
+  SIGNATURE_PATH (given via `--signature` option). Files in IGNORE_PATHS are
+  ignored.
+
+  For Sigstore, we also need to provide an expected identity and identity
+  provider for the signature. If these don't match what is provided in the
+  signature, verification would fail.
+
+Options:
+  --signature SIGNATURE_PATH      Location of the signature file to verify.
+                                  [required]
+  --ignore-paths IGNORE_PATHS     File paths to ignore when signing or
+                                  verifying.
+  --ignore-git-paths / --no-ignore-git-paths
+                                  Ignore git-related files when signing or
+                                  verifying.  [default: ignore-git-paths]
+  --allow_symlinks                Whether to allow following symlinks when
+                                  signing or verifying files.
+  --use_staging                   Use Sigstore's staging instance.
+  --trust_config TRUST_CONFIG_PATH
+                                  The client trust configuration to use
+  --identity IDENTITY             The expected identity of the signer (e.g.,
+                                  [PUBLIC-IDENTITY-REDACTED]).  [required]
+  --identity_provider IDENTITY_PROVIDER
+                                  The expected identity provider (e.g.,
+                                  https://accounts.example.com).  [required]
+  --ignore_unsigned_files / --no-ignore_unsigned_files
+                                  Ignore all files that were not originally
+                                  signed.  [default: no-ignore_unsigned_files]
+  -h, --help                      Show this message and exit.

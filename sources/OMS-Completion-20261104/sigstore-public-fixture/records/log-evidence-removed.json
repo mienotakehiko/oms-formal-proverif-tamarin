@@ -1,0 +1,21 @@
+{
+  "name": "log-evidence-removed",
+  "cmd": [
+    "/home/user/workspace/audit-env/bin/python",
+    "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+    "--verify-child",
+    "log-evidence-removed"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+  "started_at": "2026-11-04T06:02:38.001029+00:00",
+  "timeout_seconds": 30,
+  "exit_code": 1,
+  "timed_out": false,
+  "stdout": "",
+  "stderr": "STAGE=bundle_parser; EXCEPTION=sigstore.models.InvalidBundle\nTraceback (most recent call last):\n  File \"/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py\", line 76, in verify_child\n    Bundle.from_json(Path(info['bundle']).read_bytes())\n  File \"/home/user/workspace/audit-env/lib/python3.12/site-packages/sigstore/models.py\", line 524, in from_json\n    return cls(inner)\n           ^^^^^^^^^^\n  File \"/home/user/workspace/audit-env/lib/python3.12/site-packages/sigstore/models.py\", line 355, in __init__\n    self._verify()\n  File \"/home/user/workspace/audit-env/lib/python3.12/site-packages/sigstore/models.py\", line 426, in _verify\n    raise InvalidBundle(\"expected exactly one log entry in bundle\")\nsigstore.models.InvalidBundle: expected exactly one log entry in bundle\n",
+  "elapsed_seconds": 0.3610579050000524,
+  "finished_at": "2026-11-04T06:02:38.362088+00:00",
+  "classification": "structural_parser_rejection",
+  "parser_accepted": false,
+  "success": false
+}

@@ -1,0 +1,32 @@
+{
+  "label": "07-linked-safety",
+  "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_normalized.spthy",
+  "model_sha256": "3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove=key_secret",
+    "--prove=signature_origin",
+    "--prove=issued_unique",
+    "--prove=authenticated_predecessor",
+    "--prove=hwm_origin",
+    "--prove=born_unique",
+    "--prove=unique_consumption",
+    "--prove=no_reinstall",
+    "--prove=no_revisit",
+    "--prove=honest_three",
+    "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_normalized.spthy",
+    "--output=/home/user/workspace/OMS-Followup-20261104/p3/runs/07-linked-safety/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Followup-20261104/p3/runs/07-linked-safety/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "selectors": "key_secret,signature_origin,issued_unique,authenticated_predecessor,hwm_origin,born_unique,unique_consumption,no_reinstall,no_revisit,honest_three",
+  "exit_code": -15,
+  "timeout": true,
+  "wall_s": 90.0057877399995,
+  "results": [],
+  "proof_present": false,
+  "wellformedness_warning": false
+}

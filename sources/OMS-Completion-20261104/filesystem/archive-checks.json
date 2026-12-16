@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "archive_bytes": 283962,
+  "entries": 482,
+  "private_entries": 0,
+  "case_count": 10,
+  "parser_guard_count": 11,
+  "records": 64,
+  "final_driver_exit": 0,
+  "source_fingerprints_unchanged": true
+}

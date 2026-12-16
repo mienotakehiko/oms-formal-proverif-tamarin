@@ -1,0 +1,14 @@
+[
+  {
+    "path": "__pycache__/research.cpython-312.pyc",
+    "reason": "binary/cache/symlink/non-allowlisted format"
+  },
+  {
+    "path": "binaries/maude",
+    "reason": "binary/cache/symlink/non-allowlisted format"
+  },
+  {
+    "path": "binaries/tamarin-prover",
+    "reason": "binary/cache/symlink/non-allowlisted format"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "test": "S1-valid",
+    "command": [
+      "C:\\springer202611-test\\.venv\\Scripts\\python.exe",
+      "-m",
+      "model_signing",
+      "verify",
+      "sigstore",
+      "C:\\springer202611-test\\OMS-Sigstore\\author-sigstore-run\\model",
+      "--signature",
+      "C:\\springer202611-test\\OMS-Sigstore\\author-sigstore-run\\model.sig",
+      "--identity",
+      "[IDENTITY-WITHHELD]",
+      "--identity_provider",
+      "https://github.com/login/oauth"
+    ],
+    "exit_code": 0,
+    "wall_s": 1.2030000000377186,
+    "category": "accepted"
+  },
+  {
+    "test": "S2-wrong-identity",
+    "command": [
+      "C:\\springer202611-test\\.venv\\Scripts\\python.exe",
+      "-m",
+      "model_signing",
+      "verify",
+      "sigstore",
+      "C:\\springer202611-test\\OMS-Sigstore\\author-sigstore-run\\model",
+      "--signature",
+      "C:\\springer202611-test\\OMS-Sigstore\\author-sigstore-run\\model.sig",
+      "--identity",
+      "oms-unexpected-signer@invalid.example",
+      "--identity_provider",
+      "https://github.com/login/oauth"
+    ],
+    "exit_code": 1,
+    "wall_s": 0.9839999999967404,
+    "category": "verification-rejected-review-reason"
+  },
+  {
+    "test": "S3-wrong-issuer",
+    "command": [
+      "C:\\springer202611-test\\.venv\\Scripts\\python.exe",
+      "-m",
+      "model_signing",
+      "verify",
+      "sigstore",
+      "C:\\springer202611-test\\OMS-Sigstore\\author-sigstore-run\\model",
+      "--signature",
+      "C:\\springer202611-test\\OMS-Sigstore\\author-sigstore-run\\model.sig",
+      "--identity",
+      "[IDENTITY-WITHHELD]",
+      "--identity_provider",
+      "https://invalid.example"
+    ],
+    "exit_code": 1,
+    "wall_s": 1.0469999999622814,
+    "category": "verification-rejected-review-reason"
+  },
+  {
+    "test": "S4-changed-listed-bytes",
+    "command": [
+      "C:\\springer202611-test\\.venv\\Scripts\\python.exe",
+      "-m",
+      "model_signing",
+      "verify",
+      "sigstore",
+      "C:\\springer202611-test\\OMS-Sigstore\\author-sigstore-run\\model",
+      "--signature",
+      "C:\\springer202611-test\\OMS-Sigstore\\author-sigstore-run\\model.sig",
+      "--identity",
+      "[IDENTITY-WITHHELD]",
+      "--identity_provider",
+      "https://github.com/login/oauth"
+    ],
+    "exit_code": 1,
+    "wall_s": 1.0310000000172295,
+    "category": "verification-rejected-review-reason"
+  },
+  {
+    "test": "S5-missing-log-evidence",
+    "command": [
+      "C:\\springer202611-test\\.venv\\Scripts\\python.exe",
+      "-m",
+      "model_signing",
+      "verify",
+      "sigstore",
+      "C:\\springer202611-test\\OMS-Sigstore\\author-sigstore-run\\model",
+      "--signature",
+      "C:\\springer202611-test\\OMS-Sigstore\\author-sigstore-run\\verification\\missing-log-evidence.sig",
+      "--identity",
+      "[IDENTITY-WITHHELD]",
+      "--identity_provider",
+      "https://github.com/login/oauth"
+    ],
+    "exit_code": 1,
+    "wall_s": 1.0,
+    "category": "verification-rejected-review-reason"
+  }
+]

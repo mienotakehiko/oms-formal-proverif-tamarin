@@ -1,0 +1,23 @@
+{
+  "name": "verify-help",
+  "command": [
+    "/home/user/workspace/audit-env/bin/python",
+    "-m",
+    "model_signing",
+    "verify",
+    "sigstore",
+    "--help"
+  ],
+  "started": {
+    "utc": "2026-11-04T09:39:43.574079+00:00",
+    "jst": "2026-11-04T18:39:43.574079+09:00"
+  },
+  "ended": {
+    "utc": "2026-11-04T09:39:44.018934+00:00",
+    "jst": "2026-11-04T18:39:44.018934+09:00"
+  },
+  "wall_s": 0.445,
+  "rc": 0,
+  "timeout": false,
+  "withheld_streams": []
+}

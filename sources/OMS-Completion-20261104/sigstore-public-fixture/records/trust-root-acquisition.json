@@ -1,0 +1,17 @@
+{
+  "name": "trust-root-acquisition",
+  "cmd": [
+    "/home/user/workspace/audit-env/bin/python",
+    "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+    "--trust-child"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+  "started_at": "2026-11-04T06:02:35.327700+00:00",
+  "timeout_seconds": 110,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "TUF-validated production client trust config saved; no offline fallback.\n",
+  "stderr": "",
+  "elapsed_seconds": 0.8062975729990285,
+  "finished_at": "2026-11-04T06:02:36.133996+00:00"
+}

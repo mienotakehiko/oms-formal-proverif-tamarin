@@ -1,0 +1,22 @@
+{
+  "label": "scaling-k12-strict-r2",
+  "started_utc": "2026-11-04T03:28:57.746874+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif",
+    "/home/user/workspace/OMS-Reproduction-20261104/generated/p1_k12_strict.pv"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 90,
+  "wall_s": 27.16973187199983,
+  "results": [
+    {
+      "query": "event(Load(n,x)) ==> event(Signed(n,x))",
+      "verdict": "true"
+    },
+    {
+      "query": "not event(Accept)",
+      "verdict": "false"
+    }
+  ]
+}

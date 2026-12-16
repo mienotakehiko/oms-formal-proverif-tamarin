@@ -1,0 +1,14 @@
+claim_id,claim,evidence_package,evidence_path,proof_level,scope_limit
+P1-LIST,Integrity and same-manifest membership for arbitrary list length,OMS-Reproduction-20261104,baseline/models/tamarin/oms_p1_inductive.spthy,direct machine proof,fresh content and list traversal abstraction
+P1-CONSUME,Consume follows complete validation and uses checked entries,OMS-Reproduction-20261104,extensions/oms_p1_verify_then_load.spthy,direct machine proof,same immutable abstract bytes; no filesystem refinement
+P1-REUSE,Explicit signed release ID permits content reuse in a two-item model,OMS-Completion-20261104,formal/models/p1_manifest_two.pv,direct machine proof,two items; changed signed payload; not arbitrary-length OMS baseline
+P1-BYTES,Snapshot consumption remains bound to authenticated digest,OMS-Completion-20261104,filesystem/run-005/results.json,restricted fixture execution,tokenizer; deterministic schedules; no general loader or crash proof
+P2-PIN,Expected identity policy differs from chain-only trust,OMS-Reproduction-20261104,extensions/oms_p2_certificate_identity.spthy,direct machine proof,abstract CA; PV and TM key lifetimes differ
+P3-FO,Authentication and no repeated installation or revisit of state IDs,OMS-P3-FullPrefix-20261106,proof/success/linked-closed17.spthy,direct machine proof,one key; one nonforking publisher; one linear consumer; no reset
+P3-SUCC,Successor-chain state-ID safety,OMS-P3-FullPrefix-20261106,proof/success/succ-closed17.spthy,direct machine proof,separate model and theorem; no all-term equivalence claimed
+P3-PREFIX,Installed sequence is an exact prefix of issued sequence,OMS-P3-FullPrefix-20261106,proof/数学prefix定理.md,external mathematical theorem using checked invariants,finite wellformed traces; issuance chain; authenticated origin; predecessor; no reinstall
+P3-GO,Direct machine proof of full coverage and strict order,OMS-P3-PrefixClosure-20261106,proof/結果.md,unfinished,no completed counterexample; not a proved machine theorem
+P3-DURABLE,Concrete crash durability and recovery,OMS-P3-FullPrefix-20261106,review/クラッシュ実験設計.md,unexecuted design,no implementation contract fixed
+P4-LOG,Acceptance has preceding log evidence,OMS-Reproduction-20261104,baseline/models/tamarin/oms_p4_tlog.spthy,direct machine proof,honest log abstraction; not monitoring or compromise detection
+S-BUNDLE,Expected identity and issuer acceptance with negative controls,OMS-Followup-20261104,author-validation/summary.json,recorded bundle verification,independent verification not recreation of author authentication interaction
+PERF,New wall-clock prover measurements,OMS-Reproduction-20261104,measurements.csv,new recorded measurements,ten repeats; startup included; not model hashing or inference

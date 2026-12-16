@@ -1,0 +1,15 @@
+id,experiment,expected,observed
+E1a,"baseline: untouched v1 model",accept,accept
+E1b,"injected unlisted file, default verifier",reject,reject
+E1c,"injected unlisted file, --ignore_unsigned_files",accept,accept
+E1d,"modified listed file, --ignore_unsigned_files",reject,reject
+E2a,"file placed under signed ignore_paths, default verifier",accept,accept
+E3a,"current v2 model + v2 signature",accept,accept
+E3b,"rollback: superseded v1 model + v1 signature after v2",accept,accept
+E3c,"mix: v1 files + v2 signature",reject,reject
+E4a,"model re-signed by mallory (same CA), alice expected",accept,accept
+E4b,"wrong key: v1 signature checked with another public key",reject,reject
+E4c,"pinned --san-uri alice: mallory re-signed model",reject,reject
+E4d,"pinned --san-uri alice: genuine alice-signed model",accept,accept
+E5,"tlogEntries in v1.sig",0,0
+E5,"tlogEntries in mal.sig",0,0

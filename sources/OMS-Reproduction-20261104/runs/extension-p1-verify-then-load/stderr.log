@@ -1,0 +1,10 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory OMS_P1_VerifyThenLoad] Theory loaded
+[Theory OMS_P1_VerifyThenLoad] Theory translated
+[Theory OMS_P1_VerifyThenLoad] Derivation checks started
+[Theory OMS_P1_VerifyThenLoad] Derivation checks ended
+[Theory OMS_P1_VerifyThenLoad] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done

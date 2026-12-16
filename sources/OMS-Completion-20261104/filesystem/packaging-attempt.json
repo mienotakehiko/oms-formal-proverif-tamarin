@@ -1,0 +1,7 @@
+{
+  "first_packaging_exit": 1,
+  "exception": "AssertionError: finalize.py",
+  "cause": "Private-key marker substring scanner matched its own source-code string literal; no actual private PEM was found",
+  "correction": "Check complete PEM header lines rather than any string substring; reuse successful run-005 with --package-only",
+  "experiment_final_driver_exit": 0
+}

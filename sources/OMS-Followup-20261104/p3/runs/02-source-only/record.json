@@ -1,0 +1,87 @@
+{
+  "label": "02-source-only",
+  "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_sources.spthy",
+  "model_sha256": "d9b033ef81a3d21662933de215198b70d2f987ce393271ecff1fef9ece9aa8f8",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove=signature_origin",
+    "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_sources.spthy",
+    "--output=/home/user/workspace/OMS-Followup-20261104/p3/runs/02-source-only/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Followup-20261104/p3/runs/02-source-only/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "selectors": "signature_origin",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 0.3671149420006259,
+  "results": [
+    {
+      "lemma": "signature_origin",
+      "quantifier": "all-traces",
+      "raw_verdict": "verified (11 steps)",
+      "selected": true,
+      "accepted": true
+    },
+    {
+      "lemma": "issued_unique",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "authenticated_predecessor",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "hwm_origin",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "born_unique",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "unique_consumption",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "no_reinstall",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "no_revisit",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "honest_three",
+      "quantifier": "exists-trace",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    }
+  ],
+  "proof_present": true,
+  "wellformedness_warning": false
+}

@@ -1,0 +1,23 @@
+	Command being timed: "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover /home/author/oms-cold-check/repo-B/sources/OMS-P3-FullPrefix-20261106/proof/models/linked-full.spthy --prove=key_secret --prove=signature_origin --prove=hwm_key_origin --prove=issued_unique --prove=issued_nonzero --prove=issued_outgoing_unique --prove=issued_edge_order --prove=authenticated_predecessor --prove=installed_nonzero --prove=no_reinstall --prove=installed_predecessor --prove=no_revisit --prove=honest_three --prove=issued_predecessor --prove=prefix_predecessor --prove=one_issued_per_time --prove=one_installed_per_time --with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude --heuristic=s --bound=18 --output=/home/author/oms-extension-check/batch22/runs/05-linked-fo/proof.spthy +RTS -N1 -M650m -RTS"
+	User time (seconds): 2.15
+	System time (seconds): 0.04
+	Percent of CPU this job got: 90%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.42
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 130988
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 28679
+	Voluntary context switches: 401
+	Involuntary context switches: 21
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

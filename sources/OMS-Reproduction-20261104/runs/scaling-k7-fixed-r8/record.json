@@ -1,0 +1,22 @@
+{
+  "label": "scaling-k7-fixed-r8",
+  "started_utc": "2026-11-04T03:27:06.028654+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif",
+    "/home/user/workspace/OMS-Reproduction-20261104/generated/p1_k7_fixed.pv"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 90,
+  "wall_s": 0.019935429001634475,
+  "results": [
+    {
+      "query": "event(Load(n,x)) ==> event(Signed(n,x))",
+      "verdict": "true"
+    },
+    {
+      "query": "not event(Accept)",
+      "verdict": "false"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Key 22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06 failed to verify root
+Key 22f4caec6d8e6f9555af66b3d4c3cb06a3bb23fdc7e39c916c61f462e6f52b06 failed to verify root
+Verification failed with error: Signature mismatch: ["Hash mismatch for 'weights.txt': Expected 'Digest(algorithm='sha256', digest_value=b'h\\xd6\\x99%\\x00\\xe3\\x04\\x87\\\\-MC9\\xc0\\xc3\\xdd\\xd1\\xb3\\n\\x9eqN*_\\xa2\\x15\\xbeK\\xad_\\t\\xf9')', Actual 'Digest(algorithm='sha256', digest_value=b'\\x17m\\xae\\xbce\\xbcumI>\\x98\\xa8\\xbf55\\x999gc$@lG\\x0b\\xbfo\\xa4SUFK\\x18')'"]

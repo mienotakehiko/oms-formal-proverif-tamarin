@@ -1,0 +1,23 @@
+--- /home/user/workspace/OMS-P3-FullPrefix-20261106/proof/success/succ-closed17.spthy
++++ succ-full-last.spthy
+@@ -16,6 +16,10 @@
+  At(p,succ(v)), Left(p,v), Born(p,succ(v)), Used(p,v) ]-> [ Hwm(p,succ(v)) ]
+ restriction Eq: "All x y #i. Eq(x,y)@i ==> x=y"
+ restriction Once: "All #i #j. Init()@i & Init()@j ==> #i=#j"
++lemma issued_immediate_predecessor_last [reuse,use_induction]:
++ "All p a b c x y d #v #u. Issued(p,a,b,c)@v & Issued(p,x,y,d)@u & #u<#v ==> (Ex z e #w. Issued(p,z,a,e)@w & (#u=#w | #u<#w) & #w<#v)"
++lemma adjacent_issue_no_between [reuse,use_induction]:
++ "All p a b c d e x y f #w #v #u. Issued(p,a,b,c)@w & Issued(p,b,d,e)@v & Issued(p,x,y,f)@u ==> not (#w<#u & #u<#v)"
+ lemma key_secret [sources]:
+  "All sk #i. Init()@i & Born(pk(sk),'zero')@i ==> not (Ex #j. KU(sk)@j)"
+ lemma signature_origin [sources]:
+@@ -53,4 +57,9 @@
+ lemma one_installed_per_time:
+  "All p a b c d e f #i. Installed(p,a,b,c)@i & Installed(p,d,e,f)@i ==> a=d & b=e & c=f"
+ 
++lemma prefix_all_earlier [use_induction]:
++ "All p a b c x y d #i #u #v. Installed(p,a,b,c)@i & Issued(p,a,b,c)@u & Issued(p,x,y,d)@v & #v<#u ==> (Ex #k. Installed(p,x,y,d)@k & #k<#i)"
++lemma prefix_order_exact:
++ "All p a b c d e f #i #j #u #v. Installed(p,a,b,c)@i & Installed(p,d,e,f)@j & Issued(p,a,b,c)@u & Issued(p,d,e,f)@v ==> ((#i<#j ==> #u<#v) & (#u<#v ==> #i<#j))"
++
+ end

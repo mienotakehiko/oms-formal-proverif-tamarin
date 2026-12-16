@@ -1,0 +1,55 @@
+{
+  "label": "p1_manifest_two",
+  "started_utc": "2026-11-04T05:53:16.454821+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p1_manifest_two.pv"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/user/workspace/OMS-Completion-20261104/formal/runs/p1_manifest_two/resources.txt",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p1_manifest_two.pv"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/formal",
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 90,
+  "wall_s": 0.017322424999292707,
+  "process_group": 10949,
+  "status": "completed",
+  "results": [
+    {
+      "query": "event(Accepted(r_2,m_2)) ==> event(Authorized(r_2,m_2))",
+      "quantifier": "proverif-query",
+      "verdict": "true"
+    },
+    {
+      "query": "event(Consumed(r_2,n,x_2)) ==> event(Member(r_2,n,x_2))",
+      "quantifier": "proverif-query",
+      "verdict": "true"
+    },
+    {
+      "query": "event(Consumed(r_2,n,x_2)) ==> event(Checked(r_2,n,x_2))",
+      "quantifier": "proverif-query",
+      "verdict": "true"
+    },
+    {
+      "query": "event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2",
+      "quantifier": "proverif-query",
+      "verdict": "false"
+    },
+    {
+      "query": "not event(Accepted(r_2,m_2))",
+      "quantifier": "proverif-query",
+      "verdict": "false"
+    },
+    {
+      "query": "not event(Reused(a_1,b_1,x_2))",
+      "quantifier": "proverif-query",
+      "verdict": "false"
+    }
+  ]
+}

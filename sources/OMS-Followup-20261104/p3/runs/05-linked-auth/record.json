@@ -1,0 +1,98 @@
+{
+  "label": "05-linked-auth",
+  "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_normalized.spthy",
+  "model_sha256": "3e79a6b94f6132a319ccb5a4926ddd7e9b27fba5215ef040ecb8ce6690084d9b",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove=key_secret",
+    "--prove=signature_origin",
+    "--prove=issued_unique",
+    "--prove=authenticated_predecessor",
+    "--prove=hwm_origin",
+    "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_normalized.spthy",
+    "--output=/home/user/workspace/OMS-Followup-20261104/p3/runs/05-linked-auth/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Followup-20261104/p3/runs/05-linked-auth/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "selectors": "key_secret,signature_origin,issued_unique,authenticated_predecessor,hwm_origin",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 0.7733067510016554,
+  "results": [
+    {
+      "lemma": "key_secret",
+      "quantifier": "all-traces",
+      "raw_verdict": "verified (6 steps)",
+      "selected": true,
+      "accepted": true
+    },
+    {
+      "lemma": "signature_origin",
+      "quantifier": "all-traces",
+      "raw_verdict": "verified (11 steps)",
+      "selected": true,
+      "accepted": true
+    },
+    {
+      "lemma": "issued_unique",
+      "quantifier": "all-traces",
+      "raw_verdict": "verified (2 steps)",
+      "selected": true,
+      "accepted": true
+    },
+    {
+      "lemma": "authenticated_predecessor",
+      "quantifier": "all-traces",
+      "raw_verdict": "verified (41 steps)",
+      "selected": true,
+      "accepted": true
+    },
+    {
+      "lemma": "hwm_origin",
+      "quantifier": "all-traces",
+      "raw_verdict": "verified (8 steps)",
+      "selected": true,
+      "accepted": true
+    },
+    {
+      "lemma": "born_unique",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "unique_consumption",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "no_reinstall",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "no_revisit",
+      "quantifier": "all-traces",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    },
+    {
+      "lemma": "honest_three",
+      "quantifier": "exists-trace",
+      "raw_verdict": "analysis incomplete (1 steps)",
+      "selected": false,
+      "accepted": false
+    }
+  ],
+  "proof_present": true,
+  "wellformedness_warning": false
+}

@@ -1,0 +1,2 @@
+BUNDLE_PARSER_ACCEPTED
+Verification succeeded

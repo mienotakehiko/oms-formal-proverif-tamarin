@@ -1,0 +1,11 @@
+{
+  "decision_date": "2026-11-04",
+  "author_decision": "Original historical raw measurement logs do not remain; use the new measurements as the authoritative source.",
+  "authoritative_measurements": "../OMS-Reproduction-20261104/measurements.csv",
+  "authoritative_raw_records": "../OMS-Reproduction-20261104/runs/",
+  "historical_status": "Unrecoverable historical summaries, not evidence for the new measurements.",
+  "timing_definition": "Per-invocation wall-clock time includes launch and prover startup; median of ten runs for the reported repeated sweep.",
+  "memory_definition": "GNU /usr/bin/time -v maximum resident set size for each invocation, KiB on Linux. Not cumulative RUSAGE_CHILDREN.",
+  "old_values_disposition": "Remove old unbacked performance numbers from empirical result claims and replace chart/table/caption consistently. Retain historical provenance separately.",
+  "baseline_immutability": "Do not overwrite rev005 manuscript or previous evidence. Additional completion experiments are separate from the earlier 487 invocations."
+}

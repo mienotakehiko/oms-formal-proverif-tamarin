@@ -1,0 +1,38 @@
+[
+  {
+    "model": "linked-issuer.spthy",
+    "original": "/home/user/workspace/OMS-P3-EqAuth-20261106/proof/models/06-linked-full13.spthy",
+    "rules_restrictions_byte_equal": true,
+    "sha256": "350078fbf453e48663e8a947639b72e951a7b13ba5ffd71ae5adda1a14048d50"
+  },
+  {
+    "model": "linked-full.spthy",
+    "original": "/home/user/workspace/OMS-P3-EqAuth-20261106/proof/models/06-linked-full13.spthy",
+    "rules_restrictions_byte_equal": true,
+    "sha256": "f2da7d9689171908bf98e2eb84e8ea206cd952dee028b62b2ce4983a1da8f25f"
+  },
+  {
+    "model": "linked-closed17.spthy",
+    "original": "/home/user/workspace/OMS-P3-EqAuth-20261106/proof/models/06-linked-full13.spthy",
+    "rules_restrictions_byte_equal": true,
+    "sha256": "67dd25a674b55727a77802442e50fce8b87513e3a79b4437d905b843df525953"
+  },
+  {
+    "model": "succ-issuer.spthy",
+    "original": "/home/user/workspace/OMS-P3-EqAuth-20261106/proof/models/10-succ-induct13.spthy",
+    "rules_restrictions_byte_equal": true,
+    "sha256": "af9483917b1dd554c52e6b8ef58f45ff818f1bab4569b1631b9e84bcd72b8beb"
+  },
+  {
+    "model": "succ-closed17.spthy",
+    "original": "/home/user/workspace/OMS-P3-EqAuth-20261106/proof/models/10-succ-induct13.spthy",
+    "rules_restrictions_byte_equal": true,
+    "sha256": "29699b9c2239a0d729b66694d488b0095adc50ce45ab981e1c90e8c2fd3adf37"
+  },
+  {
+    "model": "succ-full.spthy",
+    "original": "/home/user/workspace/OMS-P3-EqAuth-20261106/proof/models/10-succ-induct13.spthy",
+    "rules_restrictions_byte_equal": true,
+    "sha256": "e5fa3d2a2a2ce9dc673376a2e722abdead2d307c847044105f038abf6624fa54"
+  }
+]

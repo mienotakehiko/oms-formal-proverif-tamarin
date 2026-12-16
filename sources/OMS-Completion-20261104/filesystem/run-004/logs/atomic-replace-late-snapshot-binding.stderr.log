@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 224, in api
+    value = fn()
+            ^^^^
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 373, in <lambda>
+    late_reject = rejected(mutation + '-late-snapshot-binding', lambda: bind_snapshot(target.read_bytes(), manifest), 'snapshot digest mismatch')
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 128, in bind_snapshot
+    raise GuardRejected('snapshot digest mismatch against authenticated tokenizer.json')
+GuardRejected: snapshot digest mismatch against authenticated tokenizer.json

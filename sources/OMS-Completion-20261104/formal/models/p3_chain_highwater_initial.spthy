@@ -1,0 +1,36 @@
+theory P3_Chain_Highwater
+begin
+builtins: signing
+functions: succ/1
+/* Single publisher, single verifier. succ is a free constructor, not naturals.
+   Hwm is LINEAR and never reset; durability is an assumption, not a theorem. */
+rule Init:
+ [ Fr(~sk) ] --[ Init() ]->
+ [ Pub(~sk,'zero'), Hwm(pk(~sk),'zero'), Out(pk(~sk)) ]
+rule Publish:
+ [ Pub(sk,v), In(c) ]
+ --[ Issued(pk(sk),v,succ(v),c) ]->
+ [ Pub(sk,succ(v)), Out(<v,succ(v),c,sign(<v,succ(v),c>,sk)>) ]
+rule Install:
+ [ Hwm(p,v), In(<v,succ(v),c,s>) ]
+ --[ Eq(verify(s,<v,succ(v),c>,p),true), Installed(p,v,succ(v),c),
+     At(p,succ(v)), Left(p,v) ]->
+ [ Hwm(p,succ(v)) ]
+restriction Eq: "All x y #i. Eq(x,y)@i ==> x=y"
+restriction Once: "All #i #j. Init()@i & Init()@j ==> #i=#j"
+lemma honest_three: exists-trace
+ "Ex p a b c x y z #i #j #k.
+ Installed(p,'zero',a,x)@i & Installed(p,a,b,y)@j & Installed(p,b,c,z)@k & #i<#j & #j<#k"
+lemma authenticated_predecessor:
+ "All p v w c #i. Installed(p,v,w,c)@i ==>
+ Ex #j. Issued(p,v,w,c)@j & #j<#i"
+lemma state_origin [reuse,use_induction]:
+ "All p v w c #i. Installed(p,v,w,c)@i ==>
+ v='zero' | (Ex u d #j. Installed(p,u,v,d)@j & #j<#i)"
+lemma no_revisit [use_induction]:
+ "All p v w c u d #i #j.
+ Installed(p,v,w,c)@i & Installed(p,u,v,d)@j ==> #j<#i"
+lemma no_reinstall [use_induction]:
+ "All p v w c u d #i #j.
+ Installed(p,v,w,c)@i & Installed(p,u,w,d)@j ==> #i=#j"
+end

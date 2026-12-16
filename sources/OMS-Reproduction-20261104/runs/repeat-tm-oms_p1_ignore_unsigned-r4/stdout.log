@@ -1,0 +1,247 @@
+theory OMS_P1_IgnoreUnsigned
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, pair/2, pk/1, sign/2, snd/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+rule (modulo E) Publisher_Setup:
+   [ Fr( ~sk ) ]
+  --[ OnlyOnce( 'pub' ) ]->
+   [ !Ltk( $P, ~sk ), !Pk( $P, pk(~sk) ), Out( pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Release:
+   [ !Ltk( P, sk ), Fr( ~w1 ), Fr( ~w2 ) ]
+  --[ Signed( P, 'n1', ~w1 ), Signed( P, 'n2', ~w2 ) ]->
+   [ Out( <~w1, ~w2, sign(<<'n1', h(~w1)>, 'n2', h(~w2)>, sk)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Verify_Strict:
+   [ !Pk( P, pkP ), In( <c1, c2, s> ) ]
+  --[
+  Eq( verify(s, <<'n1', h(c1)>, 'n2', h(c2)>, pkP), true ),
+  LoadS( P, 'n1', c1 ), LoadS( P, 'n2', c2 )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Verify_Strict:
+     [ !Pk( P, pkP ), In( <c1, c2, s> ) ]
+    --[ Eq( z, true ), LoadS( P, 'n1', c1 ), LoadS( P, 'n2', c2 ) ]->
+     [ ]
+    variants (modulo AC)
+    1. c1    = c1.11
+       c2    = c2.12
+       pkP   = pkP.13
+       s     = s.14
+       z     = verify(s.14, <<'n1', h(c1.11)>, 'n2', h(c2.12)>, pkP.13)
+    
+    2. c1    = c1.17
+       c2    = c2.18
+       pkP   = pk(x.31)
+       s     = sign(<<'n1', h(c1.17)>, 'n2', h(c2.18)>, x.31)
+       z     = true
+  */
+
+rule (modulo E) Verify_IgnoreUnsigned:
+   [ !Pk( P, pkP ), In( <c1, c2, s, fx, cx> ) ]
+  --[
+  Eq( verify(s, <<'n1', h(c1)>, 'n2', h(c2)>, pkP), true ),
+  Neq( fx, 'n1' ), Neq( fx, 'n2' ), LoadI( P, 'n1', c1 ),
+  LoadI( P, 'n2', c2 ), LoadI( P, fx, cx )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Verify_IgnoreUnsigned:
+     [ !Pk( P, pkP ), In( <c1, c2, s, fx, cx> ) ]
+    --[
+    Eq( z, true ), Neq( fx, 'n1' ), Neq( fx, 'n2' ), LoadI( P, 'n1', c1 ),
+    LoadI( P, 'n2', c2 ), LoadI( P, fx, cx )
+    ]->
+     [ ]
+    variants (modulo AC)
+    1. c1    = c1.15
+       c2    = c2.16
+       pkP   = pkP.19
+       s     = s.20
+       z     = verify(s.20, <<'n1', h(c1.15)>, 'n2', h(c2.16)>, pkP.19)
+    
+    2. c1    = c1.23
+       c2    = c2.24
+       pkP   = pk(x.43)
+       s     = sign(<<'n1', h(c1.23)>, 'n2', h(c2.24)>, x.43)
+       z     = true
+  */
+
+restriction Eq:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Neq:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  */
+
+restriction OnlyOnce:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma exec_strict:
+  exists-trace "∃ P c #i. LoadS( P, 'n1', c ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ P c #i. (LoadS( P, 'n1', c ) @ #i)"
+*/
+simplify
+solve( LoadS( P, 'n1', c ) @ #i )
+  case Verify_Strict
+  solve( !Pk( P, pk(x) ) ▶₀ #i )
+    case Publisher_Setup
+    solve( !KU( sign(<<'n1', h(c)>, 'n2', h(c2)>, ~sk) ) @ #vk.4 )
+      case Release
+      solve( !KU( ~w1 ) @ #vk.2 )
+        case Release
+        solve( !KU( ~w2 ) @ #vk.4 )
+          case Release
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma exec_ignore:
+  exists-trace "∃ P c #i. LoadI( P, 'n1', c ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ P c #i. (LoadI( P, 'n1', c ) @ #i)"
+*/
+simplify
+solve( LoadI( P, 'n1', c ) @ #i )
+  case Verify_IgnoreUnsigned_case_1
+  solve( !Pk( P, pk(x) ) ▶₀ #i )
+    case Publisher_Setup
+    solve( !KU( sign(<<'n1', h(c)>, 'n2', h(c2)>, ~sk) ) @ #vk.5 )
+      case Release
+      solve( !KU( ~w1 ) @ #vk.2 )
+        case Release
+        solve( !KU( ~w2 ) @ #vk.5 )
+          case Release
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma p1_coverage_strict:
+  all-traces
+  "∀ P n x #i.
+    (LoadS( P, n, x ) @ #i) ⇒ (∃ #j. (Signed( P, n, x ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P n x #i.
+  (LoadS( P, n, x ) @ #i) ∧ ∀ #j. (Signed( P, n, x ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( LoadS( P, n, x ) @ #i )
+  case Verify_Strict_case_1
+  solve( !Pk( P, pk(x) ) ▶₀ #i )
+    case Publisher_Setup
+    solve( !KU( sign(<<'n1', h(x)>, 'n2', h(c2)>, ~sk) ) @ #vk.4 )
+      case Release
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      by solve( !KU( ~sk ) @ #vk.6 )
+    qed
+  qed
+next
+  case Verify_Strict_case_2
+  solve( !Pk( P, pk(x) ) ▶₀ #i )
+    case Publisher_Setup
+    solve( !KU( sign(<<'n1', h(c1)>, 'n2', h(x)>, ~sk) ) @ #vk.4 )
+      case Release
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      by solve( !KU( ~sk ) @ #vk.6 )
+    qed
+  qed
+qed
+
+lemma p1_coverage_ignore_unsigned:
+  all-traces
+  "∀ P n x #i.
+    (LoadI( P, n, x ) @ #i) ⇒ (∃ #j. (Signed( P, n, x ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ P n x #i.
+  (LoadI( P, n, x ) @ #i) ∧ ∀ #j. (Signed( P, n, x ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( LoadI( P, n, x ) @ #i )
+  case Verify_IgnoreUnsigned_case_3
+  solve( !Pk( P, pk(x) ) ▶₀ #i )
+    case Publisher_Setup
+    solve( !KU( sign(<<'n1', h(c1)>, 'n2', h(c2)>, ~sk) ) @ #vk.5 )
+      case Release
+      solve( !KU( ~w1 ) @ #vk.2 )
+        case Release
+        solve( !KU( ~w2 ) @ #vk.5 )
+          case Release
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/user/workspace/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p1_ignore_unsigned.spthy
+
+  processing time: 0.64s
+  
+  exec_strict (exists-trace): verified (7 steps)
+  exec_ignore (exists-trace): verified (7 steps)
+  p1_coverage_strict (all-traces): verified (10 steps)
+  p1_coverage_ignore_unsigned (all-traces): falsified - found trace (7 steps)
+
+==============================================================================

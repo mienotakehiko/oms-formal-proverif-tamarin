@@ -1,0 +1,54 @@
+{
+  "label": "toctou_snapshot",
+  "started_utc": "2026-11-04T05:54:48.451975+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/toctou_snapshot.spthy",
+    "--output=/home/user/workspace/OMS-Completion-20261104/formal/runs/toctou_snapshot/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Completion-20261104/formal/runs/toctou_snapshot/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/user/workspace/OMS-Completion-20261104/formal/runs/toctou_snapshot/resources.txt",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/toctou_snapshot.spthy",
+    "--output=/home/user/workspace/OMS-Completion-20261104/formal/runs/toctou_snapshot/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Completion-20261104/formal/runs/toctou_snapshot/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/formal",
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 90,
+  "wall_s": 0.2163940129976254,
+  "process_group": 11167,
+  "status": "completed",
+  "results": [
+    {
+      "query": "honest_reachable",
+      "quantifier": "exists-trace",
+      "verdict": "verified (3 steps)"
+    },
+    {
+      "query": "checked_equals_consumed",
+      "quantifier": "all-traces",
+      "verdict": "verified (3 steps)"
+    },
+    {
+      "query": "replacement_then_safe_consume",
+      "quantifier": "exists-trace",
+      "verdict": "verified (4 steps)"
+    }
+  ]
+}

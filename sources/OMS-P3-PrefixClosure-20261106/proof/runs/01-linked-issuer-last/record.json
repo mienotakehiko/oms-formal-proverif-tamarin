@@ -1,0 +1,72 @@
+{
+  "label": "01-linked-issuer-last",
+  "start": {
+    "UTC": "2026-11-06T04:20:27.744598+00:00",
+    "JST": "2026-11-06T13:20:27.744598+09:00"
+  },
+  "end": {
+    "UTC": "2026-11-06T04:20:28.313818+00:00",
+    "JST": "2026-11-06T13:20:28.313818+09:00"
+  },
+  "elapsed_seconds": 0.5656732170027681,
+  "returncode": 0,
+  "timeout": false,
+  "model": "linked-issuer-last.spthy",
+  "before_hashes": {
+    "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-issuer-last.spthy": "d9f4618a9407fa5cc15c6a3bf464a88b63781ce1cf748b8b0e81a35ab8ade66e",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+  },
+  "after_hashes": {
+    "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-issuer-last.spthy": "d9f4618a9407fa5cc15c6a3bf464a88b63781ce1cf748b8b0e81a35ab8ade66e",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+  },
+  "queries": "ALL",
+  "expected": [
+    "issued_unique",
+    "issued_nonzero",
+    "issued_outgoing_unique",
+    "issued_edge_order",
+    "issued_immediate_predecessor_last",
+    "adjacent_issue_no_between"
+  ],
+  "heuristic": "s",
+  "bound": 18,
+  "statuses": [
+    [
+      "issued_unique",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "issued_outgoing_unique",
+      "all-traces",
+      "verified (11 steps)"
+    ],
+    [
+      "issued_edge_order",
+      "all-traces",
+      "verified (8 steps)"
+    ],
+    [
+      "issued_immediate_predecessor_last",
+      "all-traces",
+      "verified (17 steps)"
+    ],
+    [
+      "adjacent_issue_no_between",
+      "all-traces",
+      "verified (3 steps)"
+    ]
+  ],
+  "proof_exists": true,
+  "proof_sha256": "a24a4ef02befef5e3d951d5b1dd14b22bb45fb384cd807eb18ffeec3e05bbcd7",
+  "sorry": false,
+  "all_closed": true
+}

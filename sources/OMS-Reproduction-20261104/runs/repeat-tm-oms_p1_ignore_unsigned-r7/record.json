@@ -1,0 +1,39 @@
+{
+  "label": "repeat-tm-oms_p1_ignore_unsigned-r7",
+  "started_utc": "2026-11-04T03:43:02.846581+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove",
+    "/home/user/workspace/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p1_ignore_unsigned.spthy",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 0.719712073001574,
+  "results": [
+    {
+      "query": "exec_strict",
+      "quantifier": "exists-trace",
+      "verdict": "verified (7 steps)"
+    },
+    {
+      "query": "exec_ignore",
+      "quantifier": "exists-trace",
+      "verdict": "verified (7 steps)"
+    },
+    {
+      "query": "p1_coverage_strict",
+      "quantifier": "all-traces",
+      "verdict": "verified (10 steps)"
+    },
+    {
+      "query": "p1_coverage_ignore_unsigned",
+      "quantifier": "all-traces",
+      "verdict": "falsified - found trace (7 steps)"
+    }
+  ]
+}

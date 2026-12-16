@@ -1,0 +1,39 @@
+{
+  "label": "repeat-tm-oms_p4_tlog-r8",
+  "started_utc": "2026-11-04T03:44:17.315223+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove",
+    "/home/user/workspace/OMS-Reproduction-20261104/baseline/models/tamarin/oms_p4_tlog.spthy",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 0.517955029001314,
+  "results": [
+    {
+      "query": "exec_sigstore",
+      "quantifier": "exists-trace",
+      "verdict": "verified (7 steps)"
+    },
+    {
+      "query": "p4_detectable_sigstore",
+      "quantifier": "all-traces",
+      "verdict": "verified (4 steps)"
+    },
+    {
+      "query": "p4_detectable_key",
+      "quantifier": "all-traces",
+      "verdict": "falsified - found trace (5 steps)"
+    },
+    {
+      "query": "p2_auth_unless_compromised",
+      "quantifier": "all-traces",
+      "verdict": "verified (6 steps)"
+    }
+  ]
+}

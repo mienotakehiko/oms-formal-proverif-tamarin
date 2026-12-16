@@ -1,0 +1,10 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory P3_Policy_Disabled] Theory loaded
+[Theory P3_Policy_Disabled] Theory translated
+[Theory P3_Policy_Disabled] Derivation checks started
+[Theory P3_Policy_Disabled] Derivation checks ended
+[Theory P3_Policy_Disabled] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done

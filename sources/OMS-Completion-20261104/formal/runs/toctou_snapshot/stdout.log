@@ -1,0 +1,14 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/user/workspace/OMS-Completion-20261104/formal/models/toctou_snapshot.spthy
+
+  output:          /home/user/workspace/OMS-Completion-20261104/formal/runs/toctou_snapshot/proof.spthy
+  processing time: 0.14s
+  
+  honest_reachable (exists-trace): verified (3 steps)
+  checked_equals_consumed (all-traces): verified (3 steps)
+  replacement_then_safe_consume (exists-trace): verified (4 steps)
+
+==============================================================================

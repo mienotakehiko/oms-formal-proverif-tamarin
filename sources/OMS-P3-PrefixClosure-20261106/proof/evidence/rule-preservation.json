@@ -1,0 +1,93 @@
+[
+  {
+    "model": "models/linked-final-cut.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": false
+  },
+  {
+    "model": "models/linked-full-adj.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": true
+  },
+  {
+    "model": "models/linked-full-last.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": true
+  },
+  {
+    "model": "models/linked-full-ordered.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": true
+  },
+  {
+    "model": "models/linked-issuer-last.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": false,
+    "old17_order_preserved": false,
+    "old17_text_equal": false
+  },
+  {
+    "model": "models/linked-replay-hidden.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": false
+  },
+  {
+    "model": "models/linked-scoped.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": true
+  },
+  {
+    "model": "models/succ-final-cut.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": false
+  },
+  {
+    "model": "models/succ-full-adj.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": true
+  },
+  {
+    "model": "models/succ-full-last.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": true
+  },
+  {
+    "model": "models/succ-full-ordered.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": true
+  },
+  {
+    "model": "models/succ-issuer-last.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": false,
+    "old17_order_preserved": false,
+    "old17_text_equal": false
+  },
+  {
+    "model": "models/succ-replay-hidden.spthy",
+    "rules_restrictions_actions_byte_equal": true,
+    "all_old17_present": true,
+    "old17_order_preserved": true,
+    "old17_text_equal": false
+  }
+]

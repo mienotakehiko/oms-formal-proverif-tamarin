@@ -1,0 +1,9 @@
+maude tool: '/home/author/oms-cold-check/tools-B-full/maude/maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory TOCTOU_Snapshot] Theory loaded
+[Theory TOCTOU_Snapshot] Theory translated
+[Theory TOCTOU_Snapshot] Derivation checks started
+[Theory TOCTOU_Snapshot] Derivation checks ended
+[Theory TOCTOU_Snapshot] Theory closed
+[Saturating Sources] Done

@@ -10,9 +10,19 @@
     "bytes": 541
   },
   {
+    "path": "CITATION.cff",
+    "sha256": "738e7eed52aac5677059a4a5ffe3aa3f0a2a9b38078b48614c1e740abb17dd14",
+    "bytes": 794
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "cc72d0595f6fc5ca73b8f567f9e37c61114b26fcd3db4bdefc1aeb8f44828b6c",
+    "bytes": 1071
+  },
+  {
     "path": "README.md",
-    "sha256": "24d32e799a01868f14fdb5510aed59c08d670dfbe7068a43f26977cab1afeee6",
-    "bytes": 10221
+    "sha256": "6f1de84358350230c8116555e5b376b82b16d1b2a5f75a74e87d037eed6bb8de",
+    "bytes": 11032
   },
   {
     "path": "adapters/filesystem_runner.py",
@@ -231,8 +241,8 @@
   },
   {
     "path": "chapter-supplement/README.md",
-    "sha256": "7d9637ab462e0299eefc86ea7b97d661ccaba972e0239c0fbf921bfc62b5facf",
-    "bytes": 46972
+    "sha256": "73f2f632f80821d91f2d93ca8c904f969fbcb75830f167da4ba731e527f58b98",
+    "bytes": 44887
   },
   {
     "path": "chapter-supplement/build_verdict_table.py",
@@ -241,8 +251,8 @@
   },
   {
     "path": "chapter-supplement/claim-evidence.csv",
-    "sha256": "daab9b264a4e7d4ed28c32d77bc0ffbd6d374168fdb65b7c34b1a42010844ed3",
-    "bytes": 16765
+    "sha256": "2a38de5eb610296a185553a95a14080f4036584dca871cf0a3f609c3a721b06e",
+    "bytes": 16823
   },
   {
     "path": "chapter-supplement/figures/fig-s1-generated-instance-cost.png",
@@ -12251,8 +12261,8 @@
   },
   {
     "path": "provenance/PUBLICATION-NOTES.md",
-    "sha256": "f9c8ba2ce6a87b775c2cbb6c8eb86a88759d0708817948308eb8ea380c9004f1",
-    "bytes": 8694
+    "sha256": "22309d310165e92cb4920736aac0af41ff7bf130b60fd311bbf71835364fa69d",
+    "bytes": 8834
   },
   {
     "path": "provenance/adapter-transformations.json",

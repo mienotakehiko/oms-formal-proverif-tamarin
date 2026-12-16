@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/user/workspace/audit-env/bin/python",
+    "-B",
+    "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py",
+    "--run-id",
+    "run-005"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/filesystem",
+  "exit_code": 0,
+  "stdout": "{\"status\": \"completed\", \"results\": \"/home/user/workspace/OMS-Completion-20261104/filesystem/run-005/results.json\", \"cases\": 10, \"parser_guards\": 11, \"source_unchanged\": true}\n",
+  "stderr": ""
+}

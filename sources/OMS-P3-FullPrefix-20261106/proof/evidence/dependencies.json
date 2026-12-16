@@ -1,0 +1,534 @@
+{
+  "kind": "conservative availability, not dynamic proof-use graph",
+  "sources_note": "Both sources are selected and closed in each clean invocation. A source-only selected run would not establish independence because all declared sources participate in precomputation. No standalone source-independence claim is made. Issuer-only theories contain NO sources and NO Installed lemmas.",
+  "models": {
+    "linked": [
+      {
+        "lemma": "key_secret",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "signature_origin",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "hwm_key_origin",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "issued_unique",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "issued_nonzero",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "issued_outgoing_unique",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "issued_edge_order",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "authenticated_predecessor",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "installed_nonzero",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "no_reinstall",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "installed_predecessor",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "no_revisit",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "honest_three",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "issued_predecessor",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "prefix_predecessor",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "one_issued_per_time",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "one_installed_per_time",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "source_independence_claimed": false
+      }
+    ],
+    "succ": [
+      {
+        "lemma": "key_secret",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "signature_origin",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "hwm_key_origin",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "issued_unique",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "issued_nonzero",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "issued_outgoing_unique",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "issued_edge_order",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "authenticated_predecessor",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "installed_nonzero",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "no_reinstall",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "installed_predecessor",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "no_revisit",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "honest_three",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "issued_predecessor",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "prefix_predecessor",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "one_issued_per_time",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "source_independence_claimed": false
+      },
+      {
+        "lemma": "one_installed_per_time",
+        "sources_precomputation_group": [
+          "key_secret",
+          "signature_origin"
+        ],
+        "prior_reuse_available": [
+          "hwm_key_origin",
+          "issued_unique",
+          "issued_nonzero",
+          "issued_outgoing_unique",
+          "issued_edge_order",
+          "authenticated_predecessor",
+          "installed_nonzero",
+          "no_reinstall",
+          "installed_predecessor",
+          "issued_predecessor",
+          "prefix_predecessor"
+        ],
+        "source_independence_claimed": false
+      }
+    ]
+  }
+}

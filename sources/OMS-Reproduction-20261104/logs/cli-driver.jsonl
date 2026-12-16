@@ -1,0 +1,1 @@
+{"label": "cli-baseline", "started_utc": "2026-11-04T03:26:46.051805+00:00", "command": ["bash", "/home/user/workspace/OMS-Reproduction-20261104/baseline/m6/run_m6.sh", "/home/user/workspace/OMS-Reproduction-20261104/private-cli-work"], "exit_code": 0, "timeout": false, "limit_s": 120, "wall_s": 7.907669819000148, "results": []}

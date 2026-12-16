@@ -1,0 +1,46 @@
+{
+  "linked-closed17.spthy": {
+    "sha256": "67dd25a674b55727a77802442e50fce8b87513e3a79b4437d905b843df525953",
+    "queries": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time"
+    ]
+  },
+  "succ-closed17.spthy": {
+    "sha256": "29699b9c2239a0d729b66694d488b0095adc50ce45ab981e1c90e8c2fd3adf37",
+    "queries": [
+      "key_secret",
+      "signature_origin",
+      "hwm_key_origin",
+      "issued_unique",
+      "issued_nonzero",
+      "issued_outgoing_unique",
+      "issued_edge_order",
+      "authenticated_predecessor",
+      "installed_nonzero",
+      "no_reinstall",
+      "installed_predecessor",
+      "no_revisit",
+      "honest_three",
+      "issued_predecessor",
+      "prefix_predecessor",
+      "one_issued_per_time",
+      "one_installed_per_time"
+    ]
+  }
+}

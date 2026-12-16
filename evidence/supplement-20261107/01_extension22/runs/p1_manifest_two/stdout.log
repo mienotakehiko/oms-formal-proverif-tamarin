@@ -1,0 +1,381 @@
+Process 0 (that is, the initial process):
+{1}new k: skey;
+{2}out(net, pk(k));
+(
+    {3}!
+    {4}let k_1: skey = k in
+    {5}in(net, (n1: bitstring,x: bitstring,n2: bitstring,y: bitstring));
+    {6}new r: bitstring;
+    {7}let m: bitstring = ((n1,h(x)),(n2,h(y))) in
+    {8}event Authorized(r,m);
+    {9}event Member(r,n1,x);
+    {10}event Member(r,n2,y);
+    {11}out(net, (r,m,sign((r,m),k_1),x,y))
+) | (
+    {12}!
+    {13}let p: pkey = pk(k) in
+    {14}in(net, (s: bitstring,x_1: bitstring,y_1: bitstring));
+    {15}let (r_1: bitstring,((n1_1: bitstring,d1: bitstring),(n2_1: bitstring,d2: bitstring))) = checksign(s,p) in
+    {16}if ((h(x_1) = d1) && (h(y_1) = d2)) then
+    {17}event Checked(r_1,n1_1,x_1);
+    {18}event Checked(r_1,n2_1,y_1);
+    {19}event Accepted(r_1,((n1_1,d1),(n2_1,d2)));
+    {20}event Consumed(r_1,n1_1,x_1);
+    {21}event Consumed(r_1,n2_1,y_1);
+    {22}event LoadedPair(r_1,n1_1,x_1,n2_1,y_1)
+) | (
+    {23}let k_2: skey = k in
+    {24}new a: bitstring;
+    {25}new b: bitstring;
+    {26}let m_1: bitstring = ((nameA,h(shared)),(nameB,h(shared))) in
+    {27}event Authorized(a,m_1);
+    {28}event Member(a,nameA,shared);
+    {29}event Member(a,nameB,shared);
+    {30}event Authorized(b,m_1);
+    {31}event Member(b,nameA,shared);
+    {32}event Member(b,nameB,shared);
+    {33}out(net, (a,m_1,sign((a,m_1),k_2),b,sign((b,m_1),k_2)));
+    {34}in(net, (sa: bitstring,sb: bitstring));
+    {35}if ((checksign(sa,pk(k_2)) = (a,m_1)) && (checksign(sb,pk(k_2)) = (b,m_1))) then
+    {36}event Reused(a,b,shared)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new k: skey;
+{2}out(net, pk(k));
+(
+    {3}!
+    {5}in(net, (n1: bitstring,x: bitstring,n2: bitstring,y: bitstring));
+    {6}new r: bitstring;
+    {7}let m: bitstring = ((n1,h(x)),(n2,h(y))) in
+    {8}event Authorized(r,m);
+    {9}event Member(r,n1,x);
+    {10}event Member(r,n2,y);
+    {4}let k_1: skey = k in
+    {11}out(net, (r,m,sign((r,m),k_1),x,y))
+) | (
+    {12}!
+    {14}in(net, (s: bitstring,x_1: bitstring,y_1: bitstring));
+    {13}let p: pkey = pk(k) in
+    {15}let (r_1: bitstring,((n1_1: bitstring,d1: bitstring),(n2_1: bitstring,d2: bitstring))) = checksign(s,p) in
+    {16}if ((h(x_1) = d1) && (h(y_1) = d2)) then
+    {17}event Checked(r_1,n1_1,x_1);
+    {18}event Checked(r_1,n2_1,y_1);
+    {19}event Accepted(r_1,((n1_1,d1),(n2_1,d2)));
+    {20}event Consumed(r_1,n1_1,x_1);
+    {21}event Consumed(r_1,n2_1,y_1);
+    {22}event LoadedPair(r_1,n1_1,x_1,n2_1,y_1)
+) | (
+    {24}new a: bitstring;
+    {25}new b: bitstring;
+    {26}let m_1: bitstring = ((nameA,h(shared)),(nameB,h(shared))) in
+    {27}event Authorized(a,m_1);
+    {28}event Member(a,nameA,shared);
+    {29}event Member(a,nameB,shared);
+    {30}event Authorized(b,m_1);
+    {31}event Member(b,nameA,shared);
+    {32}event Member(b,nameB,shared);
+    {23}let k_2: skey = k in
+    {33}out(net, (a,m_1,sign((a,m_1),k_2),b,sign((b,m_1),k_2)));
+    {34}in(net, (sa: bitstring,sb: bitstring));
+    {35}if ((checksign(sa,pk(k_2)) = (a,m_1)) && (checksign(sb,pk(k_2)) = (b,m_1))) then
+    {36}event Reused(a,b,shared)
+)
+
+-- Query event(Accepted(r_2,m_2)) ==> event(Authorized(r_2,m_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Accepted(r_2,m_2)) ==> event(Authorized(r_2,m_2))
+goal reachable: b-event(Authorized(b[],((nameA[],h(shared[])),(nameB[],h(shared[]))))) && b-event(Authorized(a[],((nameA[],h(shared[])),(nameB[],h(shared[]))))) -> event(Accepted(b[],((nameA[],h(shared[])),(nameB[],h(shared[])))))
+goal reachable: b-event(Authorized(b[],((nameA[],h(shared[])),(nameB[],h(shared[]))))) && b-event(Authorized(a[],((nameA[],h(shared[])),(nameB[],h(shared[]))))) -> event(Accepted(a[],((nameA[],h(shared[])),(nameB[],h(shared[])))))
+goal reachable: b-event(Authorized(r_2,((n1_2,h(x_2)),(n2_2,h(y_2))))) && attacker(n1_2) && attacker(n2_2) && attacker(x_2) && attacker(y_2) -> event(Accepted(r_2,((n1_2,h(x_2)),(n2_2,h(y_2)))))
+Abbreviations:
+r_2 = r[y = y_2,n2 = n2_2,x = x_2,n1 = n1_2,!1 = @sid]
+RESULT event(Accepted(r_2,m_2)) ==> event(Authorized(r_2,m_2)) is true.
+-- Query event(Consumed(r_2,n,x_2)) ==> event(Member(r_2,n,x_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Consumed(r_2,n,x_2)) ==> event(Member(r_2,n,x_2))
+goal reachable: b-event(Member(b[],nameB[],shared[])) && b-event(Member(b[],nameA[],shared[])) && b-event(Member(a[],nameB[],shared[])) && b-event(Member(a[],nameA[],shared[])) -> event(Consumed(b[],nameB[],shared[]))
+goal reachable: b-event(Member(b[],nameB[],shared[])) && b-event(Member(b[],nameA[],shared[])) && b-event(Member(a[],nameB[],shared[])) && b-event(Member(a[],nameA[],shared[])) -> event(Consumed(b[],nameA[],shared[]))
+goal reachable: b-event(Member(b[],nameB[],shared[])) && b-event(Member(b[],nameA[],shared[])) && b-event(Member(a[],nameB[],shared[])) && b-event(Member(a[],nameA[],shared[])) -> event(Consumed(a[],nameB[],shared[]))
+goal reachable: b-event(Member(b[],nameB[],shared[])) && b-event(Member(b[],nameA[],shared[])) && b-event(Member(a[],nameB[],shared[])) && b-event(Member(a[],nameA[],shared[])) -> event(Consumed(a[],nameA[],shared[]))
+goal reachable: b-event(Member(r_2,n2_2,y_2)) && b-event(Member(r_2,n,x_2)) && attacker(n) && attacker(n2_2) && attacker(x_2) && attacker(y_2) -> event(Consumed(r_2,n,x_2))
+Abbreviations:
+r_2 = r[y = y_2,n2 = n2_2,x = x_2,n1 = n,!1 = @sid]
+goal reachable: b-event(Member(r_2,n,x_2)) && b-event(Member(r_2,n1_2,x_3)) && attacker(n1_2) && attacker(n) && attacker(x_3) && attacker(x_2) -> event(Consumed(r_2,n,x_2))
+Abbreviations:
+r_2 = r[y = x_2,n2 = n,x = x_3,n1 = n1_2,!1 = @sid]
+RESULT event(Consumed(r_2,n,x_2)) ==> event(Member(r_2,n,x_2)) is true.
+-- Query event(Consumed(r_2,n,x_2)) ==> event(Checked(r_2,n,x_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Consumed(r_2,n,x_2)) ==> event(Checked(r_2,n,x_2))
+goal reachable: b-event(Checked(b[],nameB[],shared[])) && b-event(Checked(b[],nameA[],shared[])) -> event(Consumed(b[],nameB[],shared[]))
+goal reachable: b-event(Checked(b[],nameB[],shared[])) && b-event(Checked(b[],nameA[],shared[])) -> event(Consumed(b[],nameA[],shared[]))
+goal reachable: b-event(Checked(a[],nameB[],shared[])) && b-event(Checked(a[],nameA[],shared[])) -> event(Consumed(a[],nameB[],shared[]))
+goal reachable: b-event(Checked(a[],nameB[],shared[])) && b-event(Checked(a[],nameA[],shared[])) -> event(Consumed(a[],nameA[],shared[]))
+goal reachable: b-event(Checked(r_2,n2_2,y_2)) && b-event(Checked(r_2,n,x_2)) && attacker(n) && attacker(n2_2) && attacker(x_2) && attacker(y_2) -> event(Consumed(r_2,n,x_2))
+Abbreviations:
+r_2 = r[y = y_2,n2 = n2_2,x = x_2,n1 = n,!1 = @sid]
+goal reachable: b-event(Checked(r_2,n,x_2)) && b-event(Checked(r_2,n1_2,x_3)) && attacker(n1_2) && attacker(n) && attacker(x_3) && attacker(x_2) -> event(Consumed(r_2,n,x_2))
+Abbreviations:
+r_2 = r[y = x_2,n2 = n,x = x_3,n1 = n1_2,!1 = @sid]
+RESULT event(Consumed(r_2,n,x_2)) ==> event(Checked(r_2,n,x_2)) is true.
+-- Query event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2 in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2
+goal reachable: attacker(n) && attacker(x_2) && attacker(y_2) -> event(LoadedPair(r_2,n,x_2,n,y_2))
+Abbreviations:
+r_2 = r[y = y_2,n2 = n,x = x_2,n1 = n,!1 = @sid]
+
+Derivation:
+Abbreviations:
+r_2 = r[y = y_2,n2 = n,x = x_2,n1 = n,!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(y_2).
+
+2. We assume as hypothesis that
+attacker(x_2).
+
+3. We assume as hypothesis that
+attacker(n).
+
+4. By 3, the attacker may know n.
+By 2, the attacker may know x_2.
+By 3, the attacker may know n.
+By 1, the attacker may know y_2.
+Using the function 4-tuple the attacker may obtain (n,x_2,n,y_2).
+attacker((n,x_2,n,y_2)).
+
+5. The message (n,x_2,n,y_2) that the attacker may have by 4 may be received at input {5}.
+So the message (r_2,((n,h(x_2)),(n,h(y_2))),sign((r_2,((n,h(x_2)),(n,h(y_2)))),k[]),x_2,y_2) may be sent to the attacker at output {11}.
+attacker((r_2,((n,h(x_2)),(n,h(y_2))),sign((r_2,((n,h(x_2)),(n,h(y_2)))),k[]),x_2,y_2)).
+
+6. By 5, the attacker may know (r_2,((n,h(x_2)),(n,h(y_2))),sign((r_2,((n,h(x_2)),(n,h(y_2)))),k[]),x_2,y_2).
+Using the function 3-proj-5-tuple the attacker may obtain sign((r_2,((n,h(x_2)),(n,h(y_2)))),k[]).
+attacker(sign((r_2,((n,h(x_2)),(n,h(y_2)))),k[])).
+
+7. By 6, the attacker may know sign((r_2,((n,h(x_2)),(n,h(y_2)))),k[]).
+By 2, the attacker may know x_2.
+By 1, the attacker may know y_2.
+Using the function 3-tuple the attacker may obtain (sign((r_2,((n,h(x_2)),(n,h(y_2)))),k[]),x_2,y_2).
+attacker((sign((r_2,((n,h(x_2)),(n,h(y_2)))),k[]),x_2,y_2)).
+
+8. The message (sign((r_2,((n,h(x_2)),(n,h(y_2)))),k[]),x_2,y_2) that the attacker may have by 7 may be received at input {14}.
+So event LoadedPair(r_2,n,x_2,n,y_2) may be executed at {22}.
+event(LoadedPair(r_2,n,x_2,n,y_2)).
+
+9. By 8, event(LoadedPair(r_2,n,x_2,n,y_2)).
+The goal is reached, represented in the following fact:
+event(LoadedPair(r_2,n,x_2,n,y_2)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k: skey creating k_3 at {1}
+
+out(net, ~M) with ~M = pk(k_3) at {2}
+
+new a: bitstring creating a_1 at {24}
+
+new b: bitstring creating b_1 at {25}
+
+event Authorized(a_1,((nameA,h(shared)),(nameB,h(shared)))) at {27}
+
+event Member(a_1,nameA,shared) at {28}
+
+event Member(a_1,nameB,shared) at {29}
+
+event Authorized(b_1,((nameA,h(shared)),(nameB,h(shared)))) at {30}
+
+event Member(b_1,nameA,shared) at {31}
+
+event Member(b_1,nameB,shared) at {32}
+
+out(net, (~M_1,((~M_2,~M_3),(~M_4,~M_5)),~M_6,~M_7,~M_8)) with ~M_1 = a_1, ~M_2 = nameA, ~M_3 = h(shared), ~M_4 = nameB, ~M_5 = h(shared), ~M_6 = sign((a_1,((nameA,h(shared)),(nameB,h(shared)))),k_3), ~M_7 = b_1, ~M_8 = sign((b_1,((nameA,h(shared)),(nameB,h(shared)))),k_3) at {33}
+
+in(net, (a_2,a_3,a_2,a_4)) at {5} in copy a_5
+
+new r: bitstring creating r_3 at {6} in copy a_5
+
+event Authorized(r_3,((a_2,h(a_3)),(a_2,h(a_4)))) at {8} in copy a_5
+
+event Member(r_3,a_2,a_3) at {9} in copy a_5
+
+event Member(r_3,a_2,a_4) at {10} in copy a_5
+
+out(net, (~M_9,((~M_10,~M_11),(~M_12,~M_13)),~M_14,~M_15,~M_16)) with ~M_9 = r_3, ~M_10 = a_2, ~M_11 = h(a_3), ~M_12 = a_2, ~M_13 = h(a_4), ~M_14 = sign((r_3,((a_2,h(a_3)),(a_2,h(a_4)))),k_3), ~M_15 = a_3, ~M_16 = a_4 at {11} in copy a_5
+
+in(net, (~M_14,a_3,a_4)) with ~M_14 = sign((r_3,((a_2,h(a_3)),(a_2,h(a_4)))),k_3) at {14} in copy a_6
+
+event Checked(r_3,a_2,a_3) at {17} in copy a_6
+
+event Checked(r_3,a_2,a_4) at {18} in copy a_6
+
+event Accepted(r_3,((a_2,h(a_3)),(a_2,h(a_4)))) at {19} in copy a_6
+
+event Consumed(r_3,a_2,a_3) at {20} in copy a_6
+
+event Consumed(r_3,a_2,a_4) at {21} in copy a_6
+
+event LoadedPair(r_3,a_2,a_3,a_2,a_4) at {22} in copy a_6 (goal)
+
+The event LoadedPair(r_3,a_2,a_3,a_2,a_4) is executed at {22} in copy a_6.
+A trace has been found.
+RESULT event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2 is false.
+-- Query not event(Accepted(r_2,m_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(Accepted(r_2,m_2))
+goal reachable: event(Accepted(b[],((nameA[],h(shared[])),(nameB[],h(shared[])))))
+
+Derivation:
+
+1. The attacker initially knows shared[].
+attacker(shared[]).
+
+2. The message (a[],((nameA[],h(shared[])),(nameB[],h(shared[]))),sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),b[],sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[])) may be sent to the attacker at output {33}.
+attacker((a[],((nameA[],h(shared[])),(nameB[],h(shared[]))),sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),b[],sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]))).
+
+3. By 2, the attacker may know (a[],((nameA[],h(shared[])),(nameB[],h(shared[]))),sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),b[],sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[])).
+Using the function 5-proj-5-tuple the attacker may obtain sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]).
+attacker(sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[])).
+
+4. By 3, the attacker may know sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]).
+By 1, the attacker may know shared[].
+By 1, the attacker may know shared[].
+Using the function 3-tuple the attacker may obtain (sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),shared[],shared[]).
+attacker((sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),shared[],shared[])).
+
+5. The message (sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),shared[],shared[]) that the attacker may have by 4 may be received at input {14}.
+So event Accepted(b[],((nameA[],h(shared[])),(nameB[],h(shared[])))) may be executed at {19}.
+event(Accepted(b[],((nameA[],h(shared[])),(nameB[],h(shared[]))))).
+
+6. By 5, event(Accepted(b[],((nameA[],h(shared[])),(nameB[],h(shared[]))))).
+The goal is reached, represented in the following fact:
+event(Accepted(b[],((nameA[],h(shared[])),(nameB[],h(shared[]))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k: skey creating k_3 at {1}
+
+out(net, ~M) with ~M = pk(k_3) at {2}
+
+new a: bitstring creating a_1 at {24}
+
+new b: bitstring creating b_1 at {25}
+
+event Authorized(a_1,((nameA,h(shared)),(nameB,h(shared)))) at {27}
+
+event Member(a_1,nameA,shared) at {28}
+
+event Member(a_1,nameB,shared) at {29}
+
+event Authorized(b_1,((nameA,h(shared)),(nameB,h(shared)))) at {30}
+
+event Member(b_1,nameA,shared) at {31}
+
+event Member(b_1,nameB,shared) at {32}
+
+out(net, (~M_1,((~M_2,~M_3),(~M_4,~M_5)),~M_6,~M_7,~M_8)) with ~M_1 = a_1, ~M_2 = nameA, ~M_3 = h(shared), ~M_4 = nameB, ~M_5 = h(shared), ~M_6 = sign((a_1,((nameA,h(shared)),(nameB,h(shared)))),k_3), ~M_7 = b_1, ~M_8 = sign((b_1,((nameA,h(shared)),(nameB,h(shared)))),k_3) at {33}
+
+in(net, (~M_8,shared,shared)) with ~M_8 = sign((b_1,((nameA,h(shared)),(nameB,h(shared)))),k_3) at {14} in copy a_2
+
+event Checked(b_1,nameA,shared) at {17} in copy a_2
+
+event Checked(b_1,nameB,shared) at {18} in copy a_2
+
+event Accepted(b_1,((nameA,h(shared)),(nameB,h(shared)))) at {19} in copy a_2 (goal)
+
+The event Accepted(b_1,((nameA,h(shared)),(nameB,h(shared)))) is executed at {19} in copy a_2.
+A trace has been found.
+RESULT not event(Accepted(r_2,m_2)) is false.
+-- Query not event(Reused(a_1,b_1,x_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(Reused(a_1,b_1,x_2))
+goal reachable: event(Reused(a[],b[],shared[]))
+
+Derivation:
+
+1. The message (a[],((nameA[],h(shared[])),(nameB[],h(shared[]))),sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),b[],sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[])) may be sent to the attacker at output {33}.
+attacker((a[],((nameA[],h(shared[])),(nameB[],h(shared[]))),sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),b[],sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]))).
+
+2. By 1, the attacker may know (a[],((nameA[],h(shared[])),(nameB[],h(shared[]))),sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),b[],sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[])).
+Using the function 5-proj-5-tuple the attacker may obtain sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]).
+attacker(sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[])).
+
+3. By 1, the attacker may know (a[],((nameA[],h(shared[])),(nameB[],h(shared[]))),sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),b[],sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[])).
+Using the function 3-proj-5-tuple the attacker may obtain sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]).
+attacker(sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[])).
+
+4. By 3, the attacker may know sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]).
+By 2, the attacker may know sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]).
+Using the function 2-tuple the attacker may obtain (sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[])).
+attacker((sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]))).
+
+5. The message (sign((a[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[]),sign((b[],((nameA[],h(shared[])),(nameB[],h(shared[])))),k[])) that the attacker may have by 4 may be received at input {34}.
+So event Reused(a[],b[],shared[]) may be executed at {36}.
+event(Reused(a[],b[],shared[])).
+
+6. By 5, event(Reused(a[],b[],shared[])).
+The goal is reached, represented in the following fact:
+event(Reused(a[],b[],shared[])).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k: skey creating k_3 at {1}
+
+out(net, ~M) with ~M = pk(k_3) at {2}
+
+new a: bitstring creating a_1 at {24}
+
+new b: bitstring creating b_1 at {25}
+
+event Authorized(a_1,((nameA,h(shared)),(nameB,h(shared)))) at {27}
+
+event Member(a_1,nameA,shared) at {28}
+
+event Member(a_1,nameB,shared) at {29}
+
+event Authorized(b_1,((nameA,h(shared)),(nameB,h(shared)))) at {30}
+
+event Member(b_1,nameA,shared) at {31}
+
+event Member(b_1,nameB,shared) at {32}
+
+out(net, (~M_1,((~M_2,~M_3),(~M_4,~M_5)),~M_6,~M_7,~M_8)) with ~M_1 = a_1, ~M_2 = nameA, ~M_3 = h(shared), ~M_4 = nameB, ~M_5 = h(shared), ~M_6 = sign((a_1,((nameA,h(shared)),(nameB,h(shared)))),k_3), ~M_7 = b_1, ~M_8 = sign((b_1,((nameA,h(shared)),(nameB,h(shared)))),k_3) at {33}
+
+in(net, (~M_6,~M_8)) with ~M_6 = sign((a_1,((nameA,h(shared)),(nameB,h(shared)))),k_3), ~M_8 = sign((b_1,((nameA,h(shared)),(nameB,h(shared)))),k_3) at {34}
+
+event Reused(a_1,b_1,shared) at {36} (goal)
+
+The event Reused(a_1,b_1,shared) is executed at {36}.
+A trace has been found.
+RESULT not event(Reused(a_1,b_1,x_2)) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(Accepted(r_2,m_2)) ==> event(Authorized(r_2,m_2)) is true.
+
+Query event(Consumed(r_2,n,x_2)) ==> event(Member(r_2,n,x_2)) is true.
+
+Query event(Consumed(r_2,n,x_2)) ==> event(Checked(r_2,n,x_2)) is true.
+
+Query event(LoadedPair(r_2,n,x_2,n,y_2)) ==> x_2 = y_2 is false.
+
+Query not event(Accepted(r_2,m_2)) is false.
+
+Query not event(Reused(a_1,b_1,x_2)) is false.
+
+--------------------------------------------------------------
+

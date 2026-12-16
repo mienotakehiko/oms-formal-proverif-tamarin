@@ -1,0 +1,9 @@
+{
+  "requested_22": 22,
+  "distinct_cases_in_index": 22,
+  "files_copied": 196,
+  "files_missing_or_invalid": [],
+  "optional_files_missing": [],
+  "SHA_loader_expected": "210d88a1aebbd20deae93682d40a8e07fb532b7d752922867c5866e435806bab",
+  "interpretation": "Collection only. Not an independent proof. No new executions performed."
+}

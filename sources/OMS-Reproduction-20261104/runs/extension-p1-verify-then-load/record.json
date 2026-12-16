@@ -1,0 +1,119 @@
+{
+  "label": "extension-p1-verify-then-load",
+  "started_utc": "2026-11-04T03:44:43.086084+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove",
+    "/home/user/workspace/OMS-Reproduction-20261104/extensions/oms_p1_verify_then_load.spthy",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 60,
+  "wall_s": 17.48401868700239,
+  "results": [
+    {
+      "query": "checked_exec_k2",
+      "quantifier": "exists-trace",
+      "verdict": "verified (16 steps)"
+    },
+    {
+      "query": "key_secret",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "vstart_signed",
+      "quantifier": "all-traces",
+      "verdict": "verified (5 steps)"
+    },
+    {
+      "query": "build_entry",
+      "quantifier": "all-traces",
+      "verdict": "verified (3 steps)"
+    },
+    {
+      "query": "build_prefix",
+      "quantifier": "all-traces",
+      "verdict": "verified (4 steps)"
+    },
+    {
+      "query": "signed_is_built",
+      "quantifier": "all-traces",
+      "verdict": "verified (4 steps)"
+    },
+    {
+      "query": "walk_suffix",
+      "quantifier": "all-traces",
+      "verdict": "verified (28 steps)"
+    },
+    {
+      "query": "walk_same_release",
+      "quantifier": "all-traces",
+      "verdict": "verified (95 steps)"
+    },
+    {
+      "query": "release_unique",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "checked_p1_coverage_any_k",
+      "quantifier": "all-traces",
+      "verdict": "verified (25 steps)"
+    },
+    {
+      "query": "fresh_file_unique",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "signed_release_unique",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "load_from_signed_release",
+      "quantifier": "all-traces",
+      "verdict": "verified (15 steps)"
+    },
+    {
+      "query": "checked_p1_no_mix_and_match_any_k",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "checked_p1_coverage_ignore_unsigned_any_k",
+      "quantifier": "all-traces",
+      "verdict": "falsified - found trace (18 steps)"
+    },
+    {
+      "query": "consume_checked",
+      "quantifier": "all-traces",
+      "verdict": "verified (4 steps)"
+    },
+    {
+      "query": "consume_after_accept",
+      "quantifier": "all-traces",
+      "verdict": "verified (3 steps)"
+    },
+    {
+      "query": "consume_coverage",
+      "quantifier": "all-traces",
+      "verdict": "verified (79 steps)"
+    },
+    {
+      "query": "consume_same_release",
+      "quantifier": "all-traces",
+      "verdict": "verified (2 steps)"
+    },
+    {
+      "query": "consume_reachable",
+      "quantifier": "exists-trace",
+      "verdict": "verified (64 steps)"
+    }
+  ]
+}

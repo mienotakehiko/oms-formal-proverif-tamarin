@@ -1,0 +1,177 @@
+{
+  "started_at": "2026-11-04T06:02:35.327700+00:00",
+  "elapsed_seconds": 4.420604049999383,
+  "network_budget_seconds": 110,
+  "trust_acquisition_succeeded": true,
+  "source_unchanged": true,
+  "cases": [
+    {
+      "name": "normal",
+      "cmd": [
+        "/home/user/workspace/audit-env/bin/python",
+        "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+        "--verify-child",
+        "normal"
+      ],
+      "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+      "started_at": "2026-11-04T06:02:36.134997+00:00",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "BUNDLE_PARSER_ACCEPTED\nVerification succeeded\n",
+      "stderr": "",
+      "elapsed_seconds": 0.4618480460012506,
+      "finished_at": "2026-11-04T06:02:36.596862+00:00",
+      "classification": "accepted",
+      "parser_accepted": true,
+      "success": true
+    },
+    {
+      "name": "wrong-identity",
+      "cmd": [
+        "/home/user/workspace/audit-env/bin/python",
+        "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+        "--verify-child",
+        "wrong-identity"
+      ],
+      "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+      "started_at": "2026-11-04T06:02:36.598687+00:00",
+      "timeout_seconds": 30,
+      "exit_code": 1,
+      "timed_out": false,
+      "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+      "stderr": "Verification failed with error: Certificate's SANs do not match [IDENTITY-WITHHELD]; actual SANs: {'[IDENTITY-WITHHELD]'}\n",
+      "elapsed_seconds": 0.4470889039985195,
+      "finished_at": "2026-11-04T06:02:37.045777+00:00",
+      "classification": "identity_or_issuer_policy_rejection",
+      "parser_accepted": true,
+      "success": false
+    },
+    {
+      "name": "wrong-issuer",
+      "cmd": [
+        "/home/user/workspace/audit-env/bin/python",
+        "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+        "--verify-child",
+        "wrong-issuer"
+      ],
+      "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+      "started_at": "2026-11-04T06:02:37.047098+00:00",
+      "timeout_seconds": 30,
+      "exit_code": 1,
+      "timed_out": false,
+      "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+      "stderr": "Verification failed with error: Certificate's OIDCIssuer does not match (got 'https://sigstore.verify.ibm.com/oauth2', expected 'https://wrong-issuer.example.invalid')\n",
+      "elapsed_seconds": 0.4457145230007882,
+      "finished_at": "2026-11-04T06:02:37.492814+00:00",
+      "classification": "identity_or_issuer_policy_rejection",
+      "parser_accepted": true,
+      "success": false
+    },
+    {
+      "name": "listed-bytes-changed",
+      "cmd": [
+        "/home/user/workspace/audit-env/bin/python",
+        "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+        "--verify-child",
+        "listed-bytes-changed"
+      ],
+      "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+      "started_at": "2026-11-04T06:02:37.494107+00:00",
+      "timeout_seconds": 30,
+      "exit_code": 1,
+      "timed_out": false,
+      "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+      "stderr": "Verification failed with error: Signature mismatch: [\"Hash mismatch for 'signme-1': Expected 'Digest(algorithm='sha256', digest_value=b'\\\\xf61\\\\x00f\\\\xc72\\\\x04\\\\x97\\\\xeaUB`\\\\xc3,Cf\\\\x0b\\\\xffd\\\\x8c\\\\xb2\\\\xa6\\\\x11\\\\x94\\\\x83,\\\\xc0\\\\x86\\\\x07p\\\\x85\\\\xe1')', Actual 'Digest(algorithm='sha256', digest_value=b'\\\\x82\\\\x8b\\\\xbb)X\\\\x9a\\\\x11\\\\xb5\\\\xc0N\\\\xc9R\\\\x0c\\\\xec\\\\x0e\\\\xd4\\\\xbe\\\\xfepZ\\\\xc5y\\\\x04\\\\xd5\\\\xe8\\\\x97\\\\xc4&o\\\\xd5\\\\xb7V')'\"]\n",
+      "elapsed_seconds": 0.5051526440001908,
+      "finished_at": "2026-11-04T06:02:37.999260+00:00",
+      "classification": "listed_file_integrity_rejection",
+      "parser_accepted": true,
+      "success": false
+    },
+    {
+      "name": "log-evidence-removed",
+      "cmd": [
+        "/home/user/workspace/audit-env/bin/python",
+        "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+        "--verify-child",
+        "log-evidence-removed"
+      ],
+      "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+      "started_at": "2026-11-04T06:02:38.001029+00:00",
+      "timeout_seconds": 30,
+      "exit_code": 1,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "STAGE=bundle_parser; EXCEPTION=sigstore.models.InvalidBundle\nTraceback (most recent call last):\n  File \"/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py\", line 76, in verify_child\n    Bundle.from_json(Path(info['bundle']).read_bytes())\n  File \"/home/user/workspace/audit-env/lib/python3.12/site-packages/sigstore/models.py\", line 524, in from_json\n    return cls(inner)\n           ^^^^^^^^^^\n  File \"/home/user/workspace/audit-env/lib/python3.12/site-packages/sigstore/models.py\", line 355, in __init__\n    self._verify()\n  File \"/home/user/workspace/audit-env/lib/python3.12/site-packages/sigstore/models.py\", line 426, in _verify\n    raise InvalidBundle(\"expected exactly one log entry in bundle\")\nsigstore.models.InvalidBundle: expected exactly one log entry in bundle\n",
+      "elapsed_seconds": 0.3610579050000524,
+      "finished_at": "2026-11-04T06:02:38.362088+00:00",
+      "classification": "structural_parser_rejection",
+      "parser_accepted": false,
+      "success": false
+    },
+    {
+      "name": "log-proof-hash-tampered",
+      "cmd": [
+        "/home/user/workspace/audit-env/bin/python",
+        "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+        "--verify-child",
+        "log-proof-hash-tampered"
+      ],
+      "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+      "started_at": "2026-11-04T06:02:38.363778+00:00",
+      "timeout_seconds": 30,
+      "exit_code": 1,
+      "timed_out": false,
+      "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+      "stderr": "Verification failed with error: invalid log entry: inclusion proof contains invalid root hash: expected log_index=476246824 root_hash=b'WC@\\xd5\\xe9\\x07s\\x8b\\x0c\\xb7#\\xa4\\xf7\\xea\\xd2}\\xbet\\xfa\\xfdd\\x15\\xbf\\xf4Av\\x1b\\xc6\\xb9\\xb8\\xde\\t' tree_size=476246825 hashes=[b'?\\x8d\\xfdk\\\\#Q\\xa2\\x12A\\xb1\\xb6\\x8d\"\\x06OW\\x18\\xc8\\xf5\\xff6\\xb71T\\xd8_u^\\xef\\x0b\\x9e', b'fg\\xf5\\xee\\x8eZ\\xe5\\x0e\\xbd\\x9c\\xf3\\xc5q\\x94\\xc8\\x1dkt\\xdc^\\xe4\\xae\\xf6*.5\\xf9\\xca\\\\\\x1c\\xca<', b',0\\xa96k%\\x03R\\xfbb\\xc9\\x9c\\xa4\\xd8\\t\\x13\\xcaH\\xd1\\x12\\xef+9#\\x819\\xd6\\x98-\\xd1\\xa1\\x05', b'D\\xc2!\\xac\\xb7\\xe9\\xd8\\x12\\xe4\\xeb\\xa8\\x916\\x1e\\x03;B5A\\xd4\\xfe\\xc5U\\xdb\\x95\\xa1*\\xba\\x81vx\\xc0', b'^\\xe3\\xa2IZ\\xed](\\xc8\\x9c\\x10\\xf2c^\\xb1L\\x0bg\\xc9\\xb2\\xc9m\\xb3-\\xd0a\\xeac\\xe9q\\x9d\\x0c', b'\\x8aly\"\\xf8\\xed\\xc7KK\\xdd\\xe5\\xfbpWn\\x83\\xa7Be>U\\xf5\\x88X\\xaf\\xea\\xd8!\\xe1\\xc5\\xde\\\\', b'\\xed\\xf9w\\xa5K\\x99\\x8d\\xcf*[\\x1b:Ib\\x07\\x17\\x19\\xcb\\xec\\n,{\\xc7\\x07~$o{\\xeb\\xe7<}', b'\\x1dB\\x91\\xfa\\xb8\\x81\\xe7\\xf9\\x07o\\xc8\\x03\\xa3=\\xb6\\x12\\x88\\xca\\xa9\\x8c\\xd9\\x90\\xd5)\\xa6\\xedbe\\xb4[\\x82\\x1a', b'\\xacg\\xfa\\xb9NE\\x93Z\\xf1Kz.\\x0e\\xfa\\x9e\\xb1\\xd8\\x1b\\xdeh\\xb6\\xbc\\xac\\xa7\\xb9}\\x80P\\xc7\\xfc\\xf3\\xa0', b'\\x9b\\x18`*v\\xc5\\x89\\xd9\\x1cc\\xd4\\xac\\xa6\\r\\xcf:L\\xccK|\\xcc\\x81\\xe5\\xb2\\xd3}\\xe2\\xf0\\x01\\xd5\\xc9d', b'\\x10f\\x83\\xfd\\xc3Z\\xbf<F`\\xbcu\\x1a].4\\xd5\\x81f\\xfc\\x97\\x95!\\xd2vR\\x1e\\x1f\\xb9\\xbe\\xebp', b'\\xd9k\\xf8\\x1a(\\xad\\x87\\x03n\\x91\\x12\\x95\\xd3\\xa7%z\\xf9\\xd0A\\x80\\xb3^d\\x92\\xff\\xef\\xce&\\xd5\\xe0\\xb1t', b'\\xd6g\\xf2\\xf7\\x82\\xa9p\\x8bj\\xb2\\x11\\xfd\\xfa\\x0c*W\\xa8\\xdcr\\xea\\\\h\\xcaU\\xb0]\\xbc5\\xec<\\xcc6', b'\\xbd.\\xce\\xe2\\x8c\\xc7!\\x06IX\\x18\\xa8\\xbf\\xe9\\xa4\\xa4\\x8d\\xbb\\x18O3\\x02eB\\x12D\\\\?sC\\xc8\\xd1'] checkpoint=Checkpoint(envelope='rekor.sigstore.dev - 1193050959916656506\\n476246825\\nV0NA1ekHc4sMtyOk9+rSfb50+v1kFb/0QXYbxrm43gk=\\n\\n— rekor.sigstore.dev wNI9ajBFAiBtV0gov0pC7kBG6WPaApxiUudh/9C4XyIybO93bBSVwQIhAIbRCl/2O4fJ83ik6SiLnFx3ipedmkvKoQ9ykKvQYdS4\\n'), calculated 1437230425c34470da11afd23d5e0783b2d3ddf3b70a69e004a84dabfe47b119\n",
+      "elapsed_seconds": 0.4612886590002745,
+      "finished_at": "2026-11-04T06:02:38.825068+00:00",
+      "classification": "cryptographic_evidence_rejection",
+      "parser_accepted": true,
+      "success": false
+    },
+    {
+      "name": "log-set-tampered",
+      "cmd": [
+        "/home/user/workspace/audit-env/bin/python",
+        "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+        "--verify-child",
+        "log-set-tampered"
+      ],
+      "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+      "started_at": "2026-11-04T06:02:38.826757+00:00",
+      "timeout_seconds": 30,
+      "exit_code": 1,
+      "timed_out": false,
+      "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+      "stderr": "Verification failed with error: invalid log entry: SET: invalid inclusion promise: keyring: invalid signature\n",
+      "elapsed_seconds": 0.45195882900225115,
+      "finished_at": "2026-11-04T06:02:39.278717+00:00",
+      "classification": "cryptographic_evidence_rejection",
+      "parser_accepted": true,
+      "success": false
+    },
+    {
+      "name": "dsse-signature-tampered",
+      "cmd": [
+        "/home/user/workspace/audit-env/bin/python",
+        "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+        "--verify-child",
+        "dsse-signature-tampered"
+      ],
+      "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+      "started_at": "2026-11-04T06:02:39.280284+00:00",
+      "timeout_seconds": 30,
+      "exit_code": 1,
+      "timed_out": false,
+      "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+      "stderr": "Verification failed with error: DSSE: invalid signature\n",
+      "elapsed_seconds": 0.46078566400319687,
+      "finished_at": "2026-11-04T06:02:39.741072+00:00",
+      "classification": "cryptographic_evidence_rejection",
+      "parser_accepted": true,
+      "success": false
+    }
+  ]
+}

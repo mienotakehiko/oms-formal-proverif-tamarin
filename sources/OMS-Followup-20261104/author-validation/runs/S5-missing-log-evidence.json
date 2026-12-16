@@ -1,0 +1,29 @@
+{
+  "name": "S5-missing-log-evidence",
+  "command": [
+    "/home/user/workspace/audit-env/bin/python",
+    "-m",
+    "model_signing",
+    "verify",
+    "sigstore",
+    "/home/user/workspace/OMS-Followup-20261104/author-validation/extracted/author-sigstore-run/model",
+    "--signature",
+    "/home/user/workspace/OMS-Followup-20261104/author-validation/controls/missing-log-evidence.sig",
+    "--identity",
+    "[PUBLIC-IDENTITY-REDACTED]",
+    "--identity_provider",
+    "https://github.com/login/oauth"
+  ],
+  "started": {
+    "utc": "2026-11-04T09:40:22.394025+00:00",
+    "jst": "2026-11-04T18:40:22.394025+09:00"
+  },
+  "ended": {
+    "utc": "2026-11-04T09:40:23.263931+00:00",
+    "jst": "2026-11-04T18:40:23.263931+09:00"
+  },
+  "wall_s": 0.87,
+  "rc": 1,
+  "timeout": false,
+  "withheld_streams": []
+}

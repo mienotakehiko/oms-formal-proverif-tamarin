@@ -1,0 +1,37 @@
+{
+  "source": "sources/OMS-Completion-20261104/filesystem/runner.py",
+  "source_sha256": "ca0717e4b53264761744064c9f49227d2fc6b3c2f3f3f8f524c2e4548ab8b2cd",
+  "adapter": "adapters/filesystem_runner.py",
+  "adapter_sha256": "7f2d8a81932a288424a05ee2e6d1900ce07d116696b5928b6329f60a3b2d1712",
+  "changes": [
+    {
+      "old": "EXPECTED = Path('/home/user/workspace/OMS-Completion-20261104/filesystem')",
+      "new": "EXPECTED = ROOT.resolve()  # adapter: isolated script parent is the write root"
+    },
+    {
+      "old": "ORIGINAL = Path('/home/user/workspace/OMS-Reproduction-20261104')",
+      "new": "ORIGINAL = Path(os.environ.get('OMS_RECORDED_SOURCE', '/missing/set-OMS_RECORDED_SOURCE'))"
+    },
+    {
+      "old": "AUDIT = Path('/home/user/workspace/audit-env')",
+      "new": "AUDIT = Path(os.environ.get('OMS_AUDIT_ENV', '/missing/set-OMS_AUDIT_ENV'))"
+    },
+    {
+      "old": "LOADER = ORIGINAL / 'loader-env/bin/python'",
+      "new": "LOADER = Path(os.environ.get('OMS_LOADER_PYTHON', '/missing/set-OMS_LOADER_PYTHON'))"
+    },
+    {
+      "old": "SOURCE = AUDIT / 'lib/python3.12/site-packages/model_signing'",
+      "new": "SOURCE = Path(os.environ.get('OMS_MODEL_SIGNING_SOURCE', '/missing/set-OMS_MODEL_SIGNING_SOURCE'))"
+    },
+    {
+      "old": "    assert ROOT == EXPECTED and ROOT.resolve() == EXPECTED",
+      "new": "    assert ROOT.resolve() == EXPECTED"
+    },
+    {
+      "old": "    args = parser.parse_args()",
+      "new": "    args = parser.parse_args()\n    for needed in [ORIGINAL / 'loader_experiment.py', AUDIT / 'bin/model_signing', LOADER, SOURCE]:\n        if not needed.exists():\n            parser.error('adapter prerequisite missing: ' + str(needed))"
+    }
+  ],
+  "not_tested": "No fixture execution performed; AST/help only. Algorithm and cases unchanged; interpreter/packages and Linux FS required."
+}

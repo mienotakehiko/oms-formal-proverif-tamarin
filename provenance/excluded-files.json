@@ -1,0 +1,106 @@
+[
+  {
+    "source": "OMS-Reproduction-20261104/baseline/generators/__pycache__/gen_p1_nfiles.cpython-312.pyc",
+    "reason": "private/environment/cache/extracted subtree"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/OMS-filesystem-evidence.zip",
+    "reason": "excluded format or private material"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/finalize.py",
+    "reason": "private-key marker; never copied"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-001/private/fixture-private.pem",
+    "reason": "private/environment/cache/extracted subtree"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-002/fixtures/symlink-target-content/tokenizer.json",
+    "reason": "symlink; not followed"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-002/private/fixture-private.pem",
+    "reason": "private/environment/cache/extracted subtree"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-003/fixtures/symlink-default/tokenizer.json",
+    "reason": "symlink; not followed"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-003/fixtures/symlink-retarget/tokenizer.json",
+    "reason": "symlink; not followed"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-003/fixtures/symlink-target-content/tokenizer.json",
+    "reason": "symlink; not followed"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-003/private/fixture-private.pem",
+    "reason": "private/environment/cache/extracted subtree"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-004/fixtures/symlink-default/tokenizer.json",
+    "reason": "symlink; not followed"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-004/fixtures/symlink-retarget/tokenizer.json",
+    "reason": "symlink; not followed"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-004/fixtures/symlink-target-content/tokenizer.json",
+    "reason": "symlink; not followed"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-004/private/fixture-private.pem",
+    "reason": "private/environment/cache/extracted subtree"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-005/fixtures/symlink-default/tokenizer.json",
+    "reason": "symlink; not followed"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-005/fixtures/symlink-retarget/tokenizer.json",
+    "reason": "symlink; not followed"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-005/fixtures/symlink-target-content/tokenizer.json",
+    "reason": "symlink; not followed"
+  },
+  {
+    "source": "OMS-Completion-20261104/filesystem/run-005/private/fixture-private.pem",
+    "reason": "private/environment/cache/extracted subtree"
+  },
+  {
+    "source": "OMS-Followup-20261104/author-validation/runs/certificate-inspection.json",
+    "reason": "embedded certificate/bundle withheld"
+  },
+  {
+    "source": "OMS-Followup-20261104/author-validation/validate_author.py",
+    "reason": "embedded certificate/bundle withheld"
+  },
+  {
+    "source": "OMS-P3-FullPrefix-20261106/proof/OMS-P3-FullPrefix-evidence.zip",
+    "reason": "excluded format or private material"
+  },
+  {
+    "source": "OMS-P3-FullPrefix-20261106/proof/__pycache__/research.cpython-312.pyc",
+    "reason": "private/environment/cache/extracted subtree"
+  },
+  {
+    "source": "OMS-P3-FullPrefix-20261106/proof/author-fullprefix-two-models.zip",
+    "reason": "excluded format or private material"
+  },
+  {
+    "source": "OMS-P3-FullPrefix-20261106/proof/author-runner-preflight.zip",
+    "reason": "excluded format or private material"
+  },
+  {
+    "source": "OMS-P3-PrefixClosure-20261106/proof/OMS-P3-PrefixClosure-evidence.zip",
+    "reason": "excluded format or private material"
+  },
+  {
+    "source": "OMS-P3-PrefixClosure-20261106/proof/__pycache__/research.cpython-312.pyc",
+    "reason": "private/environment/cache/extracted subtree"
+  }
+]

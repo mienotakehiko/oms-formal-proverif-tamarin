@@ -1,0 +1,48 @@
+{
+  "label": "02-linked-issuer",
+  "start": {
+    "UTC": "2026-11-06T03:41:41.119846+00:00",
+    "JST": "2026-11-06T12:41:41.119846+09:00"
+  },
+  "end": {
+    "UTC": "2026-11-06T03:41:41.535672+00:00",
+    "JST": "2026-11-06T12:41:41.535672+09:00"
+  },
+  "elapsed_seconds": 0.41544185599923367,
+  "returncode": 0,
+  "timeout": false,
+  "model": "models/linked-issuer.spthy",
+  "sha256": "350078fbf453e48663e8a947639b72e951a7b13ba5ffd71ae5adda1a14048d50",
+  "queries": "ALL",
+  "heuristic": "s",
+  "bound": 18,
+  "statuses": [
+    [
+      "issued_unique",
+      "all-traces",
+      "verified (2 steps)"
+    ],
+    [
+      "issued_nonzero",
+      "all-traces",
+      "verified (1 steps)"
+    ],
+    [
+      "issued_outgoing_unique",
+      "all-traces",
+      "verified (11 steps)"
+    ],
+    [
+      "issued_edge_order",
+      "all-traces",
+      "verified (8 steps)"
+    ],
+    [
+      "issued_predecessor",
+      "all-traces",
+      "verified (8 steps)"
+    ]
+  ],
+  "proof_exists": true,
+  "proof_sha256": "36c78ae8b50851b14981f3c1275649ba97284fc5890ed1b75e5b29dddb08c031"
+}

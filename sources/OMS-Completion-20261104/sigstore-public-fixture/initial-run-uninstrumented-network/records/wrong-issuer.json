@@ -1,0 +1,21 @@
+{
+  "name": "wrong-issuer",
+  "cmd": [
+    "/home/user/workspace/audit-env/bin/python",
+    "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+    "--verify-child",
+    "wrong-issuer"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+  "started_at": "2026-11-04T06:02:09.970427+00:00",
+  "timeout_seconds": 30,
+  "exit_code": 1,
+  "timed_out": false,
+  "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+  "stderr": "Verification failed with error: Certificate's OIDCIssuer does not match (got 'https://sigstore.verify.ibm.com/oauth2', expected 'https://wrong-issuer.example.invalid')\n",
+  "elapsed_seconds": 0.47563244899720303,
+  "finished_at": "2026-11-04T06:02:10.446061+00:00",
+  "classification": "identity_or_issuer_policy_rejection",
+  "parser_accepted": true,
+  "success": false
+}

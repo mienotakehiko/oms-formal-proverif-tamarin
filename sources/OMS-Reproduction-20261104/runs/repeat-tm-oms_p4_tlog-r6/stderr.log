@@ -1,0 +1,10 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory OMS_P4_TransparencyLog] Theory loaded
+[Theory OMS_P4_TransparencyLog] Theory translated
+[Theory OMS_P4_TransparencyLog] Derivation checks started
+[Theory OMS_P4_TransparencyLog] Derivation checks ended
+[Theory OMS_P4_TransparencyLog] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done

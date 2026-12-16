@@ -1,0 +1,11 @@
+{
+  "limit_runs": 8,
+  "per_run_seconds": 45,
+  "total_seconds": 600,
+  "RTS": [
+    "-N1",
+    "-M650m"
+  ],
+  "sequential": true,
+  "unproved_reuse_forbidden": true
+}

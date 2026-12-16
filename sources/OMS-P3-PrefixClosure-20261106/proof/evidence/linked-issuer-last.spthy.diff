@@ -1,0 +1,14 @@
+--- /home/user/workspace/OMS-P3-FullPrefix-20261106/proof/models/linked-issuer.spthy
++++ linked-issuer-last.spthy
+@@ -24,7 +24,9 @@
+  "All p a b c d e #i #j. Issued(p,a,b,c)@i & Issued(p,a,d,e)@j ==> #i=#j"
+ lemma issued_edge_order [reuse]:
+  "All p a b c d e #i #j. Issued(p,a,b,c)@i & Issued(p,b,d,e)@j ==> #i<#j"
+-lemma issued_predecessor [reuse,use_induction]:
+- "All p a b c #i. Issued(p,a,b,c)@i ==> a='zero' | (Ex x d #j. Issued(p,x,a,d)@j & #j<#i)"
++lemma issued_immediate_predecessor_last [reuse,use_induction]:
++ "All p a b c x y d #v #u. Issued(p,a,b,c)@v & Issued(p,x,y,d)@u & #u<#v ==> (Ex z e #w. Issued(p,z,a,e)@w & (#u=#w | #u<#w) & #w<#v)"
++lemma adjacent_issue_no_between [reuse,use_induction]:
++ "All p a b c d e x y f #w #v #u. Issued(p,a,b,c)@w & Issued(p,b,d,e)@v & Issued(p,x,y,f)@u ==> not (#w<#u & #u<#v)"
+ 
+ end

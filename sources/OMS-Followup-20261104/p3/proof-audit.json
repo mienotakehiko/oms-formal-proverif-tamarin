@@ -1,0 +1,42 @@
+[
+  {
+    "label": "01-linked-sources",
+    "input_hash_matches": true,
+    "accepted_blocks_no_sorry": true
+  },
+  {
+    "label": "02-source-only",
+    "input_hash_matches": true,
+    "accepted_blocks_no_sorry": true
+  },
+  {
+    "label": "03-linked-normalized",
+    "input_hash_matches": true,
+    "accepted_blocks_no_sorry": true
+  },
+  {
+    "label": "04-chain-decomposed",
+    "input_hash_matches": true,
+    "accepted_blocks_no_sorry": true
+  },
+  {
+    "label": "05-linked-auth",
+    "input_hash_matches": true,
+    "accepted_blocks_no_sorry": true
+  },
+  {
+    "label": "06-chain-auth-reach",
+    "input_hash_matches": true,
+    "accepted_blocks_no_sorry": true
+  },
+  {
+    "label": "07-linked-safety",
+    "input_hash_matches": true,
+    "accepted_blocks_no_sorry": true
+  },
+  {
+    "label": "08-policy-disabled",
+    "input_hash_matches": true,
+    "accepted_blocks_no_sorry": true
+  }
+]

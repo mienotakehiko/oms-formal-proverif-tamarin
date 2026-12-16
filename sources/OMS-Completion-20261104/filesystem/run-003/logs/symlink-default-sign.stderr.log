@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 224, in api
+    value = fn()
+            ^^^^
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 391, in <lambda>
+    rec = rejected('symlink-default-sign', lambda: signing.Config().use_elliptic_key_signer(private_key=key).sign(folder, run / 'symlink-default.sig'), 'because it is a symlink', 'ValueError')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/signing.py", line 107, in sign
+    manifest = self._hashing_config.hash(model_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/hashing.py", line 181, in hash
+    return self._serializer.serialize(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_serialization/file.py", line 114, in serialize
+    serialization.check_file_or_directory(
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_serialization/serialization.py", line 46, in check_file_or_directory
+    raise ValueError(
+ValueError: Cannot use '/home/user/workspace/OMS-Completion-20261104/filesystem/run-003/fixtures/symlink-default/tokenizer.json' because it is a symlink. This behavior can be changed with `allow_symlinks`.

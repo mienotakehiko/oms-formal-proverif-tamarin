@@ -1,0 +1,18 @@
+claim,implementation_path,start_line,end_line,runner_path,runner_line,interpretation
+署名生成,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/signing.py,96,110,runner.py,272,パスhash→Payload→署名書込
+署名からmanifest取得とパス再hash,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/verifying.py,93,124,runner.py,291,署名確認とactual_manifest照合は後続loaderと別段階
+同じ署名オブジェクトからpayload取得,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_signing/signing.py,353,381,runner.py,304,署名・type確認後manifest化；同じpayload bytesを厳格解析
+EC署名確認,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_signing/sign_ec_key.py,186,204,runner.py,312,EC verify後payload返却
+DSSE PAE,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_signing/sign_sigstore_pb.py,46,66,runner.py,312,署名対象のPAE
+resourceとroot digest,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_signing/signing.py,98,126,runner.py,63,name/algorithm/digestとroot整合性；提案はduplicateも拒否
+元パーサーのname処理,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/manifest.py,348,351,runner.py,53,PurePosixPathへの変換と、提案の非正規表記拒否の差
+元manifestのdict化,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/manifest.py,438,443,runner.py,83,提案はresource重複をdict化前に拒否
+whole-fileのパスopen,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_hashing/io.py,115,131,runner.py,123,製品hash用readとloader用readは別；提案は同一bytes照合
+symlinkポリシー,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_serialization/serialization.py,45,55,runner.py,98,製品checkとLinux nofollow提案の範囲を区別
+symlink設定再適用,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/hashing.py,139,144,runner.py,285,初期値false
+symlink設定再適用,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/hashing.py,179,185,runner.py,285,hash時serializerへ再適用；公開setterは426-429
+shards名,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/manifest.py,404,418,runner.py,420,path:start:endでwhole-file名とは異なる
+shards列挙・並列処理,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_serialization/file_shard.py,147,165,runner.py,425,任意競合下の一貫したsnapshot保証をここから推論しない
+shards境界,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_serialization/file_shard.py,192,203,runner.py,425,statとrange、float復元時のエラー箇所
+shards読込・digest名,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/_hashing/io.py,276,302,runner.py,422,offset別open/seek/readとsha256-sharded-64
+自動設定復元,/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/verifying.py,192,209,runner.py,409,payload側shard_sizeをそのまま構成へ渡す

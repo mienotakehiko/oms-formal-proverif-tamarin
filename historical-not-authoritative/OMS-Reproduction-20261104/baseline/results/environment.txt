@@ -1,0 +1,4 @@
+Proverif 2.05. Cryptographic protocol verifier, by Bruno Blanchet, Vincent Cheval, and Marc Sylvestre
+tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023
+3.5.1
+Linux-6.18.15-x86_64-with-glibc2.39  python 3.12.3  cpus 2

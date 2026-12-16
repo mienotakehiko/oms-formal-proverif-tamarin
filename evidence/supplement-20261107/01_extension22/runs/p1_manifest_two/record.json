@@ -1,0 +1,29 @@
+{
+  "mode": "execute",
+  "record": "sources/OMS-Completion-20261104/formal/runs/p1_manifest_two/record.json",
+  "model_sha256": "9f3569f29fcbfc1b84e3418ac770080e9fe7ec77c7379fab6d5830705515b28f",
+  "argv": [
+    "/home/author/oms-cold-check/tools-B-full/proverif/proverif2.05/proverif",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p1_manifest_two.pv"
+  ],
+  "recorded_limit_s": 90,
+  "recorded_result_not_reestablished": true,
+  "started_utc": "2026-11-07T01:57:09.969616+00:00",
+  "command": [
+    "/home/author/oms-cold-check/tools-B-full/proverif/proverif2.05/proverif",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p1_manifest_two.pv"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/author/oms-extension-check/batch22/runs/p1_manifest_two/resources.txt",
+    "/home/author/oms-cold-check/tools-B-full/proverif/proverif2.05/proverif",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p1_manifest_two.pv"
+  ],
+  "tool_sha256": "5431d9e70552796a949673295f118aa11f7da5954abc4e4412e69b58e9e4d2a7",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 0.016617831999980126,
+  "status": "unclassified; inspect full output; no automatic safety verdict"
+}

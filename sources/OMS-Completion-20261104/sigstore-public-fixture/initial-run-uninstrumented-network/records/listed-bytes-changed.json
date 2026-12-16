@@ -1,0 +1,21 @@
+{
+  "name": "listed-bytes-changed",
+  "cmd": [
+    "/home/user/workspace/audit-env/bin/python",
+    "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture/runner.py",
+    "--verify-child",
+    "listed-bytes-changed"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/sigstore-public-fixture",
+  "started_at": "2026-11-04T06:02:10.448851+00:00",
+  "timeout_seconds": 30,
+  "exit_code": 1,
+  "timed_out": false,
+  "stdout": "BUNDLE_PARSER_ACCEPTED\n",
+  "stderr": "Verification failed with error: Signature mismatch: [\"Hash mismatch for 'signme-1': Expected 'Digest(algorithm='sha256', digest_value=b'\\\\xf61\\\\x00f\\\\xc72\\\\x04\\\\x97\\\\xeaUB`\\\\xc3,Cf\\\\x0b\\\\xffd\\\\x8c\\\\xb2\\\\xa6\\\\x11\\\\x94\\\\x83,\\\\xc0\\\\x86\\\\x07p\\\\x85\\\\xe1')', Actual 'Digest(algorithm='sha256', digest_value=b'\\\\x82\\\\x8b\\\\xbb)X\\\\x9a\\\\x11\\\\xb5\\\\xc0N\\\\xc9R\\\\x0c\\\\xec\\\\x0e\\\\xd4\\\\xbe\\\\xfepZ\\\\xc5y\\\\x04\\\\xd5\\\\xe8\\\\x97\\\\xc4&o\\\\xd5\\\\xb7V')'\"]\n",
+  "elapsed_seconds": 0.4569189829999232,
+  "finished_at": "2026-11-04T06:02:10.905772+00:00",
+  "classification": "listed_file_integrity_rejection",
+  "parser_accepted": true,
+  "success": false
+}

@@ -1,0 +1,47 @@
+{
+  "label": "08-policy-disabled",
+  "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/policy_disabled.spthy",
+  "model_sha256": "a2546a4555f6e334b4a8ee86c1f7309aedeffed858d02024e99c23439a4ecd93",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove=honest_two",
+    "--prove=no_reinstall",
+    "--prove=no_revisit",
+    "/home/user/workspace/OMS-Followup-20261104/p3/models/policy_disabled.spthy",
+    "--output=/home/user/workspace/OMS-Followup-20261104/p3/runs/08-policy-disabled/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Followup-20261104/p3/runs/08-policy-disabled/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "selectors": "honest_two,no_reinstall,no_revisit",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 1.3217895230009162,
+  "results": [
+    {
+      "lemma": "honest_two",
+      "quantifier": "exists-trace",
+      "raw_verdict": "verified (10 steps)",
+      "selected": true,
+      "accepted": true
+    },
+    {
+      "lemma": "no_reinstall",
+      "quantifier": "all-traces",
+      "raw_verdict": "falsified - found trace (9 steps)",
+      "selected": true,
+      "accepted": false
+    },
+    {
+      "lemma": "no_revisit",
+      "quantifier": "all-traces",
+      "raw_verdict": "falsified - found trace (10 steps)",
+      "selected": true,
+      "accepted": false
+    }
+  ],
+  "proof_present": true,
+  "wellformedness_warning": false
+}

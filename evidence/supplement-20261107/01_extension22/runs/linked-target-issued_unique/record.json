@@ -1,0 +1,53 @@
+{
+  "mode": "execute",
+  "record": "sources/OMS-Completion-20261104/formal/runs/linked-target-issued_unique/record.json",
+  "model_sha256": "8eeafbd9805419c5e860b1230b28cc457a4212200cb6f41995d74a9d70cb504e",
+  "argv": [
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove=issued_unique",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_linked_tokens.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/linked-target-issued_unique/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/linked-target-issued_unique/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "recorded_limit_s": 60,
+  "recorded_result_not_reestablished": true,
+  "started_utc": "2026-11-07T01:57:09.718186+00:00",
+  "command": [
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove=issued_unique",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_linked_tokens.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/linked-target-issued_unique/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/linked-target-issued_unique/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/author/oms-extension-check/batch22/runs/linked-target-issued_unique/resources.txt",
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove=issued_unique",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_linked_tokens.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/linked-target-issued_unique/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/linked-target-issued_unique/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "tool_sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 0.16542273600001067,
+  "status": "unclassified; inspect full output; no automatic safety verdict"
+}

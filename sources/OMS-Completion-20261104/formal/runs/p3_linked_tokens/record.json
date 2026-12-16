@@ -1,0 +1,42 @@
+{
+  "label": "p3_linked_tokens",
+  "started_utc": "2026-11-04T05:58:51.237822+00:00",
+  "finished_utc": "2026-11-04T06:00:21.264806+00:00",
+  "model_sha256": {
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p3_linked_tokens.spthy": "8eeafbd9805419c5e860b1230b28cc457a4212200cb6f41995d74a9d70cb504e"
+  },
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p3_linked_tokens.spthy",
+    "--output=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3_linked_tokens/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3_linked_tokens/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/user/workspace/OMS-Completion-20261104/formal/runs/p3_linked_tokens/resources.txt",
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove",
+    "/home/user/workspace/OMS-Completion-20261104/formal/models/p3_linked_tokens.spthy",
+    "--output=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3_linked_tokens/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Completion-20261104/formal/runs/p3_linked_tokens/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "cwd": "/home/user/workspace/OMS-Completion-20261104/formal",
+  "exit_code": -15,
+  "timeout": true,
+  "limit_s": 90,
+  "wall_s": 90.02691358099764,
+  "process_group": 11699,
+  "status": "timeout",
+  "results": []
+}

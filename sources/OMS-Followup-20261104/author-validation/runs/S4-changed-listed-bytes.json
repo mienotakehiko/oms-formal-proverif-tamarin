@@ -1,0 +1,29 @@
+{
+  "name": "S4-changed-listed-bytes",
+  "command": [
+    "/home/user/workspace/audit-env/bin/python",
+    "-m",
+    "model_signing",
+    "verify",
+    "sigstore",
+    "/home/user/workspace/OMS-Followup-20261104/author-validation/controls/changed-model",
+    "--signature",
+    "/home/user/workspace/OMS-Followup-20261104/author-validation/extracted/author-sigstore-run/model.sig",
+    "--identity",
+    "[PUBLIC-IDENTITY-REDACTED]",
+    "--identity_provider",
+    "https://github.com/login/oauth"
+  ],
+  "started": {
+    "utc": "2026-11-04T09:40:21.658537+00:00",
+    "jst": "2026-11-04T18:40:21.658537+09:00"
+  },
+  "ended": {
+    "utc": "2026-11-04T09:40:22.392811+00:00",
+    "jst": "2026-11-04T18:40:22.392811+09:00"
+  },
+  "wall_s": 0.734,
+  "rc": 1,
+  "timeout": false,
+  "withheld_streams": []
+}

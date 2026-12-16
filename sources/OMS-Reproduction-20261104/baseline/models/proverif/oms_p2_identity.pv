@@ -1,0 +1,51 @@
+(* OMS v1.0 -- P2 signer authenticity / identity binding, certificate & sigstore modes.
+   A trusted CA (Fulcio-like) issues short-lived certificates binding an OIDC
+   identity to a key for ANY authenticated identity -- including the attacker's.
+   Two verifier policies are compared:
+     VerifierPinned   : checks the certificate identity against the expected publisher
+     VerifierUnpinned : accepts any certificate chaining to the trusted root *)
+free c: channel.
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+fun h(bitstring): bitstring.
+fun cert(bitstring, pkey, skey): bitstring.                     (* cert(identity, subject key, CA key) *)
+reduc forall id: bitstring, k: pkey, ca: skey; checkcert(cert(id, k, ca), pk(ca)) = (id, k).
+
+free alice: bitstring.            (* expected publisher identity, e.g. a CI workflow identity *)
+free mallory: bitstring.          (* attacker-controlled OIDC identity *)
+
+event Signed(bitstring, bitstring).            (* identity, model digest *)
+event AcceptPinned(bitstring, bitstring).
+event AcceptUnpinned(bitstring, bitstring).    (* verifier believes model comes from alice *)
+
+query w: bitstring; event(AcceptPinned(alice, w)) ==> event(Signed(alice, w)).
+query w: bitstring; event(AcceptUnpinned(alice, w)) ==> event(Signed(alice, w)).
+
+query w: bitstring; event(AcceptPinned(alice, w)).
+
+let Publisher(ca: skey) =
+  new ek: skey;                                  (* ephemeral key *)
+  let crt = cert(alice, pk(ek), ca) in
+  new w: bitstring; event Signed(alice, h(w));
+  out(c, (w, sign(h(w), ek), crt)).
+
+let CA_for_attacker(ca: skey) =                  (* OIDC login as mallory *)
+  in(c, k: pkey); out(c, cert(mallory, k, ca)).
+
+let VerifierPinned(pca: pkey) =
+  in(c, (w: bitstring, s: bitstring, crt: bitstring));
+  let (id: bitstring, k: pkey) = checkcert(crt, pca) in
+  if id = alice then
+  if checksign(s, k) = h(w) then event AcceptPinned(alice, h(w)).
+
+let VerifierUnpinned(pca: pkey) =
+  in(c, (w: bitstring, s: bitstring, crt: bitstring));
+  let (id: bitstring, k: pkey) = checkcert(crt, pca) in
+  if checksign(s, k) = h(w) then event AcceptUnpinned(alice, h(w)).
+
+process
+  new ca: skey; out(c, pk(ca));
+  ( (!Publisher(ca)) | (!CA_for_attacker(ca)) | (!VerifierPinned(pk(ca))) | (!VerifierUnpinned(pk(ca))) )

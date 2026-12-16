@@ -1,0 +1,22 @@
+{
+  "label": "pv-oms_p3_stateless-r1",
+  "started_utc": "2026-11-04T03:26:18.048307+00:00",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/proverif2.05/proverif",
+    "/home/user/workspace/OMS-Reproduction-20261104/baseline/models/proverif/oms_p3_stateless.pv"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "limit_s": 45,
+  "wall_s": 0.007640781997906743,
+  "results": [
+    {
+      "query": "not event(Install(exp))",
+      "verdict": "false"
+    },
+    {
+      "query": "event(Release(v1[],w1_1))@t1 && event(Release(v2[],w2_1))@t2 && event(Install(w2_1))@t3 && event(Install(w1_1))@t4 ==> t3 > t4",
+      "verdict": "false"
+    }
+  ]
+}

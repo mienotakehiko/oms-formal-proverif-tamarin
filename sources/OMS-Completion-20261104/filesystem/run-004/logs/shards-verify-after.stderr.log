@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 224, in api
+    value = fn()
+            ^^^^
+  File "/home/user/workspace/OMS-Completion-20261104/filesystem/runner.py", line 296, in <lambda>
+    _, rec = api(label, lambda: config.verify(folder, sig))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/audit-env/lib/python3.12/site-packages/model_signing/verifying.py", line 124, in verify
+    raise ValueError(f"Signature mismatch: {diff_message}")
+ValueError: Signature mismatch: ["Hash mismatch for 'tokenizer.json:192:251': Expected 'Digest(algorithm='sha256-sharded-64', digest_value=b'\\x05J,\\xc6\\xc5\\x9d\\x8e\\x9e,`\\x85\\xf6\\x9a~w\\x82a5\\x8a\\xc8X\\x97Nz!\\xaa\\xb75~\\xc3\\x00\\xc1')', Actual 'Digest(algorithm='sha256-sharded-64', digest_value=b'\\x7f0)~\\x97\\x0e\\xe32\\x88LN\\xaf\\xab\\xd8t\\xed\\x81\\xb9\\x9c\\xa8c\\x82~<\\xe6(\\xf6\\xfa\\xaa\\xeeYF')'"]

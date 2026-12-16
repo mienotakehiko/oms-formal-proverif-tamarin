@@ -1,0 +1,32 @@
+theory P3_Linked_Sources
+begin
+builtins: signing
+/* Same state/message rules as p3_linked_tokens; only action instrumentation.
+   Fresh successors, no publisher fork, no crash/reset. Not disk durability. */
+rule Init:
+ [ Fr(~sk) ] --[ Init(), Born(pk(~sk),'zero') ]->
+ [ Pub(~sk,'zero'), Hwm(pk(~sk),'zero'), Out(pk(~sk)) ]
+rule Publish:
+ [ Pub(sk,prev), Fr(~next), In(c) ]
+ --[ Issued(pk(sk),prev,~next,c), Signed(sk,<prev,~next,c>) ]->
+ [ Pub(sk,~next), Out(<prev,~next,c,sign(<prev,~next,c>,sk)>) ]
+rule Install:
+ [ Hwm(p,prev), In(<prev,next,c,s>) ]
+ --[ Eq(verify(s,<prev,next,c>,p),true), Installed(p,prev,next,c),
+     Born(p,next), Used(p,prev) ]-> [ Hwm(p,next) ]
+restriction Eq: "All x y #i. Eq(x,y)@i ==> x=y"
+restriction Once: "All #i #j. Init()@i & Init()@j ==> #i=#j"
+lemma issued_unique [reuse]:
+ "All p a b c q d e #i #j. Issued(p,a,b,c)@i & Issued(q,d,b,e)@j ==> #i=#j"
+lemma issued_nonzero [reuse]:
+ "All p a b c #i. Issued(p,a,b,c)@i ==> not (b='zero')"
+lemma issued_outgoing_unique [reuse]:
+ "All p a b c d e #i #j. Issued(p,a,b,c)@i & Issued(p,a,d,e)@j ==> #i=#j"
+lemma issued_edge_order [reuse]:
+ "All p a b c d e #i #j. Issued(p,a,b,c)@i & Issued(p,b,d,e)@j ==> #i<#j"
+lemma issued_immediate_predecessor_last [reuse,use_induction]:
+ "All p a b c x y d #v #u. Issued(p,a,b,c)@v & Issued(p,x,y,d)@u & #u<#v ==> (Ex z e #w. Issued(p,z,a,e)@w & (#u=#w | #u<#w) & #w<#v)"
+lemma adjacent_issue_no_between [reuse,use_induction]:
+ "All p a b c d e x y f #w #v #u. Issued(p,a,b,c)@w & Issued(p,b,d,e)@v & Issued(p,x,y,f)@u ==> not (#w<#u & #u<#v)"
+
+end

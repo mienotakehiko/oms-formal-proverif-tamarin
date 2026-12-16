@@ -1,0 +1,14 @@
+[
+  "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+  "/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/models/linked-full-ordered.spthy",
+  "--prove",
+  "--with-maude=/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude",
+  "--heuristic=s",
+  "--bound=18",
+  "--output=/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/runs/03-linked-full-ordered/proof.spthy",
+  "--output-json=/home/user/workspace/OMS-P3-PrefixClosure-20261106/proof/runs/03-linked-full-ordered/traces.json",
+  "+RTS",
+  "-N1",
+  "-M650m",
+  "-RTS"
+]

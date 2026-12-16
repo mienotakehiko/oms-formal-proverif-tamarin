@@ -1,0 +1,8 @@
+{"started_at": "2026-11-04T06:02:35.666946+00:00", "method": "GET", "url": "https://tuf-repo-cdn.sigstore.dev/14.root.json", "status_code": 200, "elapsed_seconds": 0.12442353399819694}
+{"started_at": "2026-11-04T06:02:35.794072+00:00", "method": "GET", "url": "https://tuf-repo-cdn.sigstore.dev/15.root.json", "status_code": 200, "elapsed_seconds": 0.01694546999715385}
+{"started_at": "2026-11-04T06:02:35.814853+00:00", "method": "GET", "url": "https://tuf-repo-cdn.sigstore.dev/16.root.json", "status_code": 200, "elapsed_seconds": 0.013723243999265833}
+{"started_at": "2026-11-04T06:02:35.832185+00:00", "method": "GET", "url": "https://tuf-repo-cdn.sigstore.dev/17.root.json", "status_code": 404, "elapsed_seconds": 0.0374688480005716}
+{"started_at": "2026-11-04T06:02:35.870943+00:00", "method": "GET", "url": "https://tuf-repo-cdn.sigstore.dev/timestamp.json", "status_code": 200, "elapsed_seconds": 0.1495523849989695}
+{"started_at": "2026-11-04T06:02:36.021643+00:00", "method": "GET", "url": "https://tuf-repo-cdn.sigstore.dev/166.snapshot.json", "status_code": 200, "elapsed_seconds": 0.014927665000868728}
+{"started_at": "2026-11-04T06:02:36.037824+00:00", "method": "GET", "url": "https://tuf-repo-cdn.sigstore.dev/14.targets.json", "status_code": 200, "elapsed_seconds": 0.015798811997228768}
+{"started_at": "2026-11-04T06:02:36.055732+00:00", "method": "GET", "url": "https://tuf-repo-cdn.sigstore.dev/targets/6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66.trusted_root.json", "status_code": 200, "elapsed_seconds": 0.014721078998263692}

@@ -1,0 +1,56 @@
+{
+  "finished": {
+    "utc": "2026-11-04T09:41:32.865762+00:00",
+    "jst": "2026-11-04T18:41:32.865762+09:00"
+  },
+  "archive_entries": 24,
+  "archive_bytes_uncompressed": 26381,
+  "excluded": [],
+  "original_zip_and_kit_unchanged": true,
+  "author_s1_s5_logs_complete": true,
+  "baseline_accepted": true,
+  "independent_results": [
+    {
+      "test": "S1-valid",
+      "rc": 0,
+      "category": "accepted-cryptographic-verification"
+    },
+    {
+      "test": "S2-wrong-identity",
+      "rc": 1,
+      "category": "identity-policy-rejection"
+    },
+    {
+      "test": "S3-wrong-issuer",
+      "rc": 1,
+      "category": "issuer-policy-rejection"
+    },
+    {
+      "test": "S4-changed-listed-bytes",
+      "rc": 1,
+      "category": "fixture-digest-mismatch"
+    },
+    {
+      "test": "S5-missing-log-evidence",
+      "rc": 1,
+      "category": "bundle-structural-parse-rejection-not-cryptographic-log-test"
+    },
+    {
+      "test": "S6-changed-inclusion-proof",
+      "rc": 1,
+      "category": "cryptographic-merkle-inclusion-rejection"
+    }
+  ],
+  "additional_author_measurement_required_for_requested_S1_S5": false,
+  "optional_followup": [
+    "著者実行時刻の厳密な開始・終了が必要なら、署名せず既存bundle/fixtureをverifyのみで再計測",
+    "ログ証拠の暗号的な改変拒否を著者環境でも示す場合は追加S6を実行"
+  ],
+  "limitations": [
+    "期待ID/issuerはZIP内の指定ポリシー由来であり、ZIP外の著者本人性を独立認証したものではない",
+    "秘密情報検査はパターンとファイル名による検査であり、あらゆる秘匿形式の不存在を証明しない",
+    "全stdout/stderrとcmdは保存するが個人メールは伏せる。再実行時はローカルexpected-policy.jsonを読む",
+    "公開操作・署名・OIDC認証は未実行。公開用アーカイブも作成しない",
+    "trust root警告の原因確定や外部ログへの直接照会、継続監視、侵害検知は本検証の範囲外"
+  ]
+}

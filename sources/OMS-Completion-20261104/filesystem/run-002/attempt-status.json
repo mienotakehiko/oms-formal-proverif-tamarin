@@ -1,0 +1,10 @@
+{
+  "status": "aborted_configuration_error",
+  "process_exit_code": 1,
+  "failed_stage": "symlink-target-content fixture signing",
+  "exception": "ValueError: Cannot use tokenizer.json because it is a symlink",
+  "cause": "use_file_serialization(allow_symlinks=True) does not set Config._allow_symlinks, which hash() applies to serializer",
+  "security_rejection_of_mutation_case": false,
+  "source_lines": "hashing.py:144,179,311-319,426-429",
+  "correction": "Explicit set_allow_symlinks(True) for own symlink fixtures on signing and path verification; retry run-003. Partial logs preserved."
+}

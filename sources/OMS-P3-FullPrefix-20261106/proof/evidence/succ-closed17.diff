@@ -1,0 +1,16 @@
+--- /home/user/workspace/OMS-P3-EqAuth-20261106/proof/models/10-succ-induct13.spthy
++++ succ-closed17.spthy
+@@ -44,4 +44,13 @@
+  "Ex p a b c #i #j #k. Installed(p,'zero',a,'shared')@i &
+  Installed(p,a,b,'shared')@j & Installed(p,b,c,'shared')@k & #i<#j & #j<#k"
+ 
++lemma issued_predecessor [reuse,use_induction]:
++ "All p a b c #i. Issued(p,a,b,c)@i ==> a='zero' | (Ex x d #j. Issued(p,x,a,d)@j & #j<#i)"
++lemma prefix_predecessor [reuse]:
++ "All p x a d b c #u #i. Issued(p,x,a,d)@u & Installed(p,a,b,c)@i ==> (Ex #k. Installed(p,x,a,d)@k & #k<#i)"
++lemma one_issued_per_time:
++ "All p a b c d e f #i. Issued(p,a,b,c)@i & Issued(p,d,e,f)@i ==> a=d & b=e & c=f"
++lemma one_installed_per_time:
++ "All p a b c d e f #i. Installed(p,a,b,c)@i & Installed(p,d,e,f)@i ==> a=d & b=e & c=f"
++
+ end

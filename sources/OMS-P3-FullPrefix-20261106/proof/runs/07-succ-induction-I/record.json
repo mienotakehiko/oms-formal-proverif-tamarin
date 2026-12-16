@@ -1,0 +1,21 @@
+{
+  "label": "07-succ-induction-I",
+  "start": {
+    "UTC": "2026-11-06T03:43:12.858394+00:00",
+    "JST": "2026-11-06T12:43:12.858394+09:00"
+  },
+  "end": {
+    "UTC": "2026-11-06T03:43:57.890724+00:00",
+    "JST": "2026-11-06T12:43:57.890724+09:00"
+  },
+  "elapsed_seconds": 45.03197051300231,
+  "returncode": -15,
+  "timeout": true,
+  "model": "models/succ-full.spthy",
+  "sha256": "e5fa3d2a2a2ce9dc673376a2e722abdead2d307c847044105f038abf6624fa54",
+  "queries": "ALL",
+  "heuristic": "I",
+  "bound": 12,
+  "statuses": [],
+  "proof_exists": false
+}

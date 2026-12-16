@@ -1,0 +1,46 @@
+(* OMS v1.0 -- P1 with signed user-specified `ignore_paths` (Sec. 6.2, 8.4 step 4).
+   DEFAULT (strict) verifier: unlisted files fail verification EXCEPT files under
+   excluded paths. The exclusion list is itself signed (serialization.ignore_paths),
+   so the attacker cannot extend it -- but may place content under an excluded path
+   that the publisher chose to exclude (e.g. a cache / local-config directory that a
+   loader or plugin still reads). *)
+
+free c: channel.
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+fun h(bitstring): bitstring.
+
+free n1, n2, ign: bitstring.            (* ign: a path listed in ignore_paths *)
+
+event Signed(bitstring, bitstring).
+event Release(bitstring, bitstring).
+event Load(bitstring, bitstring).
+event LoadSet(bitstring, bitstring).
+
+query n: bitstring, x: bitstring; event(Load(n, x)) ==> event(Signed(n, x)).
+query x: bitstring, y: bitstring; event(LoadSet(x, y)) ==> event(Release(x, y)).
+
+query x: bitstring, y: bitstring; event(LoadSet(x, y)).
+
+let Publisher(sk: skey) =
+  new w1: bitstring; new w2: bitstring;
+  event Signed(n1, w1); event Signed(n2, w2); event Release(w1, w2);
+  let manifest = (((n1, h(w1)), (n2, h(w2))), ign) in
+  out(c, (sign(manifest, sk), manifest, w1, w2)).
+
+let Verifier(pkP: pkey) =
+  in(c, (s: bitstring, fa: bitstring, ca: bitstring, fb: bitstring, cb: bitstring,
+         fx: bitstring, cx: bitstring));
+  let (((m1: bitstring, d1: bitstring), (m2: bitstring, d2: bitstring)), ip: bitstring) = checksign(s, pkP) in
+  if fa = m1 && h(ca) = d1 && fb = m2 && h(cb) = d2 then
+  if m1 = n1 && m2 = n2 then
+  if fx = ip then                        (* strict mode: only excluded paths may be unlisted *)
+  event Load(fa, ca); event Load(fb, cb); event LoadSet(ca, cb);
+  event Load(fx, cx).
+
+process
+  new sk: skey; out(c, pk(sk));
+  ( (!Publisher(sk)) | (!Verifier(pk(sk))) )

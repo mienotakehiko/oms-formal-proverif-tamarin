@@ -1,0 +1,27 @@
+tool,model,query,expected
+proverif,oms_p1_strict.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true
+proverif,oms_p1_strict.pv,"event(LoadSet(x,y)) ==> event(Release(x,y))",true
+proverif,oms_p1_ignore_unsigned.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false
+proverif,oms_p1_ignore_unsigned.pv,"event(LoadSet(x,y)) ==> event(Release(x,y))",true
+proverif,oms_p1_ignore_unsigned_fixed.pv,"event(Load(n,x)) ==> event(Signed(n,x))",true
+proverif,oms_p1_ignore_paths.pv,"event(Load(n,x)) ==> event(Signed(n,x))",false
+proverif,oms_p2_identity.pv,"event(AcceptPinned(alice[],w_3)) ==> event(Signed(alice[],w_3))",true
+proverif,oms_p2_identity.pv,"event(AcceptUnpinned(alice[],w_3)) ==> event(Signed(alice[],w_3))",false
+proverif,oms_p4_tlog.pv,event(AcceptSigstore(d_1)) ==> event(Logged(d_1)),true
+proverif,oms_p4_tlog.pv,event(AcceptKey(d_1)) ==> event(Logged(d_1)),false
+tamarin,oms_p1_ignore_unsigned.spthy,p1_coverage_strict,verified
+tamarin,oms_p1_ignore_unsigned.spthy,p1_coverage_ignore_unsigned,falsified
+tamarin,oms_p3_base_final.spthy,rollback_resistance,falsified
+tamarin,oms_p3_base_final.spthy,install_authentic,verified
+tamarin,oms_p3_ablA.spthy,rollback_resistance,falsified
+tamarin,oms_p3_ablB.spthy,rollback_resistance,falsified
+tamarin,oms_p3_fixed_final.spthy,rollback_resistance,verified
+tamarin,oms_p4_tlog.spthy,p4_detectable_sigstore,verified
+tamarin,oms_p4_tlog.spthy,p4_detectable_key,falsified
+tamarin,oms_p4_tlog.spthy,p2_auth_unless_compromised,verified
+tamarin,oms_p1_inductive.spthy,exec_k2,verified
+tamarin,oms_p1_inductive.spthy,walk_suffix,verified
+tamarin,oms_p1_inductive.spthy,walk_same_release,verified
+tamarin,oms_p1_inductive.spthy,p1_coverage_any_k,verified
+tamarin,oms_p1_inductive.spthy,p1_no_mix_and_match_any_k,verified
+tamarin,oms_p1_inductive.spthy,p1_coverage_ignore_unsigned_any_k,falsified

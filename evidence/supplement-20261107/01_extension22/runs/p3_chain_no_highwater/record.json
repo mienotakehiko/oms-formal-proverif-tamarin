@@ -1,0 +1,53 @@
+{
+  "mode": "execute",
+  "record": "sources/OMS-Completion-20261104/formal/runs/p3_chain_no_highwater/record.json",
+  "model_sha256": "df22dfc384faa93c508d55c02859d85fc6a9c11c29e449eeb5fb3cb563969e14",
+  "argv": [
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_chain_no_highwater.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/p3_chain_no_highwater/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/p3_chain_no_highwater/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "recorded_limit_s": 90,
+  "recorded_result_not_reestablished": true,
+  "started_utc": "2026-11-07T01:57:17.487920+00:00",
+  "command": [
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_chain_no_highwater.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/p3_chain_no_highwater/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/p3_chain_no_highwater/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "launched_command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/author/oms-extension-check/batch22/runs/p3_chain_no_highwater/resources.txt",
+    "/home/author/oms-cold-check/tools-B-full/tamarin/tamarin-prover",
+    "--with-maude=/home/author/oms-cold-check/tools-B-full/maude/maude",
+    "--prove",
+    "/home/author/oms-cold-check/repo-B/sources/OMS-Completion-20261104/formal/models/p3_chain_no_highwater.spthy",
+    "--output=/home/author/oms-extension-check/batch22/runs/p3_chain_no_highwater/proof.spthy",
+    "--output-json=/home/author/oms-extension-check/batch22/runs/p3_chain_no_highwater/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "tool_sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_s": 0.6183186939999814,
+  "status": "unclassified; inspect full output; no automatic safety verdict"
+}

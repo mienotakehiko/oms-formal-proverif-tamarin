@@ -1,0 +1,48 @@
+theory OMS_P4_TransparencyLog
+begin
+/* P4: after the publisher key is compromised, is every model accepted under
+   that key recorded in the append-only transparency log (and hence detectable
+   by the publisher's monitor)? Sigstore mode requires a log entry
+   (tlogEntries MUST, Sec. 4.1); key mode does not. */
+builtins: signing, hashing
+
+rule Setup:
+    [ Fr(~sk) ] --[ OnlyOnce('pub') ]-> [ !Ltk($P, ~sk), !Pk($P, pk(~sk)), Out(pk(~sk)) ]
+
+rule Publish:
+    [ !Ltk(P, sk), Fr(~w) ] --[ Published(P, h(~w)) ]-> [ Out(<~w, sign(h(~w), sk)>) ]
+
+rule Compromise:
+    [ !Ltk(P, sk) ] --[ Compromised(P) ]-> [ Out(sk) ]
+
+/* honest append-only log: accepts any correctly signed entry */
+rule Log_Append:
+    [ !Pk(P, pkP), In(<d, s>) ]
+  --[ Eq(verify(s, d, pkP), true), Logged(P, d) ]->
+    [ !LogEntry(P, d, s) ]
+
+rule Verify_Sigstore:
+    [ !Pk(P, pkP), !LogEntry(P, h(w), s), In(<w, s>) ]
+  --[ Eq(verify(s, h(w), pkP), true), AcceptSig(P, h(w)) ]-> [ ]
+
+rule Verify_Key:
+    [ !Pk(P, pkP), In(<w, s>) ]
+  --[ Eq(verify(s, h(w), pkP), true), AcceptKey(P, h(w)) ]-> [ ]
+
+restriction Eq: "All x y #i. Eq(x,y)@i ==> x = y"
+restriction OnlyOnce: "All x #i #j. OnlyOnce(x)@i & OnlyOnce(x)@j ==> #i = #j"
+
+lemma exec_sigstore: exists-trace
+  "Ex P d #i. AcceptSig(P, d)@i"
+
+/* P4: acceptance implies the statement was published by P, or it is in the log */
+lemma p4_detectable_sigstore:
+  "All P d #i. AcceptSig(P, d)@i ==> (Ex #j. Logged(P, d)@j & #j < #i)"
+lemma p4_detectable_key:
+  "All P d #i. AcceptKey(P, d)@i ==> (Ex #j. Logged(P, d)@j & #j < #i)"
+
+/* P2 under compromise: without compromise, accepted => published */
+lemma p2_auth_unless_compromised:
+  "All P d #i. AcceptKey(P, d)@i ==>
+     (Ex #j. Published(P, d)@j & #j < #i) | (Ex #k. Compromised(P)@k & #k < #i)"
+end

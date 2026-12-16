@@ -1,0 +1,2 @@
+The OrderedVocab you are attempting to save contains holes for indices [1], your vocabulary could be corrupted !
+{"version":"1.0","truncation":null,"padding":null,"added_tokens":[],"normalizer":null,"pre_tokenizer":{"type":"Whitespace"},"post_processor":null,"decoder":null,"model":{"type":"WordLevel","vocab":{"[UNK]":0,"hello":2},"unk_token":"[UNK]"}}

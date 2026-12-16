@@ -1,0 +1,40 @@
+{
+  "start": {
+    "UTC": "2026-11-06T03:40:55.891615+00:00",
+    "JST": "2026-11-06T12:40:55.891615+09:00"
+  },
+  "files": [
+    {
+      "path": "/home/user/workspace/OMS-P3-EqAuth-20261106/proof/models/06-linked-full13.spthy",
+      "sha256": "747a4df20385119b0d740b17c2f746601a4f799e1d8bee57a571078eea3a4551"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-EqAuth-20261106/proof/models/10-succ-induct13.spthy",
+      "sha256": "5f045424d30368d71c665da64429644aa1952bd3966d73464dc602b2fe5326f1"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-Bridge-20261106/mapping/厳密証明.md",
+      "sha256": "fdae83b7db23aeab02dc443596e9cae09fedb6c01d5146424256aa85063f0320"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-Bridge-20261106/mapping/引継ぎ式.spthy.inc",
+      "sha256": "1f1dc231a8913769b9de1776215bfd146d759e45fd44040bd6a28cbb9df35376"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-Bridge-20261106/direct/models/normalized_closed13.spthy",
+      "sha256": "5d400c76035e8a92fd5ece5f352dc62079a644bec0743db4c79ab300be2bde4e"
+    },
+    {
+      "path": "/home/user/workspace/OMS-P3-Bridge-20261106/direct/結果.md",
+      "sha256": "0d235bdf647db30d401b7e598f8c91c427e8c3a5fff628ea24a21763f245235b"
+    },
+    {
+      "path": "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+      "sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9"
+    },
+    {
+      "path": "/home/user/workspace/OMS-Reproduction-20261104/tools/maude351/maude",
+      "sha256": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+    }
+  ]
+}

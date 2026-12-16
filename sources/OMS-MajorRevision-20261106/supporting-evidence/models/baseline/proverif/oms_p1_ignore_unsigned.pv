@@ -1,0 +1,47 @@
+(* OMS v1.0 -- P1 manifest integrity / coverage.
+   Configuration: verifier with --ignore-unsigned-files (Sec. 8.5):
+   "MUST still verify all files listed in resources but MUST NOT reject
+   the model for containing additional unlisted files."
+   Deployment assumption: the model loader reads the files present in
+   the directory (e.g. config / tokenizer / remote-code files looked up
+   by name), not only those listed in the signed manifest. *)
+
+free c: channel.
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+fun h(bitstring): bitstring.
+
+free n1, n2: bitstring.
+
+event Signed(bitstring, bitstring).
+event Release(bitstring, bitstring).
+event Load(bitstring, bitstring).
+event LoadSet(bitstring, bitstring).
+
+query n: bitstring, x: bitstring; event(Load(n, x)) ==> event(Signed(n, x)).
+query x: bitstring, y: bitstring; event(LoadSet(x, y)) ==> event(Release(x, y)).
+
+query x: bitstring, y: bitstring; event(LoadSet(x, y)).
+
+let Publisher(sk: skey) =
+  new w1: bitstring; new w2: bitstring;
+  event Signed(n1, w1); event Signed(n2, w2); event Release(w1, w2);
+  let manifest = ((n1, h(w1)), (n2, h(w2))) in
+  out(c, (sign(manifest, sk), manifest, w1, w2)).
+
+let Verifier(pkP: pkey) =
+  in(c, (s: bitstring, fa: bitstring, ca: bitstring, fb: bitstring, cb: bitstring,
+         fx: bitstring, cx: bitstring));
+  let ((m1: bitstring, d1: bitstring), (m2: bitstring, d2: bitstring)) = checksign(s, pkP) in
+  if fa = m1 && h(ca) = d1 && fb = m2 && h(cb) = d2 then
+  if m1 = n1 && m2 = n2 then
+  if fx <> m1 && fx <> m2 then          (* extra, unlisted file: tolerated *)
+  event Load(fa, ca); event Load(fb, cb); event LoadSet(ca, cb);
+  event Load(fx, cx).                    (* loader reads the whole directory *)
+
+process
+  new sk: skey; out(c, pk(sk));
+  ( (!Publisher(sk)) | (!Verifier(pk(sk))) )

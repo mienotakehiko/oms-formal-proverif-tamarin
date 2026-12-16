@@ -1,6 +1,6 @@
 # Supplement to the chapter "A Formal Analysis of OpenSSF Model Signing for the AI Model Supply Chain"
 
-Author: Takehiko Mieno, EPSON AVASYS Corporation
+Author: Takehiko Mieno, Business Development Division, EPSON AVASYS Corporation, Nagano, Japan
 
 The chapter has a limit of twenty pages. This supplement carries the details that the chapter cites as Supplement S1 to S8. Every statement here refers to saved evidence in this repository. Reading this supplement launches no prover and repeats no experiment.
 
@@ -67,22 +67,6 @@ Four upstream changes after v1.1.1 matter for the reading of the results.
 
 The recommended baseline for a reader who wants to repeat the experiments is specification v1.0 with implementation v1.1.1, plus the commit of pull request 649 for the two tests of identity policy. No model or experiment here covers a newer verification path. A study of the latest branch should first add tests for a reused configuration object, file system semantics and a model of trusted time.
 
-### Upstream state after the review date
-
-The review of upstream sources ended at the snapshot of 26 October 2026. A later reading on 15 December 2026 covered the commit history and the changelog of the main branch at commit `a8f6a4f143ac4b5da663d005f27f66b953d54dba` of 14 December 2026. Release v1.1.1 is still the latest release, both as a tag and on the Python Package Index, and the main branch still reports package version 1.1.1. Table S1b lists later changes on the main branch that touch the options and paths of this study. Its entries restate the upstream changelog and the commit subjects. No model or experiment here covers these changes.
-
-Table S1b. Changes on the upstream main branch after the review date.
-
-| Change | Date | Effect according to upstream | Relation to the chapter |
-| --- | --- | --- | --- |
-| Pull request 647, commit `89ca69d` | 30 November 2026 | Rejects signed resource paths that leave the model directory | Path handling lies outside the abstraction |
-| Pull requests 701 and 704, commits `c12cb65` and `9888566` | 6 December 2026 | Deprecate symbolic links at signing and apply the configured symbolic link policy during hashing | Symbolic links lie outside the abstraction |
-| Pull requests 703 and 733, commits `9aabbba` and `d1678fd` | 7 and 9 December 2026 | Repair tolerant verification for shard signatures and for models that consist of one file | The tolerance option behind W1 remains available |
-| Pull request 711, commit `4c02d06` | 9 December 2026 | Leaves paths that the hashing configuration excludes out of the manifest | The exclusion mechanism behind W2 remains available |
-| Pull request 652, commit `a8f6a4f` | 14 December 2026 | Raises an error for a directory that the serializer cannot list. Earlier code skipped such a directory, so verification passed although no digest covered the files below it | A coverage gap of the implementation that no symbolic model here represents |
-
-At that commit, the CLI still offers `--ignore-unsigned-files` and `--ignore-paths`, the option `--san-uri` is still optional, and a search of the source for rollback, replay, freshness and monotonic state finds no match. A study of the main branch must repeat the CLI experiments before it reuses any observation of this supplement.
-
 ## S2 Extended positioning against prior work
 
 Table S2 extends Table 1 of the chapter. An entry reports the focus of a study. A study of another protocol is not weaker because it lacks a theorem about OMS.
@@ -136,7 +120,7 @@ Table S3. Models cited by the chapter.
 | ProVerif | `oms_p4_tlog.pv` | W5 and M5: acceptance with and without a log entry | 1 | 1 | 1 |
 | ProVerif | `p1_manifest_two.pv` | Two entries, reuse of content, signed release identifier | 3 | 1 | 2 |
 | ProVerif | `p1_unique_names.pv` | Two entries, verifier rejects equal names | 2 | 0 | 1 |
-| Tamarin | `oms_p1_ignore_unsigned.spthy` | P1 for two files, strict and tolerant | 1 | 1 | 2 |
+| Tamarin | `oms_p1_ignore_unsigned.spthy` | P1a coverage for two files, strict and tolerant | 1 | 1 | 2 |
 | Tamarin | `oms_p1_inductive.spthy` | P1 for lists of any length | 13 | 1 | 1 |
 | Tamarin | `oms_p1_verify_then_load.spthy` | Consumption after strict completion | 17 | 1 | 2 |
 | Tamarin | `oms_p2_certificate_identity.spthy` | W3 and M3 with an abstract authority | 1 | 1 | 2 |
@@ -421,7 +405,7 @@ Table S10. Archived Sigstore controls and the stage that rejects.
 
 The public fixture is an existing bundle from the upstream repository. Its expected identity and issuer come from its original test and not from the certificate under test. The procedure takes the trust configuration from the production Sigstore client and blocks network access during the verification of each case.
 
-The author bundle has six archived cases, S1 to S6: acceptance of the unmodified input, rejection of a wrong identity, rejection of a wrong issuer, rejection of changed listed bytes, structural rejection of missing log entries and rejection of a changed hash in the inclusion proof. The repository withholds the author bundle, the matching model and the identity in its certificate. Substitute identities or edited bundles would not repeat the same tests, so a third party cannot rerun S1 to S6 from this repository.
+The author bundle has six archived cases: acceptance of the unmodified input, rejection of a wrong identity, rejection of a wrong issuer, rejection of changed listed bytes, structural rejection of missing log entries and rejection of a changed hash in the inclusion proof. The archived records label these cases S1 to S6, and these labels do not refer to the sections of this supplement. The repository withholds the author bundle, the matching model and the identity in its certificate. Substitute identities or edited bundles would not repeat the same tests, so a third party cannot rerun the six cases from this repository.
 
 The saved output of the trust root update contains the warning `failed to verify root`, while the historical verification reports success with exit status zero. The redacted records explain neither the cause nor the complete path of trust validation. The warning therefore proves no compromise, and the records give no ground to dismiss it. The observations establish no direct search in the log, no completeness of monitoring, no current control of the account and no correctness of the certificate and log services.
 
@@ -445,7 +429,7 @@ Table S11. Layers of evidence and their scope. Separate theories form no single 
 
 The repository keeps fixed inputs, raw records, verdicts, observations and scripts apart from the manuscript. The file `claim-evidence.csv` in this folder is the entry point for a reader of the chapter. The older index `claim-model-query-log-observation-limits.csv` at the repository root stays as historical evidence. An inventory with hashes at the root distinguishes original records from transformed or redacted copies.
 
-The repository withholds signing secrets, authentication tokens, virtual environments, tool binaries, purchased literature and private bundle inputs that identify the author. A redacted log is no unchanged cryptographic fixture, and the summaries cannot verify the withheld bundles again. A new or synthetic fixture is a different experiment and no repetition of S1 to S6.
+The repository withholds signing secrets, authentication tokens, virtual environments, tool binaries, purchased literature and private bundle inputs that identify the author. A redacted log is no unchanged cryptographic fixture, and the summaries cannot verify the withheld bundles again. A new or synthetic fixture is a different experiment and does not repeat the six archived Sigstore cases of S7.
 
 ### What a reader can repeat
 

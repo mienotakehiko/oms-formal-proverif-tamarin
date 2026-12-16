@@ -1,0 +1,39 @@
+{
+  "scope": "existing_evidence_inventory_not_execution_reconstruction",
+  "known_historical_MS_MAIN_value": "NOT_CONFIRMED",
+  "historical_CLI_SHA256": "NOT_CONFIRMED",
+  "exact_execution_timestamp": "NOT_CONFIRMED",
+  "hash_hint": null,
+  "hash_hint_matching_object_types": [],
+  "evidence_files": {
+    "script": {
+      "kind": "script",
+      "found": true,
+      "sha256": "f011fb8cb973640e7dafc9daf41da85daa5a49584a3242ffdc24882d79fa28e7",
+      "size_bytes": 6685,
+      "file_mtime_ns_current_metadata_only": 1793967402091775956
+    },
+    "results_csv": {
+      "kind": "results_csv",
+      "found": true,
+      "sha256": "f55e0294d7273d8641360686e57ef3c4539b5927d64cbe1e30e58438b82b13e7",
+      "size_bytes": 878,
+      "file_mtime_ns_current_metadata_only": 1793967409322464669
+    },
+    "E4c_log": {
+      "kind": "E4c_log",
+      "found": true,
+      "sha256": "074229a5fedec8052a798620aec2e5f6fd3dbc21e66ec7578e661e18ab5bb950",
+      "size_bytes": 170,
+      "file_mtime_ns_current_metadata_only": 1793967408354076354
+    },
+    "E4d_log": {
+      "kind": "E4d_log",
+      "found": true,
+      "sha256": "10e7c840616a72cd8cabd945d2ba46b50b87ed77b1499c8f78e5c5d43cc4b2f2",
+      "size_bytes": 23,
+      "file_mtime_ns_current_metadata_only": 1793967409240397862
+    }
+  },
+  "caution": "The E4c/E4d invocation syntax is recorded in run_m6.sh. Its $MS_MAIN is expanded only at runtime; the historical value, exact resolved CLI binary, its SHA256 at execution time, and exact execution timestamp are NOT proven by the CSV/logs or by current shell variables and file metadata. A current candidate CLI SHA is for identification only. Use contemporaneous timestamped process logs or execution-specific records if available."
+}

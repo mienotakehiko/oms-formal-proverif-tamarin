@@ -1,0 +1,11 @@
+[
+  "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+  "--prove=signature_origin",
+  "/home/user/workspace/OMS-Followup-20261104/p3/models/linked_sources.spthy",
+  "--output=/home/user/workspace/OMS-Followup-20261104/p3/runs/02-source-only/proof.spthy",
+  "--output-json=/home/user/workspace/OMS-Followup-20261104/p3/runs/02-source-only/traces.json",
+  "+RTS",
+  "-N1",
+  "-M900m",
+  "-RTS"
+]

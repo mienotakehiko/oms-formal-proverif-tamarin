@@ -1,0 +1,41 @@
+{
+  "platform": "Linux-6.18.15-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "logical_cpus": 2,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "cgroup_limit_note": "Top-level memory.max and cpu.max are not exposed in this namespace; do not assert a quota from logical CPU count or host meminfo.",
+  "prior_measurements": "Authoritative timing runs occurred earlier; this is supplemental capture, not proof of unchanged scheduling or quotas throughout all runs.",
+  "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "proc_cgroup": "0::/\n",
+  "uri_san": {
+    "head": {
+      "exit_code": 0,
+      "stdout": "1cb0e75f5794120c431c528d943a6a253b05c3b6\n",
+      "stderr": ""
+    },
+    "status": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "spec": {
+    "head": {
+      "exit_code": 0,
+      "stdout": "91bf841e8ccf97a3ed97309387e9298d1ac18ba2\n",
+      "stderr": ""
+    },
+    "status": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "binary_hashes": {
+    "tamarin-prover": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "proverif": "b4289eb3b1f07e96483f961cc99ec814afc4399333bc0b86e66005830f794bcb"
+  }
+}

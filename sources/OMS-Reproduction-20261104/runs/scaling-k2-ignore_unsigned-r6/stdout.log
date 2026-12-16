@@ -1,0 +1,223 @@
+Process 0 (that is, the initial process):
+{1}new sk: skey;
+{2}out(c, pk(sk));
+(
+    {3}!
+    {4}let sk_1: skey = sk in
+    {5}new w1: bitstring;
+    {6}new w2: bitstring;
+    {7}event Signed(n1,w1);
+    {8}event Signed(n2,w2);
+    {9}let manifest: bitstring = ((n1,h(w1)),(n2,h(w2))) in
+    {10}out(c, (sign(manifest,sk_1),w1,w2))
+) | (
+    {11}!
+    {12}let pkP: pkey = pk(sk) in
+    {13}in(c, (s: bitstring,c1: bitstring,c2: bitstring,fx: bitstring,cx: bitstring));
+    {14}let ((m1: bitstring,d1: bitstring),(m2: bitstring,d2: bitstring)) = checksign(s,pkP) in
+    {15}if ((m1 = n1) && ((h(c1) = d1) && ((m2 = n2) && (h(c2) = d2)))) then
+    {16}if ((fx ≠ n1) && (fx ≠ n2)) then
+    {17}event Load(n1,c1);
+    {18}event Load(n2,c2);
+    {19}event Load(fx,cx);
+    {20}event Accept
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new sk: skey;
+{2}out(c, pk(sk));
+(
+    {3}!
+    {5}new w1: bitstring;
+    {6}new w2: bitstring;
+    {7}event Signed(n1,w1);
+    {8}event Signed(n2,w2);
+    {9}let manifest: bitstring = ((n1,h(w1)),(n2,h(w2))) in
+    {4}let sk_1: skey = sk in
+    {10}out(c, (sign(manifest,sk_1),w1,w2))
+) | (
+    {11}!
+    {13}in(c, (s: bitstring,c1: bitstring,c2: bitstring,fx: bitstring,cx: bitstring));
+    {12}let pkP: pkey = pk(sk) in
+    {14}let ((m1: bitstring,d1: bitstring),(m2: bitstring,d2: bitstring)) = checksign(s,pkP) in
+    {15}if ((m1 = n1) && ((h(c1) = d1) && ((m2 = n2) && (h(c2) = d2)))) then
+    {16}if ((fx ≠ n1) && (fx ≠ n2)) then
+    {17}event Load(n1,c1);
+    {18}event Load(n2,c2);
+    {19}event Load(fx,cx);
+    {20}event Accept
+)
+
+-- Query event(Load(n,x)) ==> event(Signed(n,x)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Load(n,x)) ==> event(Signed(n,x))
+goal reachable: n ≠ n2[] && n ≠ n1[] && b-event(Signed(n2[],w2_1)) && b-event(Signed(n1[],w1_1)) && attacker(n) && attacker(x) -> event(Load(n,x))
+Abbreviations:
+w2_1 = w2[!1 = @sid]
+w1_1 = w1[!1 = @sid]
+
+Derivation:
+Abbreviations:
+w1_1 = w1[!1 = @sid]
+w2_1 = w2[!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(x).
+
+2. We assume as hypothesis that
+attacker(n).
+
+3. The event Signed(n1[],w1_1) may be executed at {7}.
+The event Signed(n2[],w2_1) may be executed at {8}.
+So the message (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1) may be sent to the attacker at output {10}.
+attacker((sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1)).
+
+4. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1).
+Using the function 3-proj-3-tuple the attacker may obtain w2_1.
+attacker(w2_1).
+
+5. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1).
+Using the function 2-proj-3-tuple the attacker may obtain w1_1.
+attacker(w1_1).
+
+6. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1).
+Using the function 1-proj-3-tuple the attacker may obtain sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]).
+attacker(sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[])).
+
+7. By 6, the attacker may know sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]).
+By 5, the attacker may know w1_1.
+By 4, the attacker may know w2_1.
+By 2, the attacker may know n.
+By 1, the attacker may know x.
+Using the function 5-tuple the attacker may obtain (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1,n,x).
+attacker((sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1,n,x)).
+
+8. The message (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1,n,x) that the attacker may have by 7 may be received at input {13}.
+We have n ≠ n2[] && n ≠ n1[].
+So event Load(n,x) may be executed at {19}.
+event(Load(n,x)).
+
+9. By 8, event(Load(n,x)).
+The goal is reached, represented in the following fact:
+event(Load(n,x)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk: skey creating sk_2 at {1}
+
+out(c, ~M) with ~M = pk(sk_2) at {2}
+
+new w1: bitstring creating w1_2 at {5} in copy a
+
+new w2: bitstring creating w2_2 at {6} in copy a
+
+event Signed(n1,w1_2) at {7} in copy a
+
+event Signed(n2,w2_2) at {8} in copy a
+
+out(c, (~M_1,~M_2,~M_3)) with ~M_1 = sign(((n1,h(w1_2)),(n2,h(w2_2))),sk_2), ~M_2 = w1_2, ~M_3 = w2_2 at {10} in copy a
+
+in(c, (~M_1,~M_2,~M_3,a_1,a_2)) with ~M_1 = sign(((n1,h(w1_2)),(n2,h(w2_2))),sk_2), ~M_2 = w1_2, ~M_3 = w2_2 at {13} in copy a_3
+
+event Load(n1,w1_2) at {17} in copy a_3
+
+event Load(n2,w2_2) at {18} in copy a_3
+
+event Load(a_1,a_2) at {19} in copy a_3 (goal)
+
+The event Load(a_1,a_2) is executed at {19} in copy a_3.
+A trace has been found.
+RESULT event(Load(n,x)) ==> event(Signed(n,x)) is false.
+-- Query not event(Accept) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(Accept)
+goal reachable: event(Accept)
+
+Derivation:
+Abbreviations:
+w1_1 = w1[!1 = @sid]
+w2_1 = w2[!1 = @sid]
+
+1. The attacker has some term cx_1.
+attacker(cx_1).
+
+2. The attacker has some term fx_1.
+attacker(fx_1).
+
+3. The message (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1) may be sent to the attacker at output {10}.
+attacker((sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1)).
+
+4. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1).
+Using the function 3-proj-3-tuple the attacker may obtain w2_1.
+attacker(w2_1).
+
+5. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1).
+Using the function 2-proj-3-tuple the attacker may obtain w1_1.
+attacker(w1_1).
+
+6. By 3, the attacker may know (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1).
+Using the function 1-proj-3-tuple the attacker may obtain sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]).
+attacker(sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[])).
+
+7. By 6, the attacker may know sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]).
+By 5, the attacker may know w1_1.
+By 4, the attacker may know w2_1.
+By 2, the attacker may know fx_1.
+By 1, the attacker may know cx_1.
+Using the function 5-tuple the attacker may obtain (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1,fx_1,cx_1).
+attacker((sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1,fx_1,cx_1)).
+
+8. The message (sign(((n1[],h(w1_1)),(n2[],h(w2_1))),sk[]),w1_1,w2_1,fx_1,cx_1) that the attacker may have by 7 may be received at input {13}.
+We have fx_1 ≠ n2[] && fx_1 ≠ n1[].
+So event Accept may be executed at {20}.
+event(Accept).
+
+9. By 8, event(Accept).
+The goal is reached, represented in the following fact:
+event(Accept).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk: skey creating sk_2 at {1}
+
+out(c, ~M) with ~M = pk(sk_2) at {2}
+
+new w1: bitstring creating w1_2 at {5} in copy a
+
+new w2: bitstring creating w2_2 at {6} in copy a
+
+event Signed(n1,w1_2) at {7} in copy a
+
+event Signed(n2,w2_2) at {8} in copy a
+
+out(c, (~M_1,~M_2,~M_3)) with ~M_1 = sign(((n1,h(w1_2)),(n2,h(w2_2))),sk_2), ~M_2 = w1_2, ~M_3 = w2_2 at {10} in copy a
+
+in(c, (~M_1,~M_2,~M_3,a_1,a_2)) with ~M_1 = sign(((n1,h(w1_2)),(n2,h(w2_2))),sk_2), ~M_2 = w1_2, ~M_3 = w2_2 at {13} in copy a_3
+
+event Load(n1,w1_2) at {17} in copy a_3
+
+event Load(n2,w2_2) at {18} in copy a_3
+
+event Load(a_1,a_2) at {19} in copy a_3
+
+event Accept at {20} in copy a_3 (goal)
+
+The event Accept is executed at {20} in copy a_3.
+A trace has been found.
+RESULT not event(Accept) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(Load(n,x)) ==> event(Signed(n,x)) is false.
+
+Query not event(Accept) is false.
+
+--------------------------------------------------------------
+

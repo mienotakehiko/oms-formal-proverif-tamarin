@@ -1,0 +1,33 @@
+(* OMS v1.0 -- P3 cross-check in ProVerif (stateless verifier, unbounded sessions).
+   Signed statement binds only h(w); version label is an unsigned hub tag. *)
+free c: channel.
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+fun h(bitstring): bitstring.
+free v1, v2: bitstring.
+free rel1: channel [private].
+
+event Release(bitstring, bitstring).
+event Install(bitstring).
+
+query exp: bitstring; event(Install(exp)).    (* sanity: an install is reachable *)
+
+(* P3: once w2 (v2) is installed, w1 (v1) is never installed afterwards *)
+query w1: bitstring, w2: bitstring, t1: time, t2: time, t3: time, t4: time;
+  event(Release(v1, w1))@t1 && event(Release(v2, w2))@t2 &&
+  event(Install(w2))@t3 && event(Install(w1))@t4 ==> t4 < t3.
+
+let Publisher(sk: skey) =
+  new w1: bitstring; event Release(v1, w1); out(c, (v1, w1, sign(h(w1), sk)));
+  new w2: bitstring; event Release(v2, w2); out(c, (v2, w2, sign(h(w2), sk))).
+
+let Verifier(pkP: pkey) =
+  in(c, (lab: bitstring, w: bitstring, s: bitstring));
+  if checksign(s, pkP) = h(w) then event Install(w).
+
+process
+  new sk: skey; out(c, pk(sk));
+  ( Publisher(sk) | (!Verifier(pk(sk))) )

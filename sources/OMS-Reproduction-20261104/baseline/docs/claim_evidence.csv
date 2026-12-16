@@ -1,0 +1,11 @@
+claim,source,evidence_type,boundary,status_20261104
+P1 strict fixed-size,models/proverif/oms_p1_strict.pv and results/results.csv,supplied_model_and_summary,authenticated entries and abstract loader,not_rerun
+P1 arbitrary list length,models/tamarin/oms_p1_inductive.spthy and results/expected.csv,supplied_model_and_expectations,fresh contents and per-entry Load before Accept; no raw transcript,not_rerun
+P1 unlisted-file acceptance,m6/recorded-20261102/logs/log_E1c.txt,supplied_CLI_log,no execution of added file,preserved
+P1 signed exclusion,m6/recorded-20261102/logs/log_E2a.txt,supplied_CLI_log,loader use is a separate assumption,preserved
+P2 chain-only acceptance,m6/recorded-20261102/logs/log_E4a.txt,supplied_CLI_log,shared CA certifies another signer,preserved
+P2 URI-SAN rejection,m6/recorded-20261102/logs/log_E4c.txt,supplied_CLI_log,separately pinned upstream revision,preserved
+P3 baseline replay,m6/recorded-20261102/logs/log_E3b.txt,supplied_CLI_log,stateless CLI not every deployment,preserved
+P3 ordering and state,models/tamarin/oms_p3_fixed_final.spthy and results/results.csv,supplied_model_and_summary,four two-release variants only,not_rerun
+P4 no log entries,m6/recorded-20261102/m6_results.csv,supplied_structural_observations,E5 two bundles; no theft or monitor experiment,preserved
+P4 log-requiring abstraction,models/tamarin/oms_p4_tlog.spthy and results/results.csv,supplied_model_and_summary,prior evidence not automatic detection,not_rerun

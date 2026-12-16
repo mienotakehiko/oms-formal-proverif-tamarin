@@ -1,0 +1,8 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory P3_Linked_Tokens] Theory loaded
+[Theory P3_Linked_Tokens] Theory translated
+[Theory P3_Linked_Tokens] Derivation checks started
+[Theory P3_Linked_Tokens] Derivation checks ended
+[Theory P3_Linked_Tokens] Theory closed

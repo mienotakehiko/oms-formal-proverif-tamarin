@@ -1,0 +1,14 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/author/oms-cold-check/repo-B/sources/OMS-Followup-20261104/p3/models/policy_disabled.spthy
+
+  output:          /home/author/oms-extension-check/batch22/runs/08-policy-disabled/proof.spthy
+  processing time: 0.79s
+  
+  honest_two (exists-trace): verified (10 steps)
+  no_reinstall (all-traces): falsified - found trace (9 steps)
+  no_revisit (all-traces): falsified - found trace (10 steps)
+
+==============================================================================

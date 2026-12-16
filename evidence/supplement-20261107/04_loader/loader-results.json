@@ -1,0 +1,190 @@
+{
+  "tokenizers_version": "0.22.1",
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [GCC 13.3.0]",
+  "records": [
+    {
+      "label": "keygen",
+      "command": [
+        "openssl",
+        "ecparam",
+        "-name",
+        "prime256v1",
+        "-genkey",
+        "-noout",
+        "-out",
+        "/home/author/oms-impl-check/loader/private-loader-work/private.pem"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "public",
+      "command": [
+        "openssl",
+        "ec",
+        "-in",
+        "/home/author/oms-impl-check/loader/private-loader-work/private.pem",
+        "-pubout",
+        "-out",
+        "/home/author/oms-impl-check/loader/private-loader-work/public.pem"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "unlisted-sign",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/model_signing",
+        "sign",
+        "key",
+        "/home/author/oms-impl-check/loader/private-loader-work/unlisted",
+        "--private_key",
+        "/home/author/oms-impl-check/loader/private-loader-work/private.pem",
+        "--signature",
+        "/home/author/oms-impl-check/loader/private-loader-work/unlisted.sig"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "unlisted-strict",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/model_signing",
+        "verify",
+        "key",
+        "/home/author/oms-impl-check/loader/private-loader-work/unlisted",
+        "--signature",
+        "/home/author/oms-impl-check/loader/private-loader-work/unlisted.sig",
+        "--public_key",
+        "/home/author/oms-impl-check/loader/private-loader-work/public.pem"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "unlisted-permissive",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/model_signing",
+        "verify",
+        "key",
+        "/home/author/oms-impl-check/loader/private-loader-work/unlisted",
+        "--signature",
+        "/home/author/oms-impl-check/loader/private-loader-work/unlisted.sig",
+        "--public_key",
+        "/home/author/oms-impl-check/loader/private-loader-work/public.pem",
+        "--ignore_unsigned_files"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "unlisted-load",
+      "outcome": "loaded",
+      "loader": "tokenizers.Tokenizer.from_file",
+      "ids": [
+        2
+      ],
+      "sha256": "ccce8aed4f1171b0ab23b9b0603344133d4a697c22fdecfdc5ad5ba61b42d4de",
+      "listed": false
+    },
+    {
+      "label": "unlisted-guarded",
+      "outcome": "blocked-before-load",
+      "reason": "required tokenizer.json outside authenticated file manifest"
+    },
+    {
+      "label": "excluded-sign",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/model_signing",
+        "sign",
+        "key",
+        "/home/author/oms-impl-check/loader/private-loader-work/excluded",
+        "--private_key",
+        "/home/author/oms-impl-check/loader/private-loader-work/private.pem",
+        "--signature",
+        "/home/author/oms-impl-check/loader/private-loader-work/excluded.sig",
+        "--ignore-paths",
+        "/home/author/oms-impl-check/loader/private-loader-work/excluded/tokenizer.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "excluded-default",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/model_signing",
+        "verify",
+        "key",
+        "/home/author/oms-impl-check/loader/private-loader-work/excluded",
+        "--signature",
+        "/home/author/oms-impl-check/loader/private-loader-work/excluded.sig",
+        "--public_key",
+        "/home/author/oms-impl-check/loader/private-loader-work/public.pem"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "excluded-load",
+      "outcome": "loaded",
+      "loader": "tokenizers.Tokenizer.from_file",
+      "ids": [
+        2
+      ],
+      "sha256": "ccce8aed4f1171b0ab23b9b0603344133d4a697c22fdecfdc5ad5ba61b42d4de",
+      "listed": false
+    },
+    {
+      "label": "excluded-guarded",
+      "outcome": "blocked-before-load",
+      "reason": "required tokenizer.json outside authenticated file manifest"
+    },
+    {
+      "label": "listed-sign",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/model_signing",
+        "sign",
+        "key",
+        "/home/author/oms-impl-check/loader/private-loader-work/listed",
+        "--private_key",
+        "/home/author/oms-impl-check/loader/private-loader-work/private.pem",
+        "--signature",
+        "/home/author/oms-impl-check/loader/private-loader-work/listed.sig"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "listed-baseline",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/model_signing",
+        "verify",
+        "key",
+        "/home/author/oms-impl-check/loader/private-loader-work/listed",
+        "--signature",
+        "/home/author/oms-impl-check/loader/private-loader-work/listed.sig",
+        "--public_key",
+        "/home/author/oms-impl-check/loader/private-loader-work/public.pem"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "listed-baseline-load",
+      "outcome": "loaded",
+      "loader": "tokenizers.Tokenizer.from_file",
+      "ids": [
+        1
+      ],
+      "sha256": "6f4ee61adec5de2f248994c0953d4aae9650a033283c65f05336b1f0532d8611",
+      "listed": true
+    },
+    {
+      "label": "listed-modified",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/model_signing",
+        "verify",
+        "key",
+        "/home/author/oms-impl-check/loader/private-loader-work/listed",
+        "--signature",
+        "/home/author/oms-impl-check/loader/private-loader-work/listed.sig",
+        "--public_key",
+        "/home/author/oms-impl-check/loader/private-loader-work/public.pem",
+        "--ignore_unsigned_files"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "scope": "Local Tokenizers library, whole-file serialization, stable files; no model inference, custom-code execution, shard, symlink or TOCTOU guarantee. Manifest decoded only after successful OMS verification. The guard demonstrates a required-file allow-list, not arbitrary loader confinement."
+}

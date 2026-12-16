@@ -1,0 +1,1449 @@
+{
+  "status": "completed",
+  "run_id": "run-001",
+  "cases": [
+    {
+      "case": "stable",
+      "prediction": "path verify succeeds; bound snapshot yields [1]",
+      "observation": {
+        "ids": [
+          1
+        ],
+        "consumed_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+        "loader": "Tokenizer.from_str",
+        "tokenizers_version": "0.22.1"
+      },
+      "checks_passed": true
+    },
+    {
+      "case": "overwrite",
+      "prediction": "verify A; mutate; from_file [2] despite equal pre/post hashes; early bound from_str [1]; late binding and reverify reject",
+      "observation": {
+        "path_loader": {
+          "ids": [
+            2
+          ],
+          "before": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+          "after": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+          "loader": "Tokenizer.from_file",
+          "tokenizers_version": "0.22.1"
+        },
+        "early_snapshot": {
+          "ids": [
+            1
+          ],
+          "consumed_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+          "loader": "Tokenizer.from_str",
+          "tokenizers_version": "0.22.1"
+        },
+        "late_binding": {
+          "label": "overwrite-late-snapshot-binding",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "snapshot digest mismatch against authenticated tokenizer.json",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 377, in <lambda>\n    late_reject = rejected(mutation + '-late-snapshot-binding', lambda: bind_snapshot(target.read_bytes(), manifest), 'snapshot digest mismatch')\n                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 128, in bind_snapshot\n    raise GuardRejected('snapshot digest mismatch against authenticated tokenizer.json')\nGuardRejected: snapshot digest mismatch against authenticated tokenizer.json\n",
+          "start_ns": 1793967487663871105,
+          "end_ns": 1793967487664634507
+        },
+        "path_reverification": {
+          "label": "overwrite-verify-after",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "ValueError",
+          "message": "Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 300, in <lambda>\n    _, rec = api(label, lambda: config.verify(folder, sig))\n                                ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 124, in verify\n    raise ValueError(f\"Signature mismatch: {diff_message}\")\nValueError: Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']\n",
+          "start_ns": 1793967487665283986,
+          "end_ns": 1793967487667965457
+        },
+        "nofollow": null
+      },
+      "timeline": [
+        {
+          "event": "verify_and_bind_A",
+          "ns": 1793967487511506482,
+          "sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc"
+        },
+        {
+          "event": "local_fixture_mutated_to_B",
+          "ns": 1793967487511626815,
+          "before_inode": 623162,
+          "after_inode": 623162,
+          "symlink": null
+        },
+        {
+          "event": "loads_and_recheck_finished",
+          "ns": 1793967487668518125
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "case": "atomic-replace",
+      "prediction": "verify A; mutate; from_file [2] despite equal pre/post hashes; early bound from_str [1]; late binding and reverify reject",
+      "observation": {
+        "path_loader": {
+          "ids": [
+            2
+          ],
+          "before": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+          "after": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+          "loader": "Tokenizer.from_file",
+          "tokenizers_version": "0.22.1"
+        },
+        "early_snapshot": {
+          "ids": [
+            1
+          ],
+          "consumed_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+          "loader": "Tokenizer.from_str",
+          "tokenizers_version": "0.22.1"
+        },
+        "late_binding": {
+          "label": "atomic-replace-late-snapshot-binding",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "snapshot digest mismatch against authenticated tokenizer.json",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 377, in <lambda>\n    late_reject = rejected(mutation + '-late-snapshot-binding', lambda: bind_snapshot(target.read_bytes(), manifest), 'snapshot digest mismatch')\n                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 128, in bind_snapshot\n    raise GuardRejected('snapshot digest mismatch against authenticated tokenizer.json')\nGuardRejected: snapshot digest mismatch against authenticated tokenizer.json\n",
+          "start_ns": 1793967487814765613,
+          "end_ns": 1793967487815244522
+        },
+        "path_reverification": {
+          "label": "atomic-replace-verify-after",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "ValueError",
+          "message": "Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 300, in <lambda>\n    _, rec = api(label, lambda: config.verify(folder, sig))\n                                ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 124, in verify\n    raise ValueError(f\"Signature mismatch: {diff_message}\")\nValueError: Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']\n",
+          "start_ns": 1793967487815914022,
+          "end_ns": 1793967487818387003
+        },
+        "nofollow": null
+      },
+      "timeline": [
+        {
+          "event": "verify_and_bind_A",
+          "ns": 1793967487674215084,
+          "sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc"
+        },
+        {
+          "event": "local_fixture_mutated_to_B",
+          "ns": 1793967487674518650,
+          "before_inode": 623177,
+          "after_inode": 623183,
+          "symlink": null
+        },
+        {
+          "event": "loads_and_recheck_finished",
+          "ns": 1793967487818912617
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "case": "symlink-target-content",
+      "prediction": "verify A; mutate; from_file [2] despite equal pre/post hashes; early bound from_str [1]; late binding and reverify reject",
+      "observation": {
+        "path_loader": {
+          "ids": [
+            2
+          ],
+          "before": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+          "after": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+          "loader": "Tokenizer.from_file",
+          "tokenizers_version": "0.22.1"
+        },
+        "early_snapshot": {
+          "ids": [
+            1
+          ],
+          "consumed_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+          "loader": "Tokenizer.from_str",
+          "tokenizers_version": "0.22.1"
+        },
+        "late_binding": {
+          "label": "symlink-target-content-late-snapshot-binding",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "snapshot digest mismatch against authenticated tokenizer.json",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 377, in <lambda>\n    late_reject = rejected(mutation + '-late-snapshot-binding', lambda: bind_snapshot(target.read_bytes(), manifest), 'snapshot digest mismatch')\n                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 128, in bind_snapshot\n    raise GuardRejected('snapshot digest mismatch against authenticated tokenizer.json')\nGuardRejected: snapshot digest mismatch against authenticated tokenizer.json\n",
+          "start_ns": 1793967487969935221,
+          "end_ns": 1793967487970459575
+        },
+        "path_reverification": {
+          "label": "symlink-target-content-verify-after",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "ValueError",
+          "message": "Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 300, in <lambda>\n    _, rec = api(label, lambda: config.verify(folder, sig))\n                                ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 124, in verify\n    raise ValueError(f\"Signature mismatch: {diff_message}\")\nValueError: Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']\n",
+          "start_ns": 1793967487971067688,
+          "end_ns": 1793967487973609152
+        },
+        "nofollow": {
+          "label": "symlink-target-content-nofollow",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "OSError",
+          "message": "[Errno 40] Too many levels of symbolic links: 'tokenizer.json'",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 382, in <lambda>\n    _, nofollow = api(mutation + '-nofollow', lambda: acquire_regular_snapshot(folder, 'tokenizer.json'))\n                                                      ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 108, in acquire_regular_snapshot\n    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=rootfd)\nOSError: [Errno 40] Too many levels of symbolic links: 'tokenizer.json'\n",
+          "start_ns": 1793967487974213301,
+          "end_ns": 1793967487974672219
+        }
+      },
+      "timeline": [
+        {
+          "event": "verify_and_bind_A",
+          "ns": 1793967487824842338,
+          "sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc"
+        },
+        {
+          "event": "local_fixture_mutated_to_B",
+          "ns": 1793967487824962055,
+          "before_inode": 623150,
+          "after_inode": 623150,
+          "symlink": "../A.json"
+        },
+        {
+          "event": "loads_and_recheck_finished",
+          "ns": 1793967487975187935
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "case": "symlink-retarget",
+      "prediction": "verify A; mutate; from_file [2] despite equal pre/post hashes; early bound from_str [1]; late binding and reverify reject",
+      "observation": {
+        "path_loader": {
+          "ids": [
+            2
+          ],
+          "before": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+          "after": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+          "loader": "Tokenizer.from_file",
+          "tokenizers_version": "0.22.1"
+        },
+        "early_snapshot": {
+          "ids": [
+            1
+          ],
+          "consumed_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+          "loader": "Tokenizer.from_str",
+          "tokenizers_version": "0.22.1"
+        },
+        "late_binding": {
+          "label": "symlink-retarget-late-snapshot-binding",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "snapshot digest mismatch against authenticated tokenizer.json",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 377, in <lambda>\n    late_reject = rejected(mutation + '-late-snapshot-binding', lambda: bind_snapshot(target.read_bytes(), manifest), 'snapshot digest mismatch')\n                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 128, in bind_snapshot\n    raise GuardRejected('snapshot digest mismatch against authenticated tokenizer.json')\nGuardRejected: snapshot digest mismatch against authenticated tokenizer.json\n",
+          "start_ns": 1793967488132681065,
+          "end_ns": 1793967488133262464
+        },
+        "path_reverification": {
+          "label": "symlink-retarget-verify-after",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "ValueError",
+          "message": "Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 300, in <lambda>\n    _, rec = api(label, lambda: config.verify(folder, sig))\n                                ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 124, in verify\n    raise ValueError(f\"Signature mismatch: {diff_message}\")\nValueError: Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']\n",
+          "start_ns": 1793967488134000109,
+          "end_ns": 1793967488136381194
+        },
+        "nofollow": {
+          "label": "symlink-retarget-nofollow",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "OSError",
+          "message": "[Errno 40] Too many levels of symbolic links: 'tokenizer.json'",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 382, in <lambda>\n    _, nofollow = api(mutation + '-nofollow', lambda: acquire_regular_snapshot(folder, 'tokenizer.json'))\n                                                      ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 108, in acquire_regular_snapshot\n    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=rootfd)\nOSError: [Errno 40] Too many levels of symbolic links: 'tokenizer.json'\n",
+          "start_ns": 1793967488136979062,
+          "end_ns": 1793967488137440205
+        }
+      },
+      "timeline": [
+        {
+          "event": "verify_and_bind_A",
+          "ns": 1793967487981563191,
+          "sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc"
+        },
+        {
+          "event": "local_fixture_mutated_to_B",
+          "ns": 1793967487981836881,
+          "before_inode": 623150,
+          "after_inode": 623151,
+          "symlink": "../B.json"
+        },
+        {
+          "event": "loads_and_recheck_finished",
+          "ns": 1793967488138055024
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "case": "symlink-default-policy",
+      "prediction": "sign refuses symlink without allow_symlinks",
+      "observation": {
+        "label": "symlink-default-sign",
+        "kind": "api",
+        "status": "exception",
+        "exception_type": "ValueError",
+        "message": "Cannot use '/home/author/oms-impl-check/filesystem/run-001/fixtures/symlink-default/tokenizer.json' because it is a symlink. This behavior can be changed with `allow_symlinks`.",
+        "process_exit_code": null,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 397, in <lambda>\n    rec = rejected('symlink-default-sign', lambda: signing.Config().use_elliptic_key_signer(private_key=key).sign(folder, run / 'symlink-default.sig'), 'because it is a symlink', 'ValueError')\n                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/signing.py\", line 107, in sign\n    manifest = self._hashing_config.hash(model_path)\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/hashing.py\", line 181, in hash\n    return self._serializer.serialize(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pathlib.Path(model_path),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        ignore_paths=ignored_paths,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        files_to_hash=files_to_hash,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_serialization/file.py\", line 114, in serialize\n    serialization.check_file_or_directory(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        path, allow_symlinks=self._allow_symlinks\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_serialization/serialization.py\", line 46, in check_file_or_directory\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: Cannot use '/home/author/oms-impl-check/filesystem/run-001/fixtures/symlink-default/tokenizer.json' because it is a symlink. This behavior can be changed with `allow_symlinks`.\n",
+        "start_ns": 1793967488138435626,
+        "end_ns": 1793967488139769197
+      },
+      "checks_passed": true
+    },
+    {
+      "case": "signature-tamper",
+      "prediction": "InvalidSignature before snapshot/load",
+      "observation": {
+        "label": "signature-tamper",
+        "kind": "api",
+        "status": "exception",
+        "exception_type": "InvalidSignature",
+        "message": "",
+        "process_exit_code": null,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_signing/sign_ec_key.py\", line 188, in _verify_bundle\n    self._public_key.verify(\n    ~~~~~~~~~~~~~~~~~~~~~~~^\n        envelope.signatures[0].sig,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        sigstore_pb.pae(envelope.payload),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        ec.ECDSA(get_ec_key_hash(self._public_key)),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\ncryptography.exceptions.InvalidSignature\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 406, in <lambda>\n    rec = rejected('signature-tamper', lambda: authenticated_manifest('must-not-record-success', tamper_path), '', 'InvalidSignature')\n                                               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 315, in authenticated_manifest\n    verifier.verify(signature)  # actual EC signature, payload type, statement and root consistency\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_signing/signing.py\", line 365, in verify\n    payload_type, payload = self._verify_signed_content(signature)\n                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_signing/sign_sigstore_pb.py\", line 157, in _verify_signed_content\n    return self._verify_bundle(bundle)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_signing/sign_ec_key.py\", line 198, in _verify_bundle\n    self._public_key.verify(\n    ~~~~~~~~~~~~~~~~~~~~~~~^\n        envelope.signatures[0].sig,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        sigstore_pb.pae_compat(envelope.payload),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        ec.ECDSA(get_ec_key_hash(self._public_key)),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\ncryptography.exceptions.InvalidSignature\n",
+        "start_ns": 1793967488140697933,
+        "end_ns": 1793967488142345059
+      },
+      "checks_passed": true
+    },
+    {
+      "case": "shards-auto-config-error",
+      "prediction": "observed in run-003: float shard_size restoration fails, not an integrity rejection",
+      "observation": {
+        "label": "shards-auto-config",
+        "kind": "api",
+        "status": "exception",
+        "exception_type": "TypeError",
+        "message": "'float' object cannot be interpreted as an integer",
+        "process_exit_code": null,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 412, in <lambda>\n    _, auto_rec = api('shards-auto-config', lambda: verifying.Config().use_elliptic_key_verifier(public_key=pub).verify(folder, sig))\n                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 116, in verify\n    actual_manifest = self._hashing_config.hash(\n        model_path, files_to_hash=files_to_hash\n    )\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/hashing.py\", line 181, in hash\n    return self._serializer.serialize(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pathlib.Path(model_path),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        ignore_paths=ignored_paths,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        files_to_hash=files_to_hash,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_serialization/file_shard.py\", line 154, in serialize\n    shards.extend(self._get_shards(path))\n                  ~~~~~~~~~~~~~~~~^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_serialization/file_shard.py\", line 200, in _get_shards\n    for end in _endpoints(self._shard_size, path_size):\n               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_serialization/file_shard.py\", line 49, in _endpoints\n    yield from range(step, end, step)\n               ~~~~~^^^^^^^^^^^^^^^^^\nTypeError: 'float' object cannot be interpreted as an integer\n",
+        "start_ns": 1793967488149184335,
+        "end_ns": 1793967488151949332
+      },
+      "checks_passed": true
+    },
+    {
+      "case": "shards-minimal",
+      "prediction": "signed offset digests bind A snapshot with full coverage; whole-file guard refuses shards; changed path loads [2] then verification fails",
+      "observation": {
+        "resources": [
+          {
+            "name": "tokenizer.json:0:64",
+            "algorithm": "sha256-sharded-64",
+            "digest": "d9a974b93b7545ae1c8c093ad3a22b1ef79f6bc3ff44fc7840474a3ef7fde9bc"
+          },
+          {
+            "name": "tokenizer.json:64:128",
+            "algorithm": "sha256-sharded-64",
+            "digest": "158d324d195ff32405d1b82204e195279832b414c47c0fb904d952727a8ecb17"
+          },
+          {
+            "name": "tokenizer.json:128:192",
+            "algorithm": "sha256-sharded-64",
+            "digest": "396f45698f4103fdd0f34894503348be0bc1814c4dd5748d47b6fb064dd81feb"
+          },
+          {
+            "name": "tokenizer.json:192:251",
+            "algorithm": "sha256-sharded-64",
+            "digest": "054a2cc6c59d8e9e2c6085f69a7e778261358ac858974e7a21aab7357ec300c1"
+          }
+        ],
+        "ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ],
+          [
+            128,
+            192
+          ],
+          [
+            192,
+            251
+          ]
+        ],
+        "bytes": 251,
+        "bound_loader": {
+          "ids": [
+            1
+          ],
+          "consumed_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+          "loader": "Tokenizer.from_str",
+          "tokenizers_version": "0.22.1"
+        },
+        "changed_path_loader": {
+          "ids": [
+            2
+          ],
+          "before": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+          "after": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+          "loader": "Tokenizer.from_file",
+          "tokenizers_version": "0.22.1"
+        },
+        "whole_guard": {
+          "label": "shards-whole-guard-refusal",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "whole-file sha256 required; shards are not whole-file digests",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 434, in <lambda>\n    whole_reject = rejected('shards-whole-guard-refusal', lambda: parse_whole_payload(signature.bundle.dsse_envelope.payload), 'whole-file sha256 required')\n                                                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 73, in parse_whole_payload\n    raise GuardRejected('whole-file sha256 required; shards are not whole-file digests')\nGuardRejected: whole-file sha256 required; shards are not whole-file digests\n",
+          "start_ns": 1793967488236187850,
+          "end_ns": 1793967488236682260
+        },
+        "serialization": {
+          "method": "shards",
+          "hash_type": "sha256",
+          "shard_size": 64.0,
+          "allow_symlinks": false,
+          "ignore_paths": [
+            ".gitattributes",
+            ".gitignore",
+            ".git",
+            ".github"
+          ]
+        }
+      },
+      "checks_passed": true
+    },
+    {
+      "case": "strict-parser-guards",
+      "prediction": "authenticated local malformed metadata rejected by narrow guard",
+      "observation": [
+        {
+          "label": "guard-duplicate-resource",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "duplicate resource name",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 84, in parse_whole_payload\n    raise GuardRejected('duplicate resource name')\nGuardRejected: duplicate resource name\n",
+          "start_ns": 1793967488315545881,
+          "end_ns": 1793967488316168013
+        },
+        {
+          "label": "guard-name-1",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "noncanonical resource name",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+          "start_ns": 1793967488317467544,
+          "end_ns": 1793967488318134526
+        },
+        {
+          "label": "guard-name-2",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "noncanonical resource name",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+          "start_ns": 1793967488319199847,
+          "end_ns": 1793967488319836827
+        },
+        {
+          "label": "guard-name-3",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "noncanonical resource name",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+          "start_ns": 1793967488320768789,
+          "end_ns": 1793967488321543290
+        },
+        {
+          "label": "guard-name-4",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "noncanonical resource name",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+          "start_ns": 1793967488322411525,
+          "end_ns": 1793967488323208713
+        },
+        {
+          "label": "guard-name-5",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "noncanonical resource name",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+          "start_ns": 1793967488324269101,
+          "end_ns": 1793967488324931990
+        },
+        {
+          "label": "guard-name-6",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "noncanonical resource name",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+          "start_ns": 1793967488325969624,
+          "end_ns": 1793967488326590442
+        },
+        {
+          "label": "guard-name-7",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "noncanonical resource name",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+          "start_ns": 1793967488327615803,
+          "end_ns": 1793967488328231945
+        },
+        {
+          "label": "guard-required-whitelist",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "required-files exact whitelist mismatch",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 91, in parse_whole_payload\n    raise GuardRejected('required-files exact whitelist mismatch')\nGuardRejected: required-files exact whitelist mismatch\n",
+          "start_ns": 1793967488329243105,
+          "end_ns": 1793967488329823612
+        },
+        {
+          "label": "guard-extra-whitelist",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "required-files exact whitelist mismatch",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 91, in parse_whole_payload\n    raise GuardRejected('required-files exact whitelist mismatch')\nGuardRejected: required-files exact whitelist mismatch\n",
+          "start_ns": 1793967488330730363,
+          "end_ns": 1793967488331355766
+        },
+        {
+          "label": "guard-duplicate-json-key",
+          "kind": "api",
+          "status": "exception",
+          "exception_type": "GuardRejected",
+          "message": "duplicate JSON key: predicateType",
+          "process_exit_code": null,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 488, in <lambda>\n    parser_results.append(rejected('guard-duplicate-json-key', lambda: parse_whole_payload(raw_verified), 'duplicate JSON key'))\n                                                                       ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 65, in parse_whole_payload\n    doc = strict_json(raw)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 45, in strict_json\n    return json.loads(raw, object_pairs_hook=pairs,\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                      parse_constant=lambda s: (_ for _ in ()).throw(GuardRejected('nonfinite JSON')))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/json/__init__.py\", line 365, in loads\n    return cls(**kw).decode(s)\n           ~~~~~~~~~~~~~~~~^^^\n  File \"/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/json/decoder.py\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/json/decoder.py\", line 361, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ~~~~~~~~~~~~~~^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 42, in pairs\n    raise GuardRejected('duplicate JSON key: ' + key)\nGuardRejected: duplicate JSON key: predicateType\n",
+          "start_ns": 1793967488332408551,
+          "end_ns": 1793967488334656435
+        }
+      ],
+      "checks_passed": true
+    }
+  ],
+  "records": [
+    {
+      "label": "filesystem",
+      "command": [
+        "stat",
+        "-f",
+        "-c",
+        "%T",
+        "/home/author/oms-impl-check/filesystem/run-001"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "ext2/ext3\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967485788709365,
+      "end_ns": 1793967485795162246
+    },
+    {
+      "label": "help-sign-key",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/model_signing",
+        "sign",
+        "key",
+        "--help"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "Usage: model_signing sign key [OPTIONS] MODEL_PATH\n\n  Sign using a private key (paired with a public one).\n\n  Signing the model at MODEL_PATH, produces the signature at SIGNATURE_PATH\n  (as per `--signature` option). Files in IGNORE_PATHS are not part of the\n  signature.\n\n  Traditionally, signing could be achieved by using a public/private key pair.\n  Pass the signing key using `--private_key`.\n\n  Note that this method does not provide a way to tie to the identity of the\n  signer, outside of pairing the keys. Also note that we don't offer key\n  management protocols.\n\nOptions:\n  --ignore-paths IGNORE_PATHS     File paths to ignore when signing or\n                                  verifying.\n  --ignore-git-paths / --no-ignore-git-paths\n                                  Ignore git-related files when signing or\n                                  verifying.  [default: ignore-git-paths]\n  --allow_symlinks                Whether to allow following symlinks when\n                                  signing or verifying files.\n  --signature SIGNATURE_PATH      Location of the signature file to generate.\n                                  Defaults to `model.sig`.\n  --private_key PRIVATE_KEY       Path to the private key, as a PEM-encoded\n                                  file.  [required]\n  --password PASSWORD             Password for the key encryption, if any\n  -h, --help                      Show this message and exit.\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967485795616030,
+      "end_ns": 1793967486248814402
+    },
+    {
+      "label": "help-verify-key",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/model_signing",
+        "verify",
+        "key",
+        "--help"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "Usage: model_signing verify key [OPTIONS] MODEL_PATH\n\n  Verity using a public key (paired with a private one).\n\n  Verifies the integrity of model at MODEL_PATH, according to signature from\n  SIGNATURE_PATH (given via `--signature` option). Files in IGNORE_PATHS are\n  ignored.\n\n  The public key provided via `--public_key` must have been paired with the\n  private key used when generating the signature.\n\n  Note that this method does not provide a way to tie to the identity of the\n  signer, outside of pairing the keys. Also note that we don't offer key\n  management protocols.\n\nOptions:\n  --signature SIGNATURE_PATH      Location of the signature file to verify.\n                                  [required]\n  --ignore-paths IGNORE_PATHS     File paths to ignore when signing or\n                                  verifying.\n  --ignore-git-paths / --no-ignore-git-paths\n                                  Ignore git-related files when signing or\n                                  verifying.  [default: ignore-git-paths]\n  --allow_symlinks                Whether to allow following symlinks when\n                                  signing or verifying files.\n  --public_key PUBLIC_KEY         Path to the public key used for\n                                  verification.  [required]\n  --ignore_unsigned_files / --no-ignore_unsigned_files\n                                  Ignore all files that were not originally\n                                  signed.  [default: no-ignore_unsigned_files]\n  -h, --help                      Show this message and exit.\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967486248975757,
+      "end_ns": 1793967486705742414
+    },
+    {
+      "label": "audit-requirements",
+      "command": [
+        "/home/author/oms-impl-check/venv-release/bin/python",
+        "-B",
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "annotated-types==0.8.0\nasn1crypto==1.5.1\nblake3==1.0.11\ncertifi==2026.10.23\ncffi==2.1.1\ncharset-normalizer==3.5.2\nclick==8.5.0\ncryptography==46.0.7\ndnspython==2.9.1\nemail-validator==2.3.0\nid==1.6.1\nidna==3.20\nin-toto-attestation==0.9.3\nmarkdown-it-py==4.2.0\nmdurl==0.1.2\nmodel-signing==1.1.1\nplatformdirs==4.14.3\nprotobuf==7.36.2\npyasn1==0.6.5\npycparser==3.12\npydantic==2.14.2\npydantic_core==2.50.2\nPygments==2.21.0\nPyJWT==2.15.1\npyOpenSSL==25.3.0\nrequests==2.34.2\nrfc3161-client==1.0.9\nrfc8785==0.1.4\nrich==14.3.4\nsecuresystemslib==1.6.0\nsigstore==4.0.0\nsigstore-models==0.0.5\nsigstore-rekor-types==0.0.18\ntuf==6.0.0\ntyping-inspection==0.4.4\ntyping_extensions==4.16.0\nurllib3==2.8.0\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967486705946315,
+      "end_ns": 1793967487003066380
+    },
+    {
+      "label": "loader-requirements",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "anyio==4.16.0\ncertifi==2026.10.23\nclick==8.5.0\nfilelock==4.2.9\nfsspec==2026.9.0\nh11==0.16.0\nhf-xet==1.8.0\nhttpcore==1.0.9\nhttpx==0.28.1\nhuggingface_hub==1.33.0\nidna==3.20\npackaging==26.3\nPyYAML==6.0.3\ntokenizers==0.22.1\ntqdm==4.70.1\ntyping_extensions==4.16.0\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967487003371610,
+      "end_ns": 1793967487252107360
+    },
+    {
+      "label": "openssl-version",
+      "command": [
+        "openssl",
+        "version"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967487252294444,
+      "end_ns": 1793967487256896807
+    },
+    {
+      "label": "keygen",
+      "command": [
+        "openssl",
+        "ecparam",
+        "-name",
+        "prime256v1",
+        "-genkey",
+        "-noout",
+        "-out",
+        "/home/author/oms-impl-check/filesystem/run-001/private/fixture-private.pem"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967487259231196,
+      "end_ns": 1793967487265862324
+    },
+    {
+      "label": "public-key",
+      "command": [
+        "openssl",
+        "ec",
+        "-in",
+        "/home/author/oms-impl-check/filesystem/run-001/private/fixture-private.pem",
+        "-pubout",
+        "-out",
+        "/home/author/oms-impl-check/filesystem/run-001/public.pem"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967487266036083,
+      "end_ns": 1793967487269801764
+    },
+    {
+      "label": "make-tokenizer-A",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "make",
+        "1"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"version\":\"1.0\",\"truncation\":null,\"padding\":null,\"added_tokens\":[],\"normalizer\":null,\"pre_tokenizer\":{\"type\":\"Whitespace\"},\"post_processor\":null,\"decoder\":null,\"model\":{\"type\":\"WordLevel\",\"vocab\":{\"[UNK]\":0,\"hello\":1,\"filler\":2},\"unk_token\":\"[UNK]\"}}\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967487269998743,
+      "end_ns": 1793967487342757885
+    },
+    {
+      "label": "make-tokenizer-B",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "make",
+        "2"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"version\":\"1.0\",\"truncation\":null,\"padding\":null,\"added_tokens\":[],\"normalizer\":null,\"pre_tokenizer\":{\"type\":\"Whitespace\"},\"post_processor\":null,\"decoder\":null,\"model\":{\"type\":\"WordLevel\",\"vocab\":{\"[UNK]\":0,\"filler\":1,\"hello\":2},\"unk_token\":\"[UNK]\"}}\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967487342993649,
+      "end_ns": 1793967487419623110
+    },
+    {
+      "label": "stable-sign",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967487420503918,
+      "end_ns": 1793967487427923451
+    },
+    {
+      "label": "stable-path-verification",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967487428521532,
+      "end_ns": 1793967487430291965
+    },
+    {
+      "label": "stable-authenticated-payload",
+      "kind": "authenticated-manifest",
+      "status": "returned",
+      "payload_sha256": "6de15d7dff1eccdc15b7c8761abd5653b27f448bf95477a40620bad9e3bd181f",
+      "resources": {
+        "tokenizer.json": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc"
+      },
+      "bundle_sha256": "b7c85d9a826cf9292616856bae514c83c8329e4f9b7d175c2979c30096a3148b"
+    },
+    {
+      "label": "stable-from-str",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "str"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [1], \"consumed_sha256\": \"18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc\", \"loader\": \"Tokenizer.from_str\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+      "start_ns": 1793967487431343696,
+      "end_ns": 1793967487505847996
+    },
+    {
+      "label": "overwrite-sign",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967487506527446,
+      "end_ns": 1793967487508358125
+    },
+    {
+      "label": "overwrite-verify-before",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967487508820376,
+      "end_ns": 1793967487510544641
+    },
+    {
+      "label": "overwrite-authenticated-payload",
+      "kind": "authenticated-manifest",
+      "status": "returned",
+      "payload_sha256": "abb26f4f25b24a1e1035d0e48c8ff3c5b1c310c8c3f4fbd1e95f5b9389f70f09",
+      "resources": {
+        "tokenizer.json": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc"
+      },
+      "bundle_sha256": "febaa84072a952ea51c66cf3ab9924247043d16c91f8cd9e69bb290b07b8a237"
+    },
+    {
+      "label": "overwrite-from-file",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "file",
+        "/home/author/oms-impl-check/filesystem/run-001/fixtures/overwrite/tokenizer.json"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [2], \"before\": \"b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06\", \"after\": \"b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06\", \"loader\": \"Tokenizer.from_file\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967487511634589,
+      "end_ns": 1793967487588373497
+    },
+    {
+      "label": "overwrite-early-bound-from-str",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "str"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [1], \"consumed_sha256\": \"18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc\", \"loader\": \"Tokenizer.from_str\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+      "start_ns": 1793967487588650345,
+      "end_ns": 1793967487663594789
+    },
+    {
+      "label": "overwrite-late-snapshot-binding",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "snapshot digest mismatch against authenticated tokenizer.json",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 377, in <lambda>\n    late_reject = rejected(mutation + '-late-snapshot-binding', lambda: bind_snapshot(target.read_bytes(), manifest), 'snapshot digest mismatch')\n                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 128, in bind_snapshot\n    raise GuardRejected('snapshot digest mismatch against authenticated tokenizer.json')\nGuardRejected: snapshot digest mismatch against authenticated tokenizer.json\n",
+      "start_ns": 1793967487663871105,
+      "end_ns": 1793967487664634507
+    },
+    {
+      "label": "overwrite-verify-after",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "ValueError",
+      "message": "Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 300, in <lambda>\n    _, rec = api(label, lambda: config.verify(folder, sig))\n                                ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 124, in verify\n    raise ValueError(f\"Signature mismatch: {diff_message}\")\nValueError: Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']\n",
+      "start_ns": 1793967487665283986,
+      "end_ns": 1793967487667965457
+    },
+    {
+      "label": "atomic-replace-sign",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967487669038436,
+      "end_ns": 1793967487670835647
+    },
+    {
+      "label": "atomic-replace-verify-before",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967487671577431,
+      "end_ns": 1793967487673297585
+    },
+    {
+      "label": "atomic-replace-authenticated-payload",
+      "kind": "authenticated-manifest",
+      "status": "returned",
+      "payload_sha256": "0658b7ec7c403267c534db30a6112f1372ed275a553d8555d11a0ee0af509dbb",
+      "resources": {
+        "tokenizer.json": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc"
+      },
+      "bundle_sha256": "b51affd7bf32869c0426156d4813ccf897fb12953ffd339af21ecd7d1f5e54d6"
+    },
+    {
+      "label": "atomic-replace-from-file",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "file",
+        "/home/author/oms-impl-check/filesystem/run-001/fixtures/atomic-replace/tokenizer.json"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [2], \"before\": \"b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06\", \"after\": \"b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06\", \"loader\": \"Tokenizer.from_file\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967487674527350,
+      "end_ns": 1793967487746174694
+    },
+    {
+      "label": "atomic-replace-early-bound-from-str",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "str"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [1], \"consumed_sha256\": \"18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc\", \"loader\": \"Tokenizer.from_str\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+      "start_ns": 1793967487746493249,
+      "end_ns": 1793967487814471604
+    },
+    {
+      "label": "atomic-replace-late-snapshot-binding",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "snapshot digest mismatch against authenticated tokenizer.json",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 377, in <lambda>\n    late_reject = rejected(mutation + '-late-snapshot-binding', lambda: bind_snapshot(target.read_bytes(), manifest), 'snapshot digest mismatch')\n                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 128, in bind_snapshot\n    raise GuardRejected('snapshot digest mismatch against authenticated tokenizer.json')\nGuardRejected: snapshot digest mismatch against authenticated tokenizer.json\n",
+      "start_ns": 1793967487814765613,
+      "end_ns": 1793967487815244522
+    },
+    {
+      "label": "atomic-replace-verify-after",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "ValueError",
+      "message": "Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 300, in <lambda>\n    _, rec = api(label, lambda: config.verify(folder, sig))\n                                ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 124, in verify\n    raise ValueError(f\"Signature mismatch: {diff_message}\")\nValueError: Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']\n",
+      "start_ns": 1793967487815914022,
+      "end_ns": 1793967487818387003
+    },
+    {
+      "label": "symlink-target-content-sign",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967487819519952,
+      "end_ns": 1793967487821299527
+    },
+    {
+      "label": "symlink-target-content-verify-before",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967487821901133,
+      "end_ns": 1793967487823714219
+    },
+    {
+      "label": "symlink-target-content-authenticated-payload",
+      "kind": "authenticated-manifest",
+      "status": "returned",
+      "payload_sha256": "089be3421a30247c4d75b1b7d5c12ed2849324efdc24ef5e9368fdf020db845a",
+      "resources": {
+        "tokenizer.json": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc"
+      },
+      "bundle_sha256": "1c1c487c5bd9adc6ab5228929953760629ebf3c8637b819d00341bb5694b3ca5"
+    },
+    {
+      "label": "symlink-target-content-from-file",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "file",
+        "/home/author/oms-impl-check/filesystem/run-001/fixtures/symlink-target-content/tokenizer.json"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [2], \"before\": \"b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06\", \"after\": \"b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06\", \"loader\": \"Tokenizer.from_file\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967487824973087,
+      "end_ns": 1793967487894419229
+    },
+    {
+      "label": "symlink-target-content-early-bound-from-str",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "str"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [1], \"consumed_sha256\": \"18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc\", \"loader\": \"Tokenizer.from_str\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+      "start_ns": 1793967487894745566,
+      "end_ns": 1793967487969568917
+    },
+    {
+      "label": "symlink-target-content-late-snapshot-binding",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "snapshot digest mismatch against authenticated tokenizer.json",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 377, in <lambda>\n    late_reject = rejected(mutation + '-late-snapshot-binding', lambda: bind_snapshot(target.read_bytes(), manifest), 'snapshot digest mismatch')\n                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 128, in bind_snapshot\n    raise GuardRejected('snapshot digest mismatch against authenticated tokenizer.json')\nGuardRejected: snapshot digest mismatch against authenticated tokenizer.json\n",
+      "start_ns": 1793967487969935221,
+      "end_ns": 1793967487970459575
+    },
+    {
+      "label": "symlink-target-content-verify-after",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "ValueError",
+      "message": "Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 300, in <lambda>\n    _, rec = api(label, lambda: config.verify(folder, sig))\n                                ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 124, in verify\n    raise ValueError(f\"Signature mismatch: {diff_message}\")\nValueError: Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']\n",
+      "start_ns": 1793967487971067688,
+      "end_ns": 1793967487973609152
+    },
+    {
+      "label": "symlink-target-content-nofollow",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "OSError",
+      "message": "[Errno 40] Too many levels of symbolic links: 'tokenizer.json'",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 382, in <lambda>\n    _, nofollow = api(mutation + '-nofollow', lambda: acquire_regular_snapshot(folder, 'tokenizer.json'))\n                                                      ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 108, in acquire_regular_snapshot\n    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=rootfd)\nOSError: [Errno 40] Too many levels of symbolic links: 'tokenizer.json'\n",
+      "start_ns": 1793967487974213301,
+      "end_ns": 1793967487974672219
+    },
+    {
+      "label": "symlink-retarget-sign",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967487975744050,
+      "end_ns": 1793967487977863705
+    },
+    {
+      "label": "symlink-retarget-verify-before",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967487978455284,
+      "end_ns": 1793967487980146472
+    },
+    {
+      "label": "symlink-retarget-authenticated-payload",
+      "kind": "authenticated-manifest",
+      "status": "returned",
+      "payload_sha256": "7956baf412a0c6ce7b07b82f6dec0c0e9dfc0be3a6d6625c0228d2cd52fa12b0",
+      "resources": {
+        "tokenizer.json": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc"
+      },
+      "bundle_sha256": "c7a53baa57db52751e3c98a1ad30d6fbcf787170ef19d138bd0cb0d023e2b120"
+    },
+    {
+      "label": "symlink-retarget-from-file",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "file",
+        "/home/author/oms-impl-check/filesystem/run-001/fixtures/symlink-retarget/tokenizer.json"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [2], \"before\": \"b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06\", \"after\": \"b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06\", \"loader\": \"Tokenizer.from_file\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967487981846259,
+      "end_ns": 1793967488057416866
+    },
+    {
+      "label": "symlink-retarget-early-bound-from-str",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "str"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [1], \"consumed_sha256\": \"18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc\", \"loader\": \"Tokenizer.from_str\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+      "start_ns": 1793967488057807040,
+      "end_ns": 1793967488132290903
+    },
+    {
+      "label": "symlink-retarget-late-snapshot-binding",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "snapshot digest mismatch against authenticated tokenizer.json",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 377, in <lambda>\n    late_reject = rejected(mutation + '-late-snapshot-binding', lambda: bind_snapshot(target.read_bytes(), manifest), 'snapshot digest mismatch')\n                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 128, in bind_snapshot\n    raise GuardRejected('snapshot digest mismatch against authenticated tokenizer.json')\nGuardRejected: snapshot digest mismatch against authenticated tokenizer.json\n",
+      "start_ns": 1793967488132681065,
+      "end_ns": 1793967488133262464
+    },
+    {
+      "label": "symlink-retarget-verify-after",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "ValueError",
+      "message": "Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 300, in <lambda>\n    _, rec = api(label, lambda: config.verify(folder, sig))\n                                ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 124, in verify\n    raise ValueError(f\"Signature mismatch: {diff_message}\")\nValueError: Signature mismatch: ['Hash mismatch for \\'tokenizer.json\\': Expected \\'Digest(algorithm=\\'sha256\\', digest_value=b\"\\\\x18\\\\xfcj\\\\x98\\\\x8c\\\\x87\\\\x7fQH\\\\x01\\\\x1b\\\\xa0\\\\xb4\\\\x15\\\\xfes\\\\x12b3\\\\x03q\\'\\\\xd9 \\\\xf1\\\\x0b\\\\xe2\\\\xc3\\\\xce\\\\x15\\\\x8e\\\\xdc\")\\', Actual \\'Digest(algorithm=\\'sha256\\', digest_value=b\\'\\\\xb4t\\\\xff\\\\xd6f\\\\xe4\\\\x88\\\\xd9K\\\\x10\\\\x82R{\\\\x98\\\\x17\\\\xfc\\\\xdf\\\\x96\\\\xd0\\\\x93DG\\\\x91P\\\\xf6.\\\\xee\\\\xa4\\\\xe9\\\\xc0,\\\\x06\\')\\'']\n",
+      "start_ns": 1793967488134000109,
+      "end_ns": 1793967488136381194
+    },
+    {
+      "label": "symlink-retarget-nofollow",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "OSError",
+      "message": "[Errno 40] Too many levels of symbolic links: 'tokenizer.json'",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 382, in <lambda>\n    _, nofollow = api(mutation + '-nofollow', lambda: acquire_regular_snapshot(folder, 'tokenizer.json'))\n                                                      ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 108, in acquire_regular_snapshot\n    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=rootfd)\nOSError: [Errno 40] Too many levels of symbolic links: 'tokenizer.json'\n",
+      "start_ns": 1793967488136979062,
+      "end_ns": 1793967488137440205
+    },
+    {
+      "label": "symlink-default-sign",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "ValueError",
+      "message": "Cannot use '/home/author/oms-impl-check/filesystem/run-001/fixtures/symlink-default/tokenizer.json' because it is a symlink. This behavior can be changed with `allow_symlinks`.",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 397, in <lambda>\n    rec = rejected('symlink-default-sign', lambda: signing.Config().use_elliptic_key_signer(private_key=key).sign(folder, run / 'symlink-default.sig'), 'because it is a symlink', 'ValueError')\n                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/signing.py\", line 107, in sign\n    manifest = self._hashing_config.hash(model_path)\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/hashing.py\", line 181, in hash\n    return self._serializer.serialize(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pathlib.Path(model_path),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        ignore_paths=ignored_paths,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        files_to_hash=files_to_hash,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_serialization/file.py\", line 114, in serialize\n    serialization.check_file_or_directory(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        path, allow_symlinks=self._allow_symlinks\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_serialization/serialization.py\", line 46, in check_file_or_directory\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: Cannot use '/home/author/oms-impl-check/filesystem/run-001/fixtures/symlink-default/tokenizer.json' because it is a symlink. This behavior can be changed with `allow_symlinks`.\n",
+      "start_ns": 1793967488138435626,
+      "end_ns": 1793967488139769197
+    },
+    {
+      "label": "signature-tamper",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "InvalidSignature",
+      "message": "",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_signing/sign_ec_key.py\", line 188, in _verify_bundle\n    self._public_key.verify(\n    ~~~~~~~~~~~~~~~~~~~~~~~^\n        envelope.signatures[0].sig,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        sigstore_pb.pae(envelope.payload),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        ec.ECDSA(get_ec_key_hash(self._public_key)),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\ncryptography.exceptions.InvalidSignature\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 406, in <lambda>\n    rec = rejected('signature-tamper', lambda: authenticated_manifest('must-not-record-success', tamper_path), '', 'InvalidSignature')\n                                               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 315, in authenticated_manifest\n    verifier.verify(signature)  # actual EC signature, payload type, statement and root consistency\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_signing/signing.py\", line 365, in verify\n    payload_type, payload = self._verify_signed_content(signature)\n                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_signing/sign_sigstore_pb.py\", line 157, in _verify_signed_content\n    return self._verify_bundle(bundle)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_signing/sign_ec_key.py\", line 198, in _verify_bundle\n    self._public_key.verify(\n    ~~~~~~~~~~~~~~~~~~~~~~~^\n        envelope.signatures[0].sig,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        sigstore_pb.pae_compat(envelope.payload),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        ec.ECDSA(get_ec_key_hash(self._public_key)),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\ncryptography.exceptions.InvalidSignature\n",
+      "start_ns": 1793967488140697933,
+      "end_ns": 1793967488142345059
+    },
+    {
+      "label": "shards-sign",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967488143848352,
+      "end_ns": 1793967488148246009
+    },
+    {
+      "label": "shards-auto-config",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "TypeError",
+      "message": "'float' object cannot be interpreted as an integer",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 412, in <lambda>\n    _, auto_rec = api('shards-auto-config', lambda: verifying.Config().use_elliptic_key_verifier(public_key=pub).verify(folder, sig))\n                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 116, in verify\n    actual_manifest = self._hashing_config.hash(\n        model_path, files_to_hash=files_to_hash\n    )\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/hashing.py\", line 181, in hash\n    return self._serializer.serialize(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pathlib.Path(model_path),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        ignore_paths=ignored_paths,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        files_to_hash=files_to_hash,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_serialization/file_shard.py\", line 154, in serialize\n    shards.extend(self._get_shards(path))\n                  ~~~~~~~~~~~~~~~~^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_serialization/file_shard.py\", line 200, in _get_shards\n    for end in _endpoints(self._shard_size, path_size):\n               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/_serialization/file_shard.py\", line 49, in _endpoints\n    yield from range(step, end, step)\n               ~~~~~^^^^^^^^^^^^^^^^^\nTypeError: 'float' object cannot be interpreted as an integer\n",
+      "start_ns": 1793967488149184335,
+      "end_ns": 1793967488151949332
+    },
+    {
+      "label": "shards-verify-before",
+      "kind": "api",
+      "status": "returned",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "start_ns": 1793967488152772832,
+      "end_ns": 1793967488157341723
+    },
+    {
+      "label": "shards-bound-from-str",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "str"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [1], \"consumed_sha256\": \"18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc\", \"loader\": \"Tokenizer.from_str\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+      "start_ns": 1793967488158736344,
+      "end_ns": 1793967488235686427
+    },
+    {
+      "label": "shards-whole-guard-refusal",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "whole-file sha256 required; shards are not whole-file digests",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 434, in <lambda>\n    whole_reject = rejected('shards-whole-guard-refusal', lambda: parse_whole_payload(signature.bundle.dsse_envelope.payload), 'whole-file sha256 required')\n                                                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 73, in parse_whole_payload\n    raise GuardRejected('whole-file sha256 required; shards are not whole-file digests')\nGuardRejected: whole-file sha256 required; shards are not whole-file digests\n",
+      "start_ns": 1793967488236187850,
+      "end_ns": 1793967488236682260
+    },
+    {
+      "label": "shards-mutated-from-file",
+      "command": [
+        "/home/author/oms-impl-check/venv-tokenizer/bin/python",
+        "-B",
+        "/home/author/oms-impl-check/filesystem/filesystem_runner.py",
+        "--worker",
+        "file",
+        "/home/author/oms-impl-check/filesystem/run-001/fixtures/shards/tokenizer.json"
+      ],
+      "cwd": "/home/author/oms-impl-check/filesystem/run-001",
+      "exit_code": 0,
+      "stdout": "{\"ids\": [2], \"before\": \"b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06\", \"after\": \"b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06\", \"loader\": \"Tokenizer.from_file\", \"tokenizers_version\": \"0.22.1\"}\n",
+      "stderr": "",
+      "stdin_sha256": null,
+      "start_ns": 1793967488237895103,
+      "end_ns": 1793967488310127586
+    },
+    {
+      "label": "shards-verify-after",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "ValueError",
+      "message": "Signature mismatch: [\"Hash mismatch for 'tokenizer.json:192:251': Expected 'Digest(algorithm='sha256-sharded-64', digest_value=b'\\\\x05J,\\\\xc6\\\\xc5\\\\x9d\\\\x8e\\\\x9e,`\\\\x85\\\\xf6\\\\x9a~w\\\\x82a5\\\\x8a\\\\xc8X\\\\x97Nz!\\\\xaa\\\\xb75~\\\\xc3\\\\x00\\\\xc1')', Actual 'Digest(algorithm='sha256-sharded-64', digest_value=b'\\\\x7f0)~\\\\x97\\\\x0e\\\\xe32\\\\x88LN\\\\xaf\\\\xab\\\\xd8t\\\\xed\\\\x81\\\\xb9\\\\x9c\\\\xa8c\\\\x82~<\\\\xe6(\\\\xf6\\\\xfa\\\\xaa\\\\xeeYF')'\"]",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 300, in <lambda>\n    _, rec = api(label, lambda: config.verify(folder, sig))\n                                ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/venv-release/lib/python3.14/site-packages/model_signing/verifying.py\", line 124, in verify\n    raise ValueError(f\"Signature mismatch: {diff_message}\")\nValueError: Signature mismatch: [\"Hash mismatch for 'tokenizer.json:192:251': Expected 'Digest(algorithm='sha256-sharded-64', digest_value=b'\\\\x05J,\\\\xc6\\\\xc5\\\\x9d\\\\x8e\\\\x9e,`\\\\x85\\\\xf6\\\\x9a~w\\\\x82a5\\\\x8a\\\\xc8X\\\\x97Nz!\\\\xaa\\\\xb75~\\\\xc3\\\\x00\\\\xc1')', Actual 'Digest(algorithm='sha256-sharded-64', digest_value=b'\\\\x7f0)~\\\\x97\\\\x0e\\\\xe32\\\\x88LN\\\\xaf\\\\xab\\\\xd8t\\\\xed\\\\x81\\\\xb9\\\\x9c\\\\xa8c\\\\x82~<\\\\xe6(\\\\xf6\\\\xfa\\\\xaa\\\\xeeYF')'\"]\n",
+      "start_ns": 1793967488310802929,
+      "end_ns": 1793967488313721155
+    },
+    {
+      "label": "guard-duplicate-resource",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "duplicate resource name",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 84, in parse_whole_payload\n    raise GuardRejected('duplicate resource name')\nGuardRejected: duplicate resource name\n",
+      "start_ns": 1793967488315545881,
+      "end_ns": 1793967488316168013
+    },
+    {
+      "label": "guard-name-1",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "noncanonical resource name",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+      "start_ns": 1793967488317467544,
+      "end_ns": 1793967488318134526
+    },
+    {
+      "label": "guard-name-2",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "noncanonical resource name",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+      "start_ns": 1793967488319199847,
+      "end_ns": 1793967488319836827
+    },
+    {
+      "label": "guard-name-3",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "noncanonical resource name",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+      "start_ns": 1793967488320768789,
+      "end_ns": 1793967488321543290
+    },
+    {
+      "label": "guard-name-4",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "noncanonical resource name",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+      "start_ns": 1793967488322411525,
+      "end_ns": 1793967488323208713
+    },
+    {
+      "label": "guard-name-5",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "noncanonical resource name",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+      "start_ns": 1793967488324269101,
+      "end_ns": 1793967488324931990
+    },
+    {
+      "label": "guard-name-6",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "noncanonical resource name",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+      "start_ns": 1793967488325969624,
+      "end_ns": 1793967488326590442
+    },
+    {
+      "label": "guard-name-7",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "noncanonical resource name",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 82, in parse_whole_payload\n    name = canonical_name(resource['name'])\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 59, in canonical_name\n    raise GuardRejected('noncanonical resource name')\nGuardRejected: noncanonical resource name\n",
+      "start_ns": 1793967488327615803,
+      "end_ns": 1793967488328231945
+    },
+    {
+      "label": "guard-required-whitelist",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "required-files exact whitelist mismatch",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 91, in parse_whole_payload\n    raise GuardRejected('required-files exact whitelist mismatch')\nGuardRejected: required-files exact whitelist mismatch\n",
+      "start_ns": 1793967488329243105,
+      "end_ns": 1793967488329823612
+    },
+    {
+      "label": "guard-extra-whitelist",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "required-files exact whitelist mismatch",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 478, in validate_then_guard\n    return parse_whole_payload(authenticated)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 91, in parse_whole_payload\n    raise GuardRejected('required-files exact whitelist mismatch')\nGuardRejected: required-files exact whitelist mismatch\n",
+      "start_ns": 1793967488330730363,
+      "end_ns": 1793967488331355766
+    },
+    {
+      "label": "guard-duplicate-json-key",
+      "kind": "api",
+      "status": "exception",
+      "exception_type": "GuardRejected",
+      "message": "duplicate JSON key: predicateType",
+      "process_exit_code": null,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 227, in api\n    value = fn()\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 488, in <lambda>\n    parser_results.append(rejected('guard-duplicate-json-key', lambda: parse_whole_payload(raw_verified), 'duplicate JSON key'))\n                                                                       ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 65, in parse_whole_payload\n    doc = strict_json(raw)\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 45, in strict_json\n    return json.loads(raw, object_pairs_hook=pairs,\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                      parse_constant=lambda s: (_ for _ in ()).throw(GuardRejected('nonfinite JSON')))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/json/__init__.py\", line 365, in loads\n    return cls(**kw).decode(s)\n           ~~~~~~~~~~~~~~~~^^^\n  File \"/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/json/decoder.py\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/json/decoder.py\", line 361, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ~~~~~~~~~~~~~~^^^^^^^^\n  File \"/home/author/oms-impl-check/filesystem/filesystem_runner.py\", line 42, in pairs\n    raise GuardRejected('duplicate JSON key: ' + key)\nGuardRejected: duplicate JSON key: predicateType\n",
+      "start_ns": 1793967488332408551,
+      "end_ns": 1793967488334656435
+    }
+  ],
+  "case_count": 10,
+  "parser_guard_count": 11,
+  "source_fingerprints_unchanged": true,
+  "A_sha256": "18fc6a988c877f5148011ba0b415fe73126233037127d920f10be2c3ce158edc",
+  "B_sha256": "b474ffd666e488d94b1082527b9817fcdf96d09344479150f62eeea4e9c02c06",
+  "scope": "Executable local proposal, not product patch or formal refinement. No pre/post-hash TOCTOU defense claim.",
+  "not_executed": [
+    "adversarial concurrent scheduling during verification/read",
+    "all loaders/OS/filesystems",
+    "directory/mount races, hardlink policy, network FS, keyless signing",
+    "full signed model parsing/resource exhaustion audit",
+    "new formal model or chapter edits"
+  ]
+}

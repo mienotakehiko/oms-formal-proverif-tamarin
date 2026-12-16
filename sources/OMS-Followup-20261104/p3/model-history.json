@@ -1,0 +1,10 @@
+{
+  "03-linked-normalized": {
+    "sha256": "7cdfbd16e7badd137ee5ae0c2036a3032ab80dfc29fe00a50c2f74f9d210690a",
+    "reconstruct_from": "models/linked_normalized.spthy",
+    "replacements": [
+      ["lemma key_secret [sources]:", "lemma key_secret [reuse,use_induction]:"],
+      ["lemma authenticated_predecessor [reuse]:", "lemma authenticated_predecessor [reuse,use_induction]:"]
+    ]
+  }
+}

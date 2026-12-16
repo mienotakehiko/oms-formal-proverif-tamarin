@@ -1,0 +1,30 @@
+{
+  "signature_sha256": [
+    "e8027284550a26ae58e4c582b0e7f7f04f2b48c517e90c29215077dce615c53f"
+  ],
+  "signed_subject": [
+    {
+      "name": "model",
+      "digest": {
+        "sha256": "cc78d3ee9b8c203547cb1d1bdfb785ce4963ffa2a48b729c43352f98a6c228ec"
+      }
+    }
+  ],
+  "payload_type": "application/vnd.in-toto+json",
+  "predicate_type": "https://model_signing/signature/v1.0",
+  "resources": [
+    {
+      "name": "config.json",
+      "digest": "ab65d83cd5ecafb6945f6e2380cbc2243ca80105d750f46514a3442d0a6fbc86",
+      "algorithm": "sha256"
+    },
+    {
+      "name": "weights.txt",
+      "digest": "68d6992500e304875c2d4d4339c0c3ddd1b30a9e714e2a5fa215be4bad5f09f9",
+      "algorithm": "sha256"
+    }
+  ],
+  "entry_log_index": "3687665728",
+  "inclusion_proof_log_index": "3565761466",
+  "checkpoint_tree_size": "3565761499"
+}

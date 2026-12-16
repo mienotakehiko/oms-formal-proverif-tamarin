@@ -1,0 +1,27 @@
+{
+  "label": "06-chain-auth-reach",
+  "model": "/home/user/workspace/OMS-Followup-20261104/p3/models/chain_sources.spthy",
+  "model_sha256": "9db6e1d13bc4349c0e250f7402573f736b44df9c38fa755c17fde137e9a88c89",
+  "command": [
+    "/home/user/workspace/OMS-Reproduction-20261104/tools/tamarin-prover",
+    "--prove=key_secret",
+    "--prove=signature_origin",
+    "--prove=authenticated_predecessor",
+    "--prove=hwm_origin",
+    "--prove=honest_three",
+    "/home/user/workspace/OMS-Followup-20261104/p3/models/chain_sources.spthy",
+    "--output=/home/user/workspace/OMS-Followup-20261104/p3/runs/06-chain-auth-reach/proof.spthy",
+    "--output-json=/home/user/workspace/OMS-Followup-20261104/p3/runs/06-chain-auth-reach/traces.json",
+    "+RTS",
+    "-N1",
+    "-M900m",
+    "-RTS"
+  ],
+  "selectors": "key_secret,signature_origin,authenticated_predecessor,hwm_origin,honest_three",
+  "exit_code": -15,
+  "timeout": true,
+  "wall_s": 90.02831279399834,
+  "results": [],
+  "proof_present": false,
+  "wellformedness_warning": false
+}

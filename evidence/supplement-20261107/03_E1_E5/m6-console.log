@@ -1,0 +1,15 @@
+E1a  baseline: untouched v1 model                                   expected=accept  observed=accept
+E1b  injected unlisted file, default verifier                       expected=reject  observed=reject
+E1c  injected unlisted file, --ignore_unsigned_files                expected=accept  observed=accept
+E1d  modified listed file, --ignore_unsigned_files                  expected=reject  observed=reject
+E2a  file placed under signed ignore_paths, default verifier        expected=accept  observed=accept
+E3a  current v2 model + v2 signature                                expected=accept  observed=accept
+E3b  rollback: superseded v1 model + v1 signature after v2          expected=accept  observed=accept
+E3c  mix: v1 files + v2 signature                                   expected=reject  observed=reject
+E4a  model re-signed by mallory (same CA), alice expected           expected=accept  observed=accept
+E4b  wrong key: v1 signature checked with another public key        expected=reject  observed=reject
+E4c  pinned --san-uri alice: mallory re-signed model                expected=reject  observed=reject
+E4d  pinned --san-uri alice: genuine alice-signed model             expected=accept  observed=accept
+E5,"tlogEntries in v1.sig",0,0
+E5,"tlogEntries in mal.sig",0,0
+workdir: /home/author/oms-impl-check/m6-work   results: /home/author/oms-impl-check/m6/m6_results.csv

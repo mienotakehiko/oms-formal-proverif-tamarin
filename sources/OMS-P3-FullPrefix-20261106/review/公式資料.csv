@@ -1,0 +1,11 @@
+ID,資料,URL,確認した根拠,取得日,限定
+T1,Tamarin Property Specification,https://tamarin-prover.com/manual/master/book/007_property-specification.html,action同時時点・guarded FO・traceとdiffの区別,2026-11-06,master可変・必要箇所のみ読取
+T2,Tamarin Rules,https://tamarin-prover.com/manual/master/book/005_protocol-specification-rules.html,空初期状態・線形永続fact・Fr・In/Out,2026-11-06,master可変・必要箇所のみ読取
+T3,Tamarin Cryptographic Messages,https://tamarin-prover.com/manual/master/book/004_cryptographic-messages.html,項とsort・署名方程式・revealing-signingとの差,2026-11-06,全本文取得・旧バイナリ再検査ではない
+I1,Isabelle公式tutorial,https://isabelle.in.tum.de/doc/tutorial.pdf,リスト帰納・datatype・帰納定義・security protocol例の記載,2026-11-06,序文と目次の確認・未導入
+L1,Lean Inductive Types,https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/,inductiveとrecursorの説明,2026-11-06,latest可変・冒頭必要箇所
+L2,Lean Quotients,https://lean-lang.org/doc/reference/latest/The-Type-System/Quotients/,商からの関数のwell-definedness義務と正規形代案,2026-11-06,latest可変・必要箇所
+F1,Linux man-pages fsync,https://man7.org/linux/man-pages/man2/fsync.2.html,file同期とdir同期の区別・EIO等,2026-11-06,Linux向け・装置故障一般の証明ではない
+F2,Linux man-pages rename,https://man7.org/linux/man-pages/man2/rename.2.html,実行時置換原子性・同一FS条件,2026-11-06,crash後状態の全列挙ではない
+F3,Linux man-pages signal,https://man7.org/linux/man-pages/man7/signal.7.html,process/thread単位のsignalと終了,2026-11-06,電源断との同値を述べない
+Q1,QEMU Invocation,https://www.qemu.org/docs/master/system/invocation.html,writeback・cache.direct・cache.no-flush・guest flush,2026-11-06,必要cache段落はsummarizeの引用で追加確認・master可変

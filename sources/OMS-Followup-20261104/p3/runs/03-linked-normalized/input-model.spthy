@@ -1,0 +1,40 @@
+theory P3_Linked_Normalized
+begin
+builtins: signing
+/* DIFFERENT RULE PRESENTATION: internal persistent key map and signature
+   pattern matching instead of Eq(verify(...),true). Not a refinement proof.
+   !Key is not attacker-visible. Hwm stays linear, no crash, no fork. */
+rule Init:
+ [ Fr(~sk) ] --[ Init(), KeyBorn(~sk), Born(pk(~sk),'zero') ]->
+ [ Pub(~sk,'zero'), Hwm(pk(~sk),'zero'), !Key(pk(~sk),~sk), Out(pk(~sk)) ]
+rule Publish:
+ [ Pub(sk,prev), Fr(~next), In(c) ]
+ --[ Issued(pk(sk),prev,~next,c), Signed(sk,<prev,~next,c>) ]->
+ [ Pub(sk,~next), Out(<prev,~next,c,sign(<prev,~next,c>,sk)>) ]
+rule Install:
+ [ Hwm(p,prev), !Key(p,sk), In(<prev,next,c,sign(<prev,next,c>,sk)>) ]
+ --[ Installed(p,prev,next,c), Born(p,next), Used(p,prev) ]-> [ Hwm(p,next) ]
+restriction Once: "All #i #j. Init()@i & Init()@j ==> #i=#j"
+lemma key_secret [reuse,use_induction]:
+ "All sk #i. KeyBorn(sk)@i ==> not (Ex #j. K(sk)@j)"
+lemma signature_origin [sources]:
+ "All m sk #i. KU(sign(m,sk))@i ==>
+ (Ex #j. Signed(sk,m)@j & #j<#i) | (Ex #j. KU(sk)@j & #j<#i)"
+lemma issued_unique [reuse]:
+ "All p a b c q d e #i #j. Issued(p,a,b,c)@i & Issued(q,d,b,e)@j ==> #i=#j"
+lemma authenticated_predecessor [reuse,use_induction]:
+ "All p a b c #i. Installed(p,a,b,c)@i ==> Ex #j. Issued(p,a,b,c)@j & #j<#i"
+lemma hwm_origin [reuse,use_induction]:
+ "All p a #i. Used(p,a)@i ==> Ex #j. Born(p,a)@j & #j<#i"
+lemma born_unique [reuse,use_induction]:
+ "All p a #i #j. Born(p,a)@i & Born(p,a)@j ==> #i=#j"
+lemma unique_consumption [reuse,use_induction]:
+ "All p a #i #j. Used(p,a)@i & Used(p,a)@j ==> #i=#j"
+lemma no_reinstall [reuse,use_induction]:
+ "All p a b c d e #i #j. Installed(p,a,b,c)@i & Installed(p,d,b,e)@j ==> #i=#j"
+lemma no_revisit [use_induction]:
+ "All p a b c d e #i #j. Installed(p,a,b,c)@i & Installed(p,d,a,e)@j ==> #j<#i"
+lemma honest_three: exists-trace
+ "Ex p a b c #i #j #k. Installed(p,'zero',a,'shared')@i &
+ Installed(p,a,b,'shared')@j & Installed(p,b,c,'shared')@k & #i<#j & #j<#k"
+end
